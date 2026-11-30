@@ -31,6 +31,10 @@ export default {
         name: 'Video',
         title: 'Video Convert'
     },
+    audioTools: {
+        name: 'Audio',
+        title: 'Audio Tools'
+    },
     cameraEffects: {
         name: 'Camera FX',
         title: 'Camera Effects'

@@ -51,11 +51,11 @@ test('cluster landing redirects land on the requested locale tool page, never a 
 
 const baseUrl = process.env.LOCALE_PARITY_BASE_URL;
 
-test('every locale homepage shows all 17 header links and every locale convert page renders the full directory', { skip: !baseUrl }, async () => {
+test('every locale homepage shows all 18 header links and every locale convert page renders the full directory', { skip: !baseUrl }, async () => {
     const toolPaths = [
         '/take-a-screenshot/', '/screenshot-beautifier/', '/long-image/', '/camera-effects/',
         '/photo-to-rounded/', '/background-remover/', '/blur-background-online/', '/image-compressor/',
-        '/convert/', '/video-convert/', '/viewer/', '/pdf-tools/', '/pdf-split/',
+        '/convert/', '/video-convert/', '/audio-tools/', '/viewer/', '/pdf-tools/', '/pdf-split/',
         '/ocr-pdf/', '/qr-code-generator/', '/qr-scanner/'
     ];
     for (const locale of CONFIG.locals) {
