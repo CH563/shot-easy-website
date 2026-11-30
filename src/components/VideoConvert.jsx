@@ -1,10 +1,8 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Icon } from './Icons';
 import { audioCodecArgs, isAudioExtension } from '@lib/audioConvert';
+import { loadFFmpegWithProgress } from '@lib/ffmpegLoader';
 
-const CORE_BASE = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm';
-const FFMPEG_WORKER_URL = '/ffmpeg-worker.js';
-const FFMPEG_LOAD_TIMEOUT = 90000;
 const FFMPEG_DOWNLOAD_SIZE = '~31 MB';
 
 const OPERATIONS = [
@@ -137,14 +135,6 @@ function parseShellArgs(value) {
 
 function getExtension(file) {
     return file?.name?.split('.').pop()?.toLowerCase() || 'mp4';
-}
-
-function withTimeout(promise, timeout, message) {
-    let timer;
-    const timeoutPromise = new Promise((_, reject) => {
-        timer = window.setTimeout(() => reject(new Error(message)), timeout);
-    });
-    return Promise.race([promise, timeoutPromise]).finally(() => window.clearTimeout(timer));
 }
 
 async function imageDataToJpegBlob(data) {
@@ -513,29 +503,12 @@ export default function VideoConvert({ copy = {} }) {
             return true;
         }
         setStatus('loading');
-        setProgress(0);
-        addLog('Starting same-origin ffmpeg worker...');
-        const [{ FFmpeg }, { fetchFile }] = await Promise.all([
-            import('@ffmpeg/ffmpeg'),
-            import('@ffmpeg/util'),
-        ]);
-        const ffmpeg = new FFmpeg();
-        ffmpeg.on('log', ({ message }) => {
-            if (message) addLog(message);
+        setProgress(1);
+        const { ffmpeg, fetchFile } = await loadFFmpegWithProgress({
+            onLog: addLog,
+            onProgress: setProgress,
+            onExecProgress: setProgress,
         });
-        ffmpeg.on('progress', ({ progress }) => {
-            setProgress(Math.min(100, Math.max(0, Math.round(progress * 100))));
-        });
-        addLog('Downloading ffmpeg-core WebAssembly...');
-        await withTimeout(
-            ffmpeg.load({
-                classWorkerURL: FFMPEG_WORKER_URL,
-                coreURL: `${CORE_BASE}/ffmpeg-core.js`,
-                wasmURL: `${CORE_BASE}/ffmpeg-core.wasm`,
-            }),
-            FFMPEG_LOAD_TIMEOUT,
-            'ffmpeg load timed out. Please check your network and try again.'
-        );
         ffmpegRef.current = ffmpeg;
         fetchFileRef.current = fetchFile;
         setFfmpegLoaded(true);
@@ -924,8 +897,11 @@ export default function VideoConvert({ copy = {} }) {
                                 <span className="truncate">{ffmpegStatus.label}</span>
                             </div>
                             {(status === 'loading' || status === 'processing') && (
-                                <div className="mt-2 h-1 overflow-hidden rounded-full bg-slate-100">
-                                    <div className="h-full rounded-full bg-blue-500 transition-all" style={{ width: `${progress}%` }} />
+                                <div className="mt-2 flex items-center gap-2">
+                                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}>
+                                        <div className="h-full rounded-full bg-blue-500 transition-all" style={{ width: `${progress}%` }} />
+                                    </div>
+                                    <span className="w-10 text-right text-[11px] font-bold tabular-nums text-blue-600">{progress}%</span>
                                 </div>
                             )}
                         </div>

@@ -35,7 +35,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('en', {
     month: 'short',
     day: 'numeric'
 }).format(date);
-const cover = post.data.cover || '/image.png';
+const cover = post.data.cover || '/og-image.png';
 const pageUrl = new URL(Astro.url.pathname, CONFIG.website).toString();
 ---
 

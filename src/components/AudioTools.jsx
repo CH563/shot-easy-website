@@ -1,10 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Icon } from './Icons';
 import { AUDIO_TOOL_MIME, AUDIO_TOOL_OUTPUT_FORMATS, buildAudioArgs } from '@lib/audioTools';
-
-const CORE_BASE = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm';
-const FFMPEG_WORKER_URL = '/ffmpeg-worker.js';
-const FFMPEG_LOAD_TIMEOUT = 90000;
+import { loadFFmpegWithProgress } from '@lib/ffmpegLoader';
 const VIDEO_EXTENSIONS = ['mp4', 'webm', 'mov', 'mkv', 'avi', 'gif'];
 const OPERATIONS = [
   { id: 'convert', icon: 'Repeat2' },
@@ -32,11 +29,6 @@ function formatTime(seconds) {
   const minutes = Math.floor(seconds / 60);
   const rest = (seconds % 60).toFixed(1).padStart(4, '0');
   return `${minutes}:${rest}`;
-}
-function withTimeout(promise, timeout, message) {
-  let timer;
-  const timeoutPromise = new Promise((_, reject) => { timer = window.setTimeout(() => reject(new Error(message)), timeout); });
-  return Promise.race([promise, timeoutPromise]).finally(() => window.clearTimeout(timer));
 }
 function Range({ label, min, max, step = 1, value, onChange }) {
   return (
@@ -107,14 +99,9 @@ export default function AudioTools({ copy = {} }) {
   };
   const loadFFmpeg = async () => {
     if (ffmpegRef.current?.loaded) { setFfmpegLoaded(true); return true; }
-    setStatus('loading'); setProgress(0); addLog('Starting same-origin ffmpeg worker...');
-    const [{ FFmpeg }, { fetchFile }] = await Promise.all([import('@ffmpeg/ffmpeg'), import('@ffmpeg/util')]);
-    const ffmpeg = new FFmpeg();
-    ffmpeg.on('log', ({ message }) => { if (message) addLog(message); });
-    ffmpeg.on('progress', ({ progress }) => setProgress(Math.min(100, Math.max(0, Math.round(progress * 100)))));
-    addLog('Downloading ffmpeg-core WebAssembly...');
-    await withTimeout(ffmpeg.load({ classWorkerURL: FFMPEG_WORKER_URL, coreURL: `${CORE_BASE}/ffmpeg-core.js`, wasmURL: `${CORE_BASE}/ffmpeg-core.wasm` }), FFMPEG_LOAD_TIMEOUT, 'ffmpeg load timed out. Please check your network and try again.');
-    ffmpegRef.current = ffmpeg; fetchFileRef.current = fetchFile; setFfmpegLoaded(true); setStatus('ready'); setProgress(100); addLog('ffmpeg loaded.');
+    setStatus('loading'); setProgress(1);
+    const { ffmpeg, fetchFile } = await loadFFmpegWithProgress({ onLog: addLog, onProgress: setProgress, onExecProgress: setProgress });
+    ffmpegRef.current = ffmpeg; fetchFileRef.current = fetchFile; setFfmpegLoaded(true); setStatus('ready'); setProgress(100);
     return true;
   };
   const process = async () => {
@@ -202,10 +189,15 @@ export default function AudioTools({ copy = {} }) {
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
             <button type="button" className="rounded-md bg-blue-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-50" disabled={!file || status === 'processing' || status === 'loading'} onClick={process}>{status === 'processing' ? t.processing : t.process}</button>
-            <button type="button" className="rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700" onClick={() => loadFFmpeg().catch((error) => { addLog(`Error: ${error.message}`); setStatus('error'); })}>{ffmpegLoaded ? t.ready : t.load}</button>
+            <button type="button" className="rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700" onClick={() => loadFFmpeg().catch((error) => { addLog(`Error: ${error.message}`); setStatus('error'); })}>{status === 'loading' ? `${t.loading} ${progress}%` : ffmpegLoaded ? t.ready : t.load}</button>
             <button type="button" className="rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700" onClick={clear}>{t.clear}</button>
           </div>
-          {(status === 'loading' || status === 'processing') && <div className="mt-3 h-2 overflow-hidden rounded bg-slate-100"><div className="h-full bg-blue-600 transition-all" style={{ width: `${progress}%` }} /></div>}
+          {(status === 'loading' || status === 'processing') && (
+            <div className="mt-3">
+              <div className="mb-1 flex items-center justify-between text-xs font-semibold text-slate-500"><span>{status === 'loading' ? t.loading : t.processing}</span><span className="font-bold tabular-nums text-blue-600">{progress}%</span></div>
+              <div className="h-2 overflow-hidden rounded bg-slate-100" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}><div className="h-full bg-blue-600 transition-all" style={{ width: `${progress}%` }} /></div>
+            </div>
+          )}
           <div className="mt-4 rounded-lg border border-slate-100 bg-white p-4">
             <h2 className="text-sm font-extrabold text-slate-800">{t.output}</h2>
             {output ? <div className="mt-3 space-y-3"><audio src={output.url} controls className="w-full" /><div className="flex items-center justify-between gap-3"><span className="text-sm text-slate-500">{output.ext.toUpperCase()} · {formatBytes(output.size)}</span><button type="button" className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-bold text-white" onClick={download}>{t.download}</button></div></div> : <p className="mt-2 text-sm text-slate-500">{t.outputEmpty}</p>}

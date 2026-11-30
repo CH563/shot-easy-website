@@ -18,7 +18,12 @@ interface Props {
 }
 const { pathname } = Astro.url;
 const { locale } = Astro.params;
-const resolvedImageWithDomain = `${CONFIG.website}/image.png`;
+const defaultOgImage = `${CONFIG.website}/og-image.png`;
+const ogLocales = {
+    en: 'en_US', 'pt-br': 'pt_BR', es: 'es_ES', fr: 'fr_FR', de: 'de_DE', ja: 'ja_JP',
+    'en-in': 'en_IN', hi: 'hi_IN', ko: 'ko_KR', id: 'id_ID', vn: 'vi_VN', uk: 'uk_UA',
+    ru: 'ru_RU', 'zh-CN': 'zh_CN'
+} as {[key: string]: string};
 const canonicalURL = new URL(Astro.props.canonicalPath || pathname, CONFIG.website);
 const lang = getLocale(Astro.props.contentLocale || locale);
 const languagesCode = LANGUAGES_CODE as {[key: string]: string};
@@ -42,7 +47,12 @@ const { title, description, keywords, image, languageAlternates, noindex } = Ast
 const headTitle = title || t.title;
 const headDesc = description || t.description;
 const headKeywords = keywords || t.keywords;
-const ogImage = image || resolvedImageWithDomain;
+const ogImage = image ? new URL(image, CONFIG.website).toString() : defaultOgImage;
+const isDefaultOgImage = ogImage === defaultOgImage;
+const ogImageType = ogImage.endsWith('.webp') ? 'image/webp' : ogImage.endsWith('.jpg') || ogImage.endsWith('.jpeg') ? 'image/jpeg' : 'image/png';
+const ogTitle = headTitle.replace(/\s*\|\s*ShotEasy$/, '') || headTitle;
+const ogLocale = ogLocales[lang] || 'en_US';
+const ogLocaleAlternate = CONFIG.locals.filter(item => item !== lang).map(item => ogLocales[item]).filter(Boolean);
 const resolvedAlternates = languageAlternates === false ? undefined : (languageAlternates || alternates);
 ---
 
@@ -66,19 +76,31 @@ const resolvedAlternates = languageAlternates === false ? undefined : (languageA
                 creator: '@LiWen563',
                 site: '@LiWen563',
                 card: 'summary_large_image',
-                imageAlt: headTitle,
+                title: ogTitle,
+                image: ogImage,
+                imageAlt: `${ogTitle} — ShotEasy`,
                 description: headDesc,
             }}
             openGraph={{
                 basic: {
                     url: canonicalURL,
                     type: 'website',
-                    title: headTitle,
+                    title: ogTitle,
                     image: ogImage,
+                },
+                optional: {
+                    description: headDesc,
+                    locale: ogLocale,
+                    localeAlternate: ogLocaleAlternate,
+                    siteName: 'ShotEasy',
                 },
                 image: {
                     url: ogImage,
-                    alt: headTitle,
+                    secureUrl: ogImage,
+                    type: ogImageType,
+                    width: isDefaultOgImage ? 1200 : undefined,
+                    height: isDefaultOgImage ? 630 : undefined,
+                    alt: `${ogTitle} — ShotEasy`,
                 },
             }}
         />
