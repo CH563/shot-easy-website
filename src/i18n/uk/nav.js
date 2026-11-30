@@ -31,6 +31,10 @@ export default {
         name: 'Відео',
         title: 'Конвертер відео та GIF'
     },
+    audioTools: {
+        name: 'Аудіо',
+        title: 'Аудіо інструменти'
+    },
     cameraEffects: {
         name: 'Камера',
         title: 'Ефекти для камери онлайн'

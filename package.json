@@ -22,6 +22,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "test:audioconvert": "node --test tests/audio-convert.test.mjs",
+    "test:audiotools": "node --test tests/audio-tools.test.mjs",
     "test:icoconvert": "node --test tests/ico-convert.test.mjs",
     "test:imageconvert": "node --test tests/image-convert.test.mjs",
     "test:convertmodes": "node --test tests/convert-modes.test.mjs",
