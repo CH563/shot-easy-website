@@ -28,7 +28,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('en', {
                     {posts.map(post =>(
                         <div class="overflow-hidden flex flex-col gap-2">
                             <a href={`/blog/${post.id}/`} class="block w-full rounded-md shadow-md overflow-hidden aspect-[11/7] bg-slate-50" title={post.data.title}>
-                                <img src={post.data.cover || '/image.png'} alt={post.data.coverAlt || post.data.title} class="h-full w-full float-left object-cover transition-all hover:scale-110" />
+                                <img src={post.data.cover || '/og-image.png'} alt={post.data.coverAlt || post.data.title} class="h-full w-full float-left object-cover transition-all hover:scale-110" />
                             </a>
                             <div class="flex justify-between items-center text-xs text-slate-400 pt-1">
                                 <span>{post.data.author}</span>
