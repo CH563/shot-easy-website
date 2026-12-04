@@ -50,6 +50,10 @@ const ruPdfClusterPages = [
   'kak-obedinit-pdf'
 ];
 
+const ruPdfSplitClusterPages = [
+  'kak-razdelit-pdf'
+];
+
 const ruArchiveClusterPages = [
   'kak-otkryt-arhiv'
 ];
@@ -118,6 +122,7 @@ const sitemapCustomPages = [
   ...ruScreenshotClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruQrClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruPdfClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
+  ...ruPdfSplitClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruArchiveClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruBackgroundRemoverClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruCompressorClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
