@@ -54,6 +54,10 @@ const ruPdfSplitClusterPages = [
   'kak-razdelit-pdf'
 ];
 
+const ruQrScanClusterPages = [
+  'kak-skanirovat-qr-kod'
+];
+
 const ruArchiveClusterPages = [
   'kak-otkryt-arhiv'
 ];
@@ -123,6 +127,7 @@ const sitemapCustomPages = [
   ...ruQrClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruPdfClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruPdfSplitClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
+  ...ruQrScanClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruArchiveClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruBackgroundRemoverClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruCompressorClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
