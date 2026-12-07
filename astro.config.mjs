@@ -58,6 +58,10 @@ const ruQrScanClusterPages = [
   'kak-skanirovat-qr-kod'
 ];
 
+const ruExcelClusterPages = [
+  'kak-otkryt-excel'
+];
+
 const ruArchiveClusterPages = [
   'kak-otkryt-arhiv'
 ];
@@ -128,6 +132,7 @@ const sitemapCustomPages = [
   ...ruPdfClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruPdfSplitClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruQrScanClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
+  ...ruExcelClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruArchiveClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruBackgroundRemoverClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruCompressorClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
