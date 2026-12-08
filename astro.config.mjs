@@ -51,7 +51,8 @@ const ruPdfClusterPages = [
 ];
 
 const ruPdfSplitClusterPages = [
-  'kak-razdelit-pdf'
+  'kak-razdelit-pdf',
+  'kak-izvlech-stranitsy-pdf'
 ];
 
 const ruQrScanClusterPages = [
