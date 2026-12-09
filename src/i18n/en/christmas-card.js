@@ -5,13 +5,14 @@ export default {
     h1: 'Christmas Card Maker',
     tip: 'Not uploaded — your photo stays in your browser',
     online: 'Make a Christmas Card Online',
-    onlineCont1: 'Free online Christmas and New Year card maker. Add a family photo, choose a festive design, write your greeting and download a ready-to-send PNG card for chats, social posts and stories.',
+    onlineCont1: 'Free online Christmas and New Year card maker. Put your family photo front and center — full-bleed, with a greeting band, or as a collage — add stickers like a Santa hat or reindeer antlers, write your greeting and download a ready-to-send PNG card for chats, social posts and stories.',
     onlineCont2: 'Everything runs locally in your browser: your photo is never uploaded to a server. No account, no sign-up and no watermark on the downloaded card.',
     stepsTitle: 'How to make your card',
     steps: [
-        'Pick one of the festive designs.',
-        'Add your photo (optional) — it stays on your device.',
-        'Write your greeting, message and name.',
+        'Pick a layout and a festive design.',
+        'Add your photo or photos (optional) — they stay on your device. Drag to position, zoom to crop.',
+        'Add stickers and drag them into place — try a Santa hat on someone in the photo.',
+        'Write your greeting, message, names and year.',
         'Choose the card size and download the PNG.'
     ],
     relatedTitle: 'More free browser tools',
@@ -19,7 +20,7 @@ export default {
     faq: [
         {
             question: 'Is the Christmas card maker free?',
-            answer: 'Yes. Every design, the photo frame and the PNG download are free, with no account and no sign-up.'
+            answer: 'Yes. Every layout, design, sticker and the PNG download are free, with no account and no sign-up.'
         },
         {
             question: 'Is my photo uploaded to a server?',
@@ -35,7 +36,19 @@ export default {
         },
         {
             question: 'Do I need a photo to make a card?',
-            answer: 'No. Without a photo the design shows a festive motif, and you can still write your greeting and download the card.'
+            answer: 'No. Without a photo the card shows a rich winter scene with a decorated tree, cabin, lights and gifts, and you can still write your greeting and download it.'
+        },
+        {
+            question: 'Can I put a Santa hat on a person in my photo?',
+            answer: 'Yes. Add the Santa hat sticker, then drag it onto the person, and adjust its size and rotation with the sliders. You place stickers manually, so it works on any photo.'
+        },
+        {
+            question: 'Can I cut a person out of my photo and put them in the scene?',
+            answer: 'Yes. Add a photo and tap "Cut out subject into the scene": the background is removed locally in your browser (WebGPU, latest Chrome/Edge; the model downloads on first use) and the subject is placed into the winter scene with an adjustable white sticker outline. If cutout is unavailable, the normal photo layouts still work.'
+        },
+        {
+            question: 'Can I make a photo collage card?',
+            answer: 'Yes. Choose the collage layout and add up to four photos: one large photo plus smaller ones beside it, with your greeting below.'
         }
     ],
     why: 'Why make your card in the browser?',
@@ -44,10 +57,10 @@ export default {
     ui: {
         designLabel: 'Design',
         designs: ['Evergreen', 'Cranberry', 'Midnight', 'Frost', 'Gold', 'Plum'],
-        photoLabel: 'Your photo (optional)',
+        photoLabel: 'Your photos (optional, up to 4)',
         addPhoto: 'Click or drag a photo here',
-        addPhotoDesc: 'The photo stays on your device and is never uploaded.',
-        removePhoto: 'Remove photo',
+        addPhotoDesc: 'Photos stay on your device and are never uploaded. Add several for a collage.',
+        removePhoto: 'Remove photos',
         greetingLabel: 'Greeting',
         greetingDefault: 'Merry Christmas!',
         messageLabel: 'Message',
@@ -60,6 +73,26 @@ export default {
         sizeLabel: 'Card size',
         sizePortrait: '1080 × 1350',
         sizeSquare: '1080 × 1080',
+        layoutLabel: 'Layout',
+        layouts: ['Full photo', 'Photo + band', 'Collage'],
+        photoZoomLabel: 'Photo zoom',
+        dragHint: 'Drag the photo or a sticker on the card to position it.',
+        stickersLabel: 'Stickers & decorations',
+        stickers: ['Santa hat', 'Antlers', 'Snowman', 'Tree', 'Bauble', 'Star', 'Gift', 'Garland', 'Snow frame'],
+        stickerSizeLabel: 'Sticker size',
+        stickerRotateLabel: 'Rotate',
+        deleteSticker: 'Delete sticker',
+        yearLabel: 'Year',
+        yearPlaceholder: '2026',
+        eyebrow: 'MERRY & BRIGHT',
+        cutoutButton: 'Cut out subject into the scene',
+        cutoutOff: 'Use full photo',
+        cutoutLoading: 'Loading the cutout model locally (first use downloads the model)…',
+        cutoutProcessing: 'Cutting out the subject locally…',
+        cutoutUnsupported: 'Cutout needs WebGPU (latest Chrome/Edge). Your photo layout still works.',
+        cutoutError: 'Cutout failed on this device. Your photo layout still works.',
+        cutoutHint: 'Removes the photo background in your browser and places the subject, with a white sticker outline, into the winter scene.',
+        outlineLabel: 'White outline',
         download: 'Download PNG card',
         errorNotImage: 'Only image files are supported. Please add a JPG, PNG or WebP photo.'
     }
