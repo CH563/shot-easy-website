@@ -71,6 +71,10 @@ export default {
         name: 'SVG в MP4',
         title: 'Конвертер SVG в MP4'
     },
+    photoDump: {
+        name: 'Фотоколлаж',
+        title: 'Фотоколлаж онлайн'
+    },
     screenshot: {
         name: 'скриншот',
         title: 'сделать скриншот'

@@ -25,6 +25,7 @@ const localizedPages = [
   'qr-scanner',
   'christmas-card',
   'svg-to-mp4',
+  'photo-dump',
   'ocr-pdf',
   'archive-viewer',
   'long-image',

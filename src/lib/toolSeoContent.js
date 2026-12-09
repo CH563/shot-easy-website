@@ -353,6 +353,7 @@ const TOOL_FEATURES = {
     qrScanner: ['Scan QR codes with your camera', 'Decode QR codes from images', 'No upload, no sign-up'],
     christmasCard: ['Photo-first Christmas and New Year card layouts and collages', 'Draggable stickers: Santa hat, antlers, snowman and more', 'PNG download, no upload, no watermark'],
     svgToMp4: ['Animated SVG to MP4, GIF and WebM', 'CSS and SMIL animation support', 'Transparent GIF/WebM, no upload, no watermark'],
+    photoDump: ['Instagram photo dump carousel maker', 'Scrapbook, polaroid, grid and film collage layouts', 'PNG slides and ZIP download, no upload, no watermark'],
     videoConvert: ['Video to GIF', 'Format conversion', 'Compression, trim, crop, audio extraction']
 };
 

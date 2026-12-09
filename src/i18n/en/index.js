@@ -16,6 +16,7 @@ import qrCode from './qr-code-generator';
 import qrScanner from './qr-scanner';
 import christmasCard from './christmas-card';
 import svgToMp4 from './svg-to-mp4';
+import photoDump from './photo-dump';
 
 export default {
     title: 'Free Online Photo Editor & Screenshot Tools | ShotEasy',
@@ -48,5 +49,6 @@ export default {
     qrCode,
     qrScanner,
     christmasCard,
-    svgToMp4
+    svgToMp4,
+    photoDump
 }

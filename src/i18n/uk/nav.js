@@ -63,6 +63,18 @@ export default {
         name: 'Сканер QR',
         title: 'Сканувати QR-код онлайн'
     },
+    christmasCard: {
+        name: 'Листівка',
+        title: 'Новорічна листівка онлайн'
+    },
+    svgToMp4: {
+        name: 'SVG в MP4',
+        title: 'Конвертер SVG в MP4'
+    },
+    photoDump: {
+        name: 'Фотоколаж',
+        title: 'Фотоколаж онлайн'
+    },
     screenshot: {
         name: 'Скриншот',
         title: 'Скриншот онлайн'

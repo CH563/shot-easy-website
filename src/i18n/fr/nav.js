@@ -63,6 +63,18 @@ export default {
         name: 'Scanner QR',
         title: 'Scanner un QR code en ligne'
     },
+    christmasCard: {
+        name: 'Carte de Noël',
+        title: 'Créer une carte de Noël en ligne'
+    },
+    svgToMp4: {
+        name: 'SVG en MP4',
+        title: 'Convertisseur SVG en MP4'
+    },
+    photoDump: {
+        name: 'Photo Dump',
+        title: 'Collage photo en ligne'
+    },
     screenshot: {
         name: 'capture d\'écran',
         title: 'prendre une capture d\'écran'

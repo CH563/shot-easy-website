@@ -6,7 +6,7 @@ const { pathname } = Astro.url;
 const { locale } = Astro.params;
 const lang = getLocale(locale);
 const l = getLang(locale);
-// Merge with the English nav so every locale shows the same 17 links;
+// Merge with the English nav so every locale shows the same 20 links;
 // locales without a translation for a tool fall back to its English name.
 const nav = { ...getLang('en').nav, ...l.nav };
 const index = getRelativeLocaleUrl(lang);
@@ -34,7 +34,9 @@ const navGroups = [
             item('/photo-to-rounded', 'rounded'),
             item('/background-remover', 'remover'),
             item('/blur-background-online', 'blurBackground'),
-            item('/image-compressor', 'compressor')
+            item('/image-compressor', 'compressor'),
+            item('/christmas-card', 'christmasCard'),
+            item('/photo-dump', 'photoDump')
         ]
     },
     {
@@ -42,7 +44,8 @@ const navGroups = [
         items: [
             item('/convert', 'convert'),
             item('/video-convert', 'videoConvert'),
-            item('/audio-tools', 'audioTools')
+            item('/audio-tools', 'audioTools'),
+            item('/svg-to-mp4', 'svgToMp4')
         ]
     },
     {
