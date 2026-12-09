@@ -10,6 +10,7 @@ import screenshot from './screenshot';
 import videoConvert from './videoConvert';
 import convert from './convert';
 import viewer from './viewer';
+import qrCode from './qr-code-generator';
 
 export default {
     title: 'スクリーンショットと写真編集をオンラインで無料利用 | ShotEasy',
@@ -20,6 +21,11 @@ export default {
     privacy: 'プライバシー',
     terms: '利用規約',
     blog: 'ブログ',
+    localProcessing: {
+        title: 'アップロード不要、ローカル処理',
+        cont1: 'ファイルはブラウザ内でローカルに処理されます。ShotEasyはこれらのツールで画像や動画をサーバーにアップロードする必要がありません。',
+        cont2: 'スクリーンショット、プライベートな写真、ドキュメント、チュートリアル、商品画像、ちょっとしたメモを、より高いプライバシーで利用できます。'
+    },
     nav,
     editor,
     beautifier,
@@ -31,5 +37,6 @@ export default {
     screenshot,
     videoConvert,
     convert,
-    viewer
+    viewer,
+    qrCode
 };

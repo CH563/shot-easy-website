@@ -10,6 +10,7 @@ import screenshot from './screenshot';
 import videoConvert from './videoConvert';
 import convert from './convert';
 import viewer from './viewer';
+import qrCode from './qr-code-generator';
 
 export default {
     title: '무료 온라인 사진 편집기',
@@ -36,5 +37,6 @@ export default {
     screenshot,
     videoConvert,
     convert,
-    viewer
+    viewer,
+    qrCode
 }

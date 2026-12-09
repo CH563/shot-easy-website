@@ -24,6 +24,11 @@ export default {
     privacy: 'Confidentialité',
     terms: 'Conditions',
     blog: 'Blog',
+    localProcessing: {
+        title: 'Sans envoi, traitement local',
+        cont1: 'Vos fichiers sont traités localement dans votre navigateur. ShotEasy n’a pas besoin d’envoyer vos images ou vidéos sur un serveur pour ces outils.',
+        cont2: 'Utilisez-le pour vos captures d’écran, photos privées, documents, tutoriels, images de produits et notes rapides, avec une meilleure confidentialité.'
+    },
     nav,
     editor,
     beautifier,
