@@ -71,6 +71,10 @@ export default {
         name: 'SVG to MP4',
         title: 'SVG to MP4 Converter'
     },
+    photoDump: {
+        name: 'Photo Dump',
+        title: 'Photo Dump Maker'
+    },
     screenshot: {
         name: 'Screenshot',
         title: 'Take a screenshot'
