@@ -5,11 +5,11 @@ export default {
     h1: 'Christmas Card Maker',
     tip: 'Not uploaded — your photo stays in your browser',
     online: 'Make a Christmas Card Online',
-    onlineCont1: 'Free online Christmas and New Year card maker. Put your family photo front and center — full-bleed, with a greeting band, or as a collage — add stickers like a Santa hat or reindeer antlers, write your greeting and download a ready-to-send PNG card for chats, social posts and stories.',
+    onlineCont1: 'Free online Christmas and New Year card maker with real photo background presets. Put your family photo front and center — full-bleed, with a greeting band, or as a collage — add stickers like a Santa hat or reindeer antlers, write your greeting and download a ready-to-send PNG card for chats, social posts and stories.',
     onlineCont2: 'Everything runs locally in your browser: your photo is never uploaded to a server. No account, no sign-up and no watermark on the downloaded card.',
     stepsTitle: 'How to make your card',
     steps: [
-        'Pick a layout and a festive design.',
+        'Pick a layout and a festive design — illustrated scenes or real photo backgrounds. Tap an example card below to start from it.',
         'Add your photo or photos (optional) — they stay on your device. Drag to position, zoom to crop.',
         'Add stickers and drag them into place — try a Santa hat on someone in the photo.',
         'Write your greeting, message, names and year.',
@@ -47,6 +47,10 @@ export default {
             answer: 'Yes. Add a photo and tap "Cut out subject into the scene": the background is removed locally in your browser (WebGPU, latest Chrome/Edge; the model downloads on first use) and the subject is placed into the winter scene with an adjustable white sticker outline. If cutout is unavailable, the normal photo layouts still work.'
         },
         {
+            question: 'Are there real photo backgrounds?',
+            answer: 'Yes. Alongside the illustrated scenes there are photo preset backgrounds (Christmas tree bokeh, gifts, a snowy tree and holly). Pick one in the Design row; your greeting is drawn over it and included in the PNG download. The example cards below show finished cards made with sample photos — tap one to load it into the editor.'
+        },
+        {
             question: 'Can I make a photo collage card?',
             answer: 'Yes. Choose the collage layout and add up to four photos: one large photo plus smaller ones beside it, with your greeting below.'
         }
@@ -56,7 +60,7 @@ export default {
     whyCont2: 'It is also fast: pick a design, drop in a photo, write a line and send the PNG through any messenger or social app — no design software to install.',
     ui: {
         designLabel: 'Design',
-        designs: ['Evergreen', 'Cranberry', 'Midnight', 'Frost', 'Gold', 'Plum'],
+        designs: ['Evergreen', 'Cranberry', 'Midnight', 'Frost', 'Gold', 'Plum', 'Tree bokeh photo', 'Gifts photo', 'Snowy tree photo', 'Holly photo'],
         photoLabel: 'Your photos (optional, up to 4)',
         addPhoto: 'Click or drag a photo here',
         addPhotoDesc: 'Photos stay on your device and are never uploaded. Add several for a collage.',
@@ -93,6 +97,30 @@ export default {
         cutoutError: 'Cutout failed on this device. Your photo layout still works.',
         cutoutHint: 'Removes the photo background in your browser and places the subject, with a white sticker outline, into the winter scene.',
         outlineLabel: 'White outline',
+        examplesTitle: 'Example cards',
+        examplesHint: 'Finished cards made with sample photos. Tap one to load it into the editor, then swap in your own photo and words.',
+        exampleBadge: 'Example',
+        examplesCredit: 'Sample photos: picjumbo (free photos). Your own photos are never uploaded.',
+        examples: [
+            {
+                kind: 'photo',
+                img: '/christmas/sample-woman-tree.jpg',
+                alt: 'Example Christmas card with a woman decorating a Christmas tree at home',
+                greeting: 'Merry Christmas!',
+                message: 'Wishing you a cozy home, warm lights and time with the people you love.',
+                sender: 'The Miller Family',
+                year: '2026'
+            },
+            {
+                kind: 'photo',
+                img: '/christmas/sample-dog-santa.jpg',
+                alt: 'Example Christmas card with a dog wearing a Santa hat',
+                greeting: 'Merry Christmas!',
+                message: 'Sending you wagging tails, warm hugs and a very happy holiday.',
+                sender: 'Buddy & family',
+                year: '2026'
+            }
+        ],
         download: 'Download PNG card',
         errorNotImage: 'Only image files are supported. Please add a JPG, PNG or WebP photo.'
     }

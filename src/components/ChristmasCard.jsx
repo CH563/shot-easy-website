@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 
 // Christmas / New Year card maker, photo-first redesign.
 // Everything is drawn locally on a canvas: photos never leave the device,
-// no external assets or fonts are loaded. Scenes and stickers are detailed
+// no external fonts are loaded; photo preset backgrounds are same-origin
+// site assets. Scenes and stickers are detailed
 // procedural vector art (layered gradients, shading, highlights).
 
 const DESIGNS = [
@@ -11,7 +12,12 @@ const DESIGNS = [
     { id: 'midnight', top: '#020617', mid: '#0f172a', bottom: '#1e3a5f', accent: '#facc15', text: '#ffffff', scene: 'cabin' },
     { id: 'frost', top: '#7dd3fc', mid: '#bae6fd', bottom: '#f8fafc', accent: '#0369a1', text: '#0c4a6e', scene: 'tree' },
     { id: 'gold', top: '#451a03', mid: '#92400e', bottom: '#b45309', accent: '#fde68a', text: '#fffbeb', scene: 'tree' },
-    { id: 'plum', top: '#2e1065', mid: '#4c1d95', bottom: '#7c3aed', accent: '#fbbf24', text: '#ffffff', scene: 'cabin' }
+    { id: 'plum', top: '#2e1065', mid: '#4c1d95', bottom: '#7c3aed', accent: '#fbbf24', text: '#ffffff', scene: 'cabin' },
+    // Real photo preset backgrounds (free picjumbo photos, self-hosted).
+    { id: 'photo-tree-bokeh', top: '#052e22', mid: '#0b3d2e', bottom: '#14532d', accent: '#fbbf24', text: '#ffffff', scene: 'photo', image: '/christmas/bg-tree-bokeh.jpg' },
+    { id: 'photo-gifts', top: '#2b1206', mid: '#451a03', bottom: '#7c2d12', accent: '#fde68a', text: '#ffffff', scene: 'photo', image: '/christmas/bg-gifts-bokeh.jpg' },
+    { id: 'photo-field-tree', top: '#0c2a4a', mid: '#164e7e', bottom: '#1d6fa5', accent: '#fde68a', text: '#ffffff', scene: 'photo', image: '/christmas/bg-field-tree.jpg' },
+    { id: 'photo-holly', top: '#052e22', mid: '#14532d', bottom: '#166534', accent: '#fca5a5', text: '#ffffff', scene: 'photo', image: '/christmas/bg-holly.jpg' }
 ];
 
 const LAYOUTS = ['full', 'band', 'collage'];
@@ -287,8 +293,23 @@ const drawStringLights = (ctx, W, rand) => {
     void rand;
 };
 
-const drawScene = (ctx, W, H, design, seed) => {
+const drawScene = (ctx, W, H, design, seed, presetImg = null) => {
     const rand = seededRandom(seed);
+    if (design.scene === 'photo' && presetImg) {
+        // Real photo preset: cover-fit + scrims so greeting text stays readable.
+        drawPhotoCover(ctx, presetImg, { x: 0, y: 0, w: W, h: H });
+        const shade = ctx.createLinearGradient(0, 0, 0, H);
+        shade.addColorStop(0, 'rgba(0,0,0,0.18)');
+        shade.addColorStop(0.45, 'rgba(0,0,0,0.05)');
+        shade.addColorStop(0.72, 'rgba(0,0,0,0.38)');
+        shade.addColorStop(1, 'rgba(0,0,0,0.68)');
+        ctx.fillStyle = shade; ctx.fillRect(0, 0, W, H);
+        for (let i = 0; i < 120; i += 1) {
+            ctx.save(); ctx.globalAlpha = 0.25 + rand() * 0.6; ctx.fillStyle = '#ffffff';
+            circle(ctx, rand() * W, rand() * H, 1.4 + rand() * 3.4); ctx.fill(); ctx.restore();
+        }
+        return;
+    }
     const grad = ctx.createLinearGradient(0, 0, 0, H);
     grad.addColorStop(0, design.top);
     grad.addColorStop(0.55, design.mid);
@@ -705,7 +726,7 @@ const drawCard = (canvas, state, forExport = false) => {
     const main = photos[0] || null;
 
     if (state.cutoutMode && state.outlinedCutout) {
-        drawScene(ctx, W, H, design, seed);
+        drawScene(ctx, W, H, design, seed, state.presetImg);
         const subject = state.outlinedCutout;
         const targetH = H * 0.60 * photoZoom;
         const scale = targetH / subject.height;
@@ -745,7 +766,7 @@ const drawCard = (canvas, state, forExport = false) => {
             topScrim.addColorStop(0, 'rgba(0,0,0,0.35)'); topScrim.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = topScrim; ctx.fillRect(0, 0, W, H * 0.16);
         } else {
-            drawScene(ctx, W, H, design, seed);
+            drawScene(ctx, W, H, design, seed, state.presetImg);
         }
         drawTextBlock(ctx, state, W, H - (square ? 330 : 400), {
             greetingSize: square ? 92 : 108, shadow: true, eyebrow: state.eyebrow
@@ -756,7 +777,7 @@ const drawCard = (canvas, state, forExport = false) => {
             drawPhotoCover(ctx, main.img, { x: 0, y: 0, w: W, h: photoH }, photoZoom, photoOffset.x, photoOffset.y);
         } else {
             ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, photoH); ctx.clip();
-            drawScene(ctx, W, photoH + 240, design, seed);
+            drawScene(ctx, W, photoH + 240, design, seed, state.presetImg);
             ctx.restore();
         }
         const band = ctx.createLinearGradient(0, photoH, 0, H);
@@ -779,7 +800,7 @@ const drawCard = (canvas, state, forExport = false) => {
         if (main) drawPhotoCover(ctx, main.img, mainBox, photoZoom, photoOffset.x, photoOffset.y);
         else {
             ctx.save(); ctx.beginPath(); ctx.rect(mainBox.x, mainBox.y, mainBox.w, mainBox.h); ctx.clip();
-            drawScene(ctx, mainBox.w + 320, areaH + 200, design, seed);
+            drawScene(ctx, mainBox.w + 320, areaH + 200, design, seed, state.presetImg);
             ctx.restore();
         }
         sideBoxes.forEach((box, i) => {
@@ -788,7 +809,7 @@ const drawCard = (canvas, state, forExport = false) => {
             else {
                 ctx.save(); ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip();
                 ctx.translate(box.x - i * 160, box.y - i * 120);
-                drawScene(ctx, box.w + 320, box.h + 320, design, seed + 31 + i * 17);
+                drawScene(ctx, box.w + 320, box.h + 320, design, seed + 31 + i * 17, state.presetImg);
                 ctx.restore();
             }
         });
@@ -849,6 +870,8 @@ export default function ChristmasCard({ ui }) {
     const [outlineWidth, setOutlineWidth] = useState(14);
     const cutoutCanvasRef = useRef(null);
     const modelRef = useRef(null);
+    const presetCacheRef = useRef({});
+    const [presetImg, setPresetImg] = useState(null);
 
     const design = DESIGNS[designIdx];
     const selected = stickers.find((s) => s.id === selectedId) || null;
@@ -857,20 +880,65 @@ export default function ChristmasCard({ ui }) {
     const state = {
         design, layout, photos, photoZoom, photoOffset, stickers, selectedId,
         greeting, message, sender, senderPrefix: ui.senderPrefix, year,
-        textColor, greetingScale, square, eyebrow, cutoutMode, outlinedCutout
+        textColor, greetingScale, square, eyebrow, cutoutMode, outlinedCutout, presetImg
     };
 
     useEffect(() => {
         if (canvasRef.current) drawCard(canvasRef.current, state);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [designIdx, layout, photos, photoZoom, photoOffset, stickers, selectedId,
-        greeting, message, sender, year, textColor, greetingScale, square, cutoutMode, outlinedCutout]);
+        greeting, message, sender, year, textColor, greetingScale, square, cutoutMode, outlinedCutout, presetImg]);
 
     useEffect(() => {
         if (cutoutCanvasRef.current) {
             setOutlinedCutout(makeOutlinedCutout(cutoutCanvasRef.current, outlineWidth));
         }
     }, [outlineWidth]);
+
+    // Lazy-load the selected photo preset background (same-origin asset).
+    useEffect(() => {
+        if (!design.image) { setPresetImg(null); return; }
+        const cached = presetCacheRef.current[design.id];
+        if (cached) { setPresetImg(cached); return; }
+        let cancelled = false;
+        const img = new Image();
+        img.onload = () => {
+            presetCacheRef.current[design.id] = img;
+            if (!cancelled) setPresetImg(img);
+        };
+        img.onerror = () => { if (!cancelled) setPresetImg(null); };
+        img.src = design.image;
+        return () => { cancelled = true; };
+    }, [designIdx]); // eslint-disable-line react-hooks/exhaustive-deps
+
+    const loadExample = (example) => {
+        setGreeting(example.greeting);
+        setMessage(example.message);
+        setSender(example.sender || '');
+        setYear(example.year || '');
+        setTextColor('#ffffff');
+        setCutoutMode(false);
+        setStickers([]);
+        setSelectedId(null);
+        if (example.designId) {
+            const idx = DESIGNS.findIndex((d) => d.id === example.designId);
+            if (idx >= 0) setDesignIdx(idx);
+        }
+        if (example.kind === 'photo' && example.img) {
+            const img = new Image();
+            img.onload = () => {
+                setPhotos([{ img, name: example.img.split('/').pop() }]);
+                setPhotoOffset({ x: 0, y: 0 });
+                setPhotoZoom(1);
+                setLayout('full');
+            };
+            img.src = example.img;
+        } else {
+            setPhotos([]);
+            setLayout('full');
+        }
+        canvasRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
 
     const runCutout = async () => {
         const main = photos[0];
@@ -1016,7 +1084,9 @@ export default function ChristmasCard({ ui }) {
     const labelClass = 'mb-1 block text-sm font-semibold text-slate-700';
     const chip = (active) => `rounded-md border px-3 py-1.5 text-sm ${active ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white text-slate-700 hover:border-blue-400'}`;
 
+    const examples = ui.examples || [];
     return (
+        <>
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
             <div className="flex items-start justify-center">
                 <canvas
@@ -1237,5 +1307,44 @@ export default function ChristmasCard({ ui }) {
                 </button>
             </div>
         </div>
+        {examples.length > 0 && (
+            <section className="mx-auto mt-10 max-w-5xl text-left">
+                <h2 className="mb-1 text-lg font-bold text-slate-800">{ui.examplesTitle}</h2>
+                <p className="mb-4 text-sm text-slate-500">{ui.examplesHint}</p>
+                <div className="grid gap-5 sm:grid-cols-2">
+                    {examples.map((example) => (
+                        <button
+                            key={example.img + example.greeting}
+                            type="button"
+                            onClick={() => loadExample(example)}
+                            className="group relative block overflow-hidden rounded-xl text-left shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            style={{ aspectRatio: '4 / 5' }}
+                            aria-label={example.greeting}
+                        >
+                            <img
+                                src={example.img}
+                                alt={example.alt || example.greeting}
+                                loading="lazy"
+                                className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                            />
+                            <span className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.28) 42%, rgba(0,0,0,0) 68%)' }} />
+                            <span className="absolute inset-x-0 bottom-0 block px-6 pb-6 text-center text-white">
+                                <span className="block text-[11px] font-semibold uppercase tracking-[0.3em] text-amber-200">{eyebrow}</span>
+                                <span className="mt-1 block text-4xl font-bold leading-tight" style={{ fontFamily: SCRIPT, textShadow: '0 2px 14px rgba(0,0,0,0.55)' }}>{example.greeting}</span>
+                                <span className="mx-auto mt-2 block max-w-[90%] text-sm leading-snug" style={{ fontFamily: SERIF, textShadow: '0 1px 8px rgba(0,0,0,0.6)' }}>{example.message}</span>
+                                {(example.sender || example.year) && (
+                                    <span className="mt-2 block text-sm italic" style={{ fontFamily: SERIF }}>
+                                        {[example.sender ? `${ui.senderPrefix}${example.sender}` : '', example.year].filter(Boolean).join('  ·  ')}
+                                    </span>
+                                )}
+                            </span>
+                            <span className="absolute right-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium text-white">{ui.exampleBadge}</span>
+                        </button>
+                    ))}
+                </div>
+                <p className="mt-3 text-xs text-slate-400">{ui.examplesCredit}</p>
+            </section>
+        )}
+        </>
     );
 }
