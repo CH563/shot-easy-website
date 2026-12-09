@@ -67,6 +67,10 @@ export default {
         name: 'Christmas Card',
         title: 'Christmas Card Maker'
     },
+    svgToMp4: {
+        name: 'SVG to MP4',
+        title: 'SVG to MP4 Converter'
+    },
     screenshot: {
         name: 'Screenshot',
         title: 'Take a screenshot'
