@@ -351,7 +351,7 @@ const TOOL_FEATURES = {
     pdfSplit: ['Split PDF into separate files', 'Extract selected pages', 'No upload, no sign-up'],
     qrCode: ['QR codes for links and text', 'Custom colors and error correction', 'PNG and SVG download, no upload'],
     qrScanner: ['Scan QR codes with your camera', 'Decode QR codes from images', 'No upload, no sign-up'],
-    christmasCard: ['Christmas and New Year card designs', 'Add your own photo and greeting', 'PNG download, no upload, no watermark'],
+    christmasCard: ['Photo-first Christmas and New Year card layouts and collages', 'Draggable stickers: Santa hat, antlers, snowman and more', 'PNG download, no upload, no watermark'],
     videoConvert: ['Video to GIF', 'Format conversion', 'Compression, trim, crop, audio extraction']
 };
 
