@@ -14,6 +14,7 @@ import pdfTools from './pdf-tools';
 import pdfSplit from './pdf-split';
 import qrCode from './qr-code-generator';
 import qrScanner from './qr-scanner';
+import christmasCard from './christmas-card';
 
 export default {
     title: 'Free Online Photo Editor & Screenshot Tools | ShotEasy',
@@ -44,5 +45,6 @@ export default {
     pdfTools,
     pdfSplit,
     qrCode,
-    qrScanner
+    qrScanner,
+    christmasCard
 }

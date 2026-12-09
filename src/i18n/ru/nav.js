@@ -63,6 +63,10 @@ export default {
         name: 'Сканер QR',
         title: 'Сканировать QR-код онлайн'
     },
+    christmasCard: {
+        name: 'Открытка',
+        title: 'Новогодняя открытка онлайн'
+    },
     screenshot: {
         name: 'скриншот',
         title: 'сделать скриншот'

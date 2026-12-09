@@ -23,6 +23,7 @@ const localizedPages = [
   'pdf-split',
   'qr-code-generator',
   'qr-scanner',
+  'christmas-card',
   'ocr-pdf',
   'archive-viewer',
   'long-image',
