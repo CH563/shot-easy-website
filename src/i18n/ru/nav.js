@@ -67,6 +67,10 @@ export default {
         name: 'Открытка',
         title: 'Новогодняя открытка онлайн'
     },
+    svgToMp4: {
+        name: 'SVG в MP4',
+        title: 'Конвертер SVG в MP4'
+    },
     screenshot: {
         name: 'скриншот',
         title: 'сделать скриншот'

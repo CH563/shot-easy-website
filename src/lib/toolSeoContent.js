@@ -352,6 +352,7 @@ const TOOL_FEATURES = {
     qrCode: ['QR codes for links and text', 'Custom colors and error correction', 'PNG and SVG download, no upload'],
     qrScanner: ['Scan QR codes with your camera', 'Decode QR codes from images', 'No upload, no sign-up'],
     christmasCard: ['Photo-first Christmas and New Year card layouts and collages', 'Draggable stickers: Santa hat, antlers, snowman and more', 'PNG download, no upload, no watermark'],
+    svgToMp4: ['Animated SVG to MP4, GIF and WebM', 'CSS and SMIL animation support', 'Transparent GIF/WebM, no upload, no watermark'],
     videoConvert: ['Video to GIF', 'Format conversion', 'Compression, trim, crop, audio extraction']
 };
 

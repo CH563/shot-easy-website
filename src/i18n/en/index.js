@@ -15,6 +15,7 @@ import pdfSplit from './pdf-split';
 import qrCode from './qr-code-generator';
 import qrScanner from './qr-scanner';
 import christmasCard from './christmas-card';
+import svgToMp4 from './svg-to-mp4';
 
 export default {
     title: 'Free Online Photo Editor & Screenshot Tools | ShotEasy',
@@ -46,5 +47,6 @@ export default {
     pdfSplit,
     qrCode,
     qrScanner,
-    christmasCard
+    christmasCard,
+    svgToMp4
 }
