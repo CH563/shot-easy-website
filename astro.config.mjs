@@ -63,6 +63,10 @@ const ruExcelClusterPages = [
   'kak-otkryt-excel'
 ];
 
+const ruLongImageClusterPages = [
+  'kak-sdelat-skrinshot-vsey-stranitsy'
+];
+
 const ruArchiveClusterPages = [
   'kak-otkryt-arhiv'
 ];
@@ -134,6 +138,7 @@ const sitemapCustomPages = [
   ...ruPdfSplitClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruQrScanClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruExcelClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
+  ...ruLongImageClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruArchiveClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruBackgroundRemoverClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruCompressorClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
