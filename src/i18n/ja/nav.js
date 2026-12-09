@@ -42,5 +42,9 @@ export default {
     screenshot: {
         name: 'スクリーンショット',
         title: 'スクリーンショットを撮る'
+    },
+    qrCode: {
+        name: 'QRコード',
+        title: 'QRコード作成'
     }
 };
