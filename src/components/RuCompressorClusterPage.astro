@@ -17,6 +17,8 @@ interface Props {
         h1: string;
         eyebrow: string;
         intro: string[];
+        mainText?: string;
+        ctaText?: string;
         sections: ClusterSection[];
         faq: FaqItem[];
     };
@@ -42,7 +44,7 @@ const mainCompressorUrl = getRelativeLocaleUrl('ru', '/image-compressor');
         <section class="mb-3 rounded-md p-4 bg-sky-100/40 text-xs [&>p]:mb-1">
             <div class="mb-1 text-sm">▣</div>
             <h2 class="text-lg font-bold mb-2">Главное</h2>
-            <p>Эта страница объясняет, как сжать фото. Для сжатия используйте основной инструмент: <a href={mainCompressorUrl} class="text-blue-600 underline">компрессор изображений в ShotEasy</a>.</p>
+            <p>{page.mainText ?? 'Эта страница объясняет, как сжать фото. Для сжатия используйте основной инструмент:'} <a href={mainCompressorUrl} class="text-blue-600 underline">компрессор изображений в ShotEasy</a>.</p>
         </section>
 
         {page.sections.map(section => (
@@ -65,7 +67,7 @@ const mainCompressorUrl = getRelativeLocaleUrl('ru', '/image-compressor');
 
         <section class="rounded-md p-4 bg-green-100/40 text-xs">
             <h2 class="text-lg font-bold mb-2">Перейти к инструменту</h2>
-            <p class="mb-3">Готовы сжать фото? Откройте компрессор и уменьшите размер фото за минуту.</p>
+            <p class="mb-3">{page.ctaText ?? 'Готовы сжать фото? Откройте компрессор и уменьшите размер фото за минуту.'}</p>
             <a href={mainCompressorUrl} class="inline-flex items-center justify-center rounded-md bg-gray-900 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-gray-800">
                 Компрессор изображений
             </a>
