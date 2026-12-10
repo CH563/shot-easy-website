@@ -75,6 +75,14 @@ export default {
         name: 'Photo Dump',
         title: 'Photo Dump Maker'
     },
+    birthdayCard: {
+        name: 'Birthday',
+        title: 'Birthday Card Maker'
+    },
+    invitationCard: {
+        name: 'Invitation',
+        title: 'Invitation Card Maker'
+    },
     screenshot: {
         name: 'Screenshot',
         title: 'Take a screenshot'

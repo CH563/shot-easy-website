@@ -75,6 +75,14 @@ export default {
         name: 'Photo Dump',
         title: 'Collage photo en ligne'
     },
+    birthdayCard: {
+        name: 'Anniversaire',
+        title: "Carte d'anniversaire en ligne"
+    },
+    invitationCard: {
+        name: 'Invitation',
+        title: 'Invitation en ligne'
+    },
     screenshot: {
         name: 'capture d\'écran',
         title: 'prendre une capture d\'écran'

@@ -75,6 +75,14 @@ export default {
         name: 'Фотоколлаж',
         title: 'Фотоколлаж онлайн'
     },
+    birthdayCard: {
+        name: 'День рождения',
+        title: 'Открытка на день рождения онлайн'
+    },
+    invitationCard: {
+        name: 'Приглашение',
+        title: 'Приглашение онлайн'
+    },
     screenshot: {
         name: 'скриншот',
         title: 'сделать скриншот'

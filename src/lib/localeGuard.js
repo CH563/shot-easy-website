@@ -10,7 +10,7 @@ const NON_LOCALE_PREFIXES = [
   'contact', 'convert', 'csv-viewer', 'doc-viewer', 'excel-viewer',
   'image-compressor', 'long-image', 'ocr-pdf', 'pdf-split', 'pdf-tools',
   'pdf-viewer', 'photo-to-rounded', 'ppt-viewer', 'privacy-policy',
-  'qr-code-generator', 'qr-scanner', 'christmas-card', 'svg-to-mp4', 'photo-dump', 'screenshot-beautifier',
+  'qr-code-generator', 'qr-scanner', 'christmas-card', 'svg-to-mp4', 'photo-dump', 'birthday-card', 'invitation-card', 'screenshot-beautifier',
   'take-a-screenshot', 'terms-of-service', 'video-convert', 'audio-tools', 'camera-effects', 'viewer',
 ];
 
