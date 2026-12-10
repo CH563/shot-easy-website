@@ -354,6 +354,8 @@ const TOOL_FEATURES = {
     christmasCard: ['Photo-first Christmas and New Year card layouts and collages', 'Draggable stickers: Santa hat, antlers, snowman and more', 'PNG download, no upload, no watermark'],
     svgToMp4: ['Animated SVG to MP4, GIF and WebM', 'CSS and SMIL animation support', 'Transparent GIF/WebM, no upload, no watermark'],
     photoDump: ['Instagram photo dump carousel maker', 'Scrapbook, polaroid, grid and film collage layouts', 'PNG slides and ZIP download, no upload, no watermark'],
+    birthdayCard: ['Birthday card with photo or party template', 'Name, age badge, greeting and stickers', 'PNG download, no upload, no watermark'],
+    invitationCard: ['Birthday, wedding, baby shower and party invitations', 'Date, time, venue and RSVP fields, optional photo', 'PNG download, no upload, no watermark'],
     videoConvert: ['Video to GIF', 'Format conversion', 'Compression, trim, crop, audio extraction']
 };
 

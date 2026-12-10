@@ -17,6 +17,8 @@ import qrScanner from './qr-scanner';
 import christmasCard from './christmas-card';
 import svgToMp4 from './svg-to-mp4';
 import photoDump from './photo-dump';
+import birthdayCard from './birthday-card';
+import invitationCard from './invitation-card';
 
 export default {
     title: 'Скриншот онлайн и фоторедактор в браузере | ShotEasy',
@@ -52,5 +54,7 @@ export default {
     qrScanner,
     christmasCard,
     svgToMp4,
-    photoDump
+    photoDump,
+    birthdayCard,
+    invitationCard
 };

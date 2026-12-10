@@ -26,6 +26,8 @@ const localizedPages = [
   'christmas-card',
   'svg-to-mp4',
   'photo-dump',
+  'birthday-card',
+  'invitation-card',
   'ocr-pdf',
   'archive-viewer',
   'long-image',
