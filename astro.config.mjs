@@ -79,7 +79,8 @@ const ruBackgroundRemoverClusterPages = [
 ];
 
 const ruCompressorClusterPages = [
-  'kak-szhat-foto'
+  'kak-szhat-foto',
+  'kak-izmenit-razmer-izobrazheniya'
 ];
 
 const ruVideoConverterClusterPages = [
