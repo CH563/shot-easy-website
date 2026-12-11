@@ -10,6 +10,8 @@ import screenshot from './screenshot';
 import videoConvert from './videoConvert';
 import convert from './convert';
 import viewer from './viewer';
+import christmasCard from './christmas-card';
+import birthdayCard from './birthday-card';
 
 export default {
     title: 'Kostenloser Online-Fotoeditor',
@@ -36,5 +38,7 @@ export default {
     screenshot,
     videoConvert,
     convert,
-    viewer
+    viewer,
+    christmasCard,
+    birthdayCard
 }

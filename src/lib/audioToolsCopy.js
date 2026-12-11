@@ -103,7 +103,17 @@ const fr = {
   tool: { ...en.tool, upload: 'Cliquez ou déposez un audio/une vidéo ici', uploadHint: 'L’audio et la vidéo restent dans ce navigateur. Rien n’est envoyé.', process: 'Traiter l’audio', loading: 'Chargement de FFmpeg', load: 'Charger FFmpeg', ready: 'FFmpeg prêt', processing: 'Traitement', download: 'Télécharger', clear: 'Effacer', file: 'Fichier', size: 'Taille', duration: 'Durée', trim: 'Découpe', start: 'Début', end: 'Fin', settings: 'Réglages', output: 'Résultat', outputEmpty: 'Traitez un fichier pour prévisualiser le résultat.', command: 'Aperçu de la commande', log: 'Journal FFmpeg', format: 'Format de sortie', bitrate: 'Débit', sampleRate: 'Fréquence d’échantillonnage', channels: 'Canaux', auto: 'Auto', mono: 'Mono', stereo: 'Stéréo', speed: 'Vitesse', pitch: 'Hauteur', semitones: 'demi-tons', volume: 'Volume', fadeDuration: 'Durée du fondu', targetLoudness: 'Volume cible', loopCount: 'Lectures totales', operations: { convert: ['Convertir / Extraire', 'Changer de format ou extraire le son d’une vidéo'], speed: ['Vitesse', 'Changer le tempo sans voix aiguë'], pitch: ['Hauteur', 'Monter ou descendre la hauteur'], volume: ['Volume', 'Rendre plus fort ou plus faible'], normalize: ['Normaliser', 'Définir un niveau cible'], fade: ['Fondu', 'Fondu d’entrée et de sortie'], reverse: ['Inverser', 'Lire l’audio à l’envers'], loop: ['Boucle', 'Répéter le passage'], metadata: ['Métadonnées', 'Supprimer les métadonnées intégrées'] } },
 };
 
-const copies = { en, 'zh-CN': zh, ru, uk, fr };
+const de = {
+  ...en,
+  title: 'Audio-Tools online – Audio konvertieren, trimmen & extrahieren | ShotEasy',
+  description: 'Kostenlose Online-Audio-Tools im Browser: MP3, WAV, FLAC, OGG, AAC, M4A und Opus konvertieren, Audio aus Videos extrahieren, trimmen, Tempo oder Tonhöhe ändern, Lautstärke anpassen, normalisieren, ein-/ausblenden, rückwärts abspielen und loopen. Kein Upload, keine Anmeldung.',
+  keywords: 'audio converter online, mp3 converter, audio aus video extrahieren, audio trimmen online, audio geschwindigkeit ändern, tonhöhe ändern, audio normalisieren, wav zu mp3, flac zu mp3, opus converter',
+  badge: 'Lokale Audioverarbeitung · Kein Upload',
+  h1: 'Audio-Tools',
+  tip: 'Audio-Dateien lokal im Browser konvertieren, extrahieren, trimmen und bearbeiten. Deine Medien verlassen dieses Gerät nicht.'
+};
+
+const copies = { en, 'zh-CN': zh, ru, uk, fr, de };
 export function getAudioToolsCopy(locale) {
   return copies[locale] || en;
 }

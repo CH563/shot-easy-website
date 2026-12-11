@@ -178,7 +178,16 @@ const fr = {
   ],
 };
 
-const copies = { en, 'zh-CN': zh, ru, uk, fr, 'en-in': { ...en } };
+const de = {
+  ...en,
+  title: 'Kameraeffekte – Virtueller Hintergrund, Weichzeichnen & Verschönern',
+  description: 'Virtuellen Hintergrund, Weichzeichnen, Verschönern oder automatisches Framing direkt im Browser zur Kamera hinzufügen. Der Effekt läuft auf deinem Gerät mit WebGPU oder WebGL2 – dein Video wird nie hochgeladen.',
+  keywords: 'kameraeffekte online, virtueller hintergrund, hintergrund weichzeichnen kamera, kamera verschönern, auto framing, webcam effekte, lokale videoeffekte',
+  badge: 'longpipe · Lokale Verarbeitung',
+  tip: 'Virtueller Hintergrund, Weichzeichnen, Verschönern und automatisches Framing – direkt in deinem Browser'
+};
+
+const copies = { en, 'zh-CN': zh, ru, uk, fr, 'en-in': { ...en }, de };
 
 export function getCameraEffectsCopy(locale) {
   return copies[locale] || copies.en;

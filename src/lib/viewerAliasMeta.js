@@ -81,6 +81,14 @@ const routeTerms = {
     'csv-viewer': 'CSV 在线查看器',
     'pdf-viewer': 'PDF 在线查看器',
     'archive-viewer': 'ZIP 和 RAR 在线查看器'
+  },
+  de: {
+    'doc-viewer': 'DOCX-Viewer online',
+    'ppt-viewer': 'PPTX-Viewer online',
+    'excel-viewer': 'Excel-Viewer online',
+    'csv-viewer': 'CSV-Viewer online',
+    'pdf-viewer': 'PDF-Viewer online',
+    'archive-viewer': 'ZIP- & RAR-Archiv-Viewer online'
   }
 };
 
@@ -93,7 +101,8 @@ const titleBenefits = {
   vn: 'viewer miễn phí trong trình duyệt',
   uk: 'безкоштовний перегляд у браузері',
   ru: 'бесплатный просмотр в браузере',
-  'zh-CN': '免费浏览器本地查看'
+  'zh-CN': '免费浏览器本地查看',
+  de: 'Kostenloser Viewer im Browser'
 };
 
 const descriptionIntros = {
@@ -105,7 +114,8 @@ const descriptionIntros = {
   vn: 'Không cần cài đặt và tệp của bạn vẫn ở trong trình duyệt.',
   uk: 'Без встановлення, файли залишаються у вашому браузері.',
   ru: 'Без установки, файлы остаются в вашем браузере.',
-  'zh-CN': '无需安装，文件保留在浏览器中本地查看。'
+  'zh-CN': '无需安装，文件保留在浏览器中本地查看。',
+  de: 'Keine Installation nötig, deine Dateien bleiben in deinem Browser.'
 };
 
 const aliasKeywords = {
@@ -189,6 +199,14 @@ const routeSubtitles = {
     'csv-viewer': '在线打开 CSV 文件，用清晰表格快速查看行、列和数据内容。',
     'pdf-viewer': '在线打开 PDF 文件，在浏览器中本地渲染页面，无需安装 PDF 阅读器。',
     'archive-viewer': '在线打开 ZIP 和 RAR 压缩包，预览支持的文件，并下载解压后的内容。'
+  },
+  de: {
+    'doc-viewer': 'DOCX-Dateien online öffnen, ohne Word zu installieren. Dokumente werden lokal in deinem Browser gerendert.',
+    'ppt-viewer': 'PPTX-Präsentationen online öffnen, Folien durchsuchen und ohne PowerPoint ansehen.',
+    'excel-viewer': 'XLSX-Tabellen online öffnen und Arbeitsmappen direkt in deinem Browser prüfen.',
+    'csv-viewer': 'CSV-Dateien online in einer übersichtlichen Tabelle öffnen, um Zeilen und Spalten schnell zu prüfen.',
+    'pdf-viewer': 'PDF-Dateien online öffnen und Seiten lokal in deinem Browser rendern, ohne PDF-Reader.',
+    'archive-viewer': 'ZIP- und RAR-Archive online öffnen, unterstützte Dateien in der Vorschau ansehen und extrahierte Dateien herunterladen.'
   }
 };
 

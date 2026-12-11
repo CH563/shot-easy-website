@@ -42,5 +42,13 @@ export default {
     screenshot: {
         name: 'Screenshot',
         title: 'Screenshot erstellen'
+    },
+    christmasCard: {
+        name: 'Weihnachtskarte',
+        title: 'Weihnachtskarten-Maker'
+    },
+    birthdayCard: {
+        name: 'Geburtstag',
+        title: 'Geburtstagskarten-Maker'
     }
 }
