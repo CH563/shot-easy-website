@@ -13,7 +13,7 @@ export default {
     },
     remover: {
         name: 'Фон',
-        title: 'Видалити фон з фото'
+        title: 'Убрать фон онлайн'
     },
     blurBackground: {
         name: 'Розмиття',
@@ -49,7 +49,7 @@ export default {
     },
     pdfTools: {
         name: 'PDF',
-        title: 'Об’єднати і стиснути PDF'
+        title: 'Об’єднати PDF онлайн'
     },
     pdfSplit: {
         name: 'Розділити PDF',
