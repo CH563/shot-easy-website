@@ -57,11 +57,11 @@ export default {
     },
     qrCode: {
         name: 'QR code',
-        title: 'Générateur de QR code'
+        title: 'Créer un QR code gratuit'
     },
     qrScanner: {
         name: 'Scanner QR',
-        title: 'Scanner un QR code en ligne'
+        title: 'Scanner QR code en ligne'
     },
     christmasCard: {
         name: 'Carte de Noël',

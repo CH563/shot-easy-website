@@ -1,8 +1,8 @@
 export default {
-    title: 'Scanner un QR code en ligne gratuitement — par caméra ou image | ShotEasy',
-    description: 'Scannez des QR codes en ligne gratuitement dans votre navigateur. Pointez votre caméra vers un code ou envoyez-en une photo — traitement local, sans envoi sur un serveur et sans inscription.',
-    keywords: 'scanner qr code en ligne, scan qr code gratuit, lecteur qr code, lire qr code depuis image, scanner qr code avec caméra',
-    h1: 'Scanner un QR code en ligne',
+    title: 'Scanner QR code en ligne gratuitement — par caméra ou image | ShotEasy',
+    description: 'Scanner QR code en ligne gratuitement dans votre navigateur. Pointez votre caméra vers un code ou envoyez-en une photo — traitement local, sans envoi sur un serveur et sans inscription.',
+    keywords: 'scanner qr code en ligne, scan qr code en ligne, lecteur qr code en ligne, scan qr code gratuit, lire qr code depuis image, scanner qr code avec caméra',
+    h1: 'Scanner QR code en ligne',
     tip: 'Sans envoi : la lecture se fait dans votre navigateur',
     online: 'Scanner un QR code en ligne',
     onlineCont1: 'Lecteur de QR codes en ligne gratuit pour le quotidien. Pointez votre caméra vers un QR code ou envoyez-en une photo ou une capture d’écran, et lisez ce qu’il contient — un lien, un texte, un mot de passe Wi-Fi ou un contact — directement dans votre navigateur.',
