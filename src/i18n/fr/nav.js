@@ -49,7 +49,7 @@ export default {
     },
     pdfTools: {
         name: 'PDF',
-        title: 'Fusionner et compresser PDF'
+        title: 'Compresser un PDF'
     },
     pdfSplit: {
         name: 'Diviser PDF',
