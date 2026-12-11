@@ -1,8 +1,8 @@
 export default {
-    title: "Compresser des images en ligne gratuitement, sans envoi | ShotEasy",
+    title: "Redimensionner une image en ligne gratuitement — compresser et convertir | ShotEasy",
     description:
-        "Compresseur d'images en ligne gratuit : compression par lots, dossiers et téléchargement de tous les fichiers en un seul ZIP. Réglez la qualité, le format et la taille, formats JPG, JPEG, PNG, WebP, GIF, SVG et AVIF. Compression locale dans le navigateur via WebAssembly, sans envoi sur un serveur.",
-    keywords: "compresser image en ligne, réduire taille image, compresseur d'images, compresser JPG en ligne, compresser PNG en ligne, compresser WebP, compression d'images par lots, image compressor",
+        "Redimensionnez une image en ligne gratuitement : réglez la largeur et la hauteur, puis compressez et convertissez vos images par lots, formats JPG, JPEG, PNG, WebP, GIF, SVG et AVIF. Traitement local dans le navigateur via WebAssembly, sans envoi sur un serveur.",
+    keywords: "redimensionner image en ligne, redimensionner image, compresser image en ligne, réduire taille image, compresseur d'images, compresser JPG en ligne, compresser PNG en ligne, compresser WebP, compression d'images par lots, image compressor",
     tip: 'Pas téléchargé, compressez dans le navigateur avec Webassembly',
     online: 'Compresser les images en ligne',
     onlineCont1:
@@ -49,6 +49,10 @@ export default {
         {
             question: 'Puis-je compresser une image à une taille exacte en kilo-octets ?',
             answer: 'Il n\'y a pas de mode « jusqu\'à N Ko » exact. Réduisez la taille avec le curseur de qualité, le choix du format et le redimensionnement de l\'image.'
+        },
+        {
+            question: 'Puis-je supprimer le fond d\'une image ?',
+            answer: 'Non, cet outil ne supprime pas l\'arrière-plan : il redimensionne, compresse et convertit les images. Pour enlever le fond d\'une photo, utilisez notre outil de suppression d\'arrière-plan : /fr/background-remover/.'
         }
     ]
 };
