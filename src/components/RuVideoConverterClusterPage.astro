@@ -17,6 +17,8 @@ interface Props {
         h1: string;
         eyebrow: string;
         intro: string[];
+        mainText?: string;
+        ctaText?: string;
         sections: ClusterSection[];
         faq: FaqItem[];
     };
@@ -42,7 +44,7 @@ const mainVideoUrl = getRelativeLocaleUrl('ru', '/video-convert');
         <section class="mb-3 rounded-md p-4 bg-sky-100/40 text-xs [&>p]:mb-1">
             <div class="mb-1 text-sm">▣</div>
             <h2 class="text-lg font-bold mb-2">Главное</h2>
-            <p>Эта страница объясняет, как конвертировать видео. Для конвертации используйте основной инструмент: <a href={mainVideoUrl} class="text-blue-600 underline">конвертер видео в ShotEasy</a>.</p>
+            <p>{page.mainText ?? 'Эта страница объясняет, как конвертировать видео. Для конвертации используйте основной инструмент:'} <a href={mainVideoUrl} class="text-blue-600 underline">конвертер видео в ShotEasy</a>.</p>
         </section>
 
         {page.sections.map(section => (
@@ -65,7 +67,7 @@ const mainVideoUrl = getRelativeLocaleUrl('ru', '/video-convert');
 
         <section class="rounded-md p-4 bg-green-100/40 text-xs">
             <h2 class="text-lg font-bold mb-2">Перейти к инструменту</h2>
-            <p class="mb-3">Готовы конвертировать видео? Откройте конвертер и поменяйте формат, сожмите ролик или сделайте GIF за минуту.</p>
+            <p class="mb-3">{page.ctaText ?? 'Готовы конвертировать видео? Откройте конвертер и поменяйте формат, сожмите ролик или сделайте GIF за минуту.'}</p>
             <a href={mainVideoUrl} class="inline-flex items-center justify-center rounded-md bg-gray-900 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-gray-800">
                 Конвертер видео
             </a>

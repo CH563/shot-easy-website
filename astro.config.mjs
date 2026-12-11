@@ -86,7 +86,8 @@ const ruCompressorClusterPages = [
 ];
 
 const ruVideoConverterClusterPages = [
-  'kak-konvertirovat-video'
+  'kak-konvertirovat-video',
+  'kak-sdelat-gif-iz-video'
 ];
 
 const ruOcrClusterPages = [
