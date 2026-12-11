@@ -7,16 +7,16 @@ import { getViewerAliasMeta } from '../src/lib/viewerAliasMeta.js';
 import { getScreenshotToolCopy, getCaptureErrorKey } from '../src/lib/screenshotToolCopy.js';
 import { CONFIG, LANGUAGES_CODE } from '../src/lib/config.js';
 
-const targets = [['ru', 'doc-viewer', 'DOCX'], ['uk', 'ppt-viewer', 'PPTX'], ['fr', 'excel-viewer', 'XLSX']];
+const targets = [['ru', 'doc-viewer', 'DOCX', 'DOCX'], ['uk', 'ppt-viewer', 'PPTX', 'PPTX'], ['fr', 'excel-viewer', 'Excel', 'XLSX']];
 
 test('each priority landing has format-specific metadata, steps, limits and FAQs', () => {
-    for (const [locale, alias, format] of targets) {
+    for (const [locale, alias, h1Token, format] of targets) {
         const copy = getViewerLandingContent(locale, alias);
         const meta = getViewerAliasMeta({}, alias, locale);
         assert.equal(meta.title, copy.title);
         assert.equal(meta.description, copy.description);
         assert.equal(meta.tip, copy.intro);
-        assert.ok(meta.h1.includes(format));
+        assert.ok(meta.h1.includes(h1Token));
         assert.doesNotMatch(meta.title, /viewer/i);
         assert.equal(copy.steps.length, 3);
         assert.equal(copy.limits.length, 4);

@@ -259,8 +259,8 @@ const content = {
   },
   fr: {
     'excel-viewer': {
-      title: 'Ouvrir un fichier Excel XLSX en ligne gratuitement | ShotEasy',
-      h1: 'Ouvrir un fichier Excel XLSX en ligne',
+      title: 'Ouvrir Excel en ligne gratuitement | ShotEasy',
+      h1: 'Ouvrir Excel en ligne',
       description: 'Ouvrez un fichier Excel XLSX en ligne sans installer Excel. Consultez les feuilles gratuitement dans votre navigateur, avec un traitement local du fichier.',
       intro: 'Sélectionnez un classeur XLSX ou déposez-le ci-dessous pour consulter ses feuilles sans installer Excel. Le fichier est traité dans votre navigateur, sans être envoyé au serveur ShotEasy.',
       keywords: 'ouvrir excel en ligne, ouvrir xlsx en ligne, visionneuse excel en ligne',
@@ -343,8 +343,8 @@ const content = {
       featureList: ['Consultation locale des archives ZIP et RAR', 'Liste des fichiers de l’archive', 'Aperçu des fichiers de l’archive', 'Téléchargement de fichiers seuls']
     },
     'doc-viewer': {
-      title: 'Ouvrir un fichier Word DOCX en ligne gratuitement | ShotEasy',
-      h1: 'Ouvrir un fichier Word DOCX en ligne',
+      title: 'Ouvrir DOCX en ligne gratuitement | ShotEasy',
+      h1: 'Ouvrir DOCX en ligne',
       description: 'Ouvrez un fichier Word DOCX en ligne sans installer Word. Consultez les pages gratuitement dans votre navigateur, avec un traitement local du fichier.',
       intro: 'Sélectionnez un document DOCX ou déposez-le ci-dessous pour consulter ses pages sans installer Word. Le fichier est traité dans votre navigateur, sans être envoyé au serveur ShotEasy.',
       keywords: 'ouvrir docx en ligne, ouvrir fichier word en ligne, visionneuse docx en ligne',
