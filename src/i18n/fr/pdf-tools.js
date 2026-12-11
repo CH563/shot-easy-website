@@ -1,8 +1,8 @@
 export default {
-    title: 'Fusionner des PDF en ligne gratuitement et compresser un PDF | ShotEasy',
-    description: 'Fusionnez plusieurs PDF en un seul fichier et compressez vos PDF dans le navigateur. Gratuit, traitement local : sans envoi sur un serveur, sans inscription et sans filigrane.',
-    keywords: 'fusionner pdf en ligne, combiner pdf en ligne, compresser pdf en ligne, réduire taille pdf, fusionner pdf gratuit',
-    h1: 'Fusionner et compresser des PDF en ligne',
+    title: 'Compresser un PDF en ligne gratuitement — Fusionner des PDF | ShotEasy',
+    description: 'Compressez un PDF en ligne pour réduire sa taille, ou fusionnez plusieurs PDF en un seul fichier, dans le navigateur. Gratuit, traitement local : sans envoi sur un serveur, sans inscription et sans filigrane. Pour convertir une image en PDF (JPG en PDF, PNG en PDF), utilisez notre convertisseur.',
+    keywords: 'compresser pdf en ligne, compresser pdf, fusionner pdf en ligne, fusionner pdf, combiner pdf en ligne, réduire taille pdf, fusionner pdf gratuit, jpg en pdf, png en pdf',
+    h1: 'Compresser un PDF en ligne — fusionner des PDF',
     tip: 'Sans envoi : fusionnez et compressez vos PDF dans le navigateur',
     online: 'Fusionner et compresser des PDF en ligne',
     onlineCont1: 'Des outils PDF en ligne gratuits pour le travail quotidien. Rassemblez plusieurs fichiers PDF en un seul document, dans l’ordre de votre choix, ou réduisez la taille d’un PDF pour l’envoyer plus facilement par e-mail — tout cela dans votre navigateur, sans envoyer vos fichiers sur un serveur.',
