@@ -21,7 +21,7 @@ export default {
     },
     compressor: {
         name: 'Compresseur',
-        title: "Compresseur d'Images",
+        title: "Redimensionner une image",
     },
     longImage: {
         name: 'Image longue',
