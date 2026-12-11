@@ -1,8 +1,8 @@
 export default {
-    title: 'Générateur de QR code en ligne gratuit | ShotEasy',
-    description: 'Créez des QR codes en ligne gratuitement dans votre navigateur. Transformez un texte ou un lien en QR code avec vos couleurs et un niveau de correction d’erreur au choix — en local, sans envoi, sans inscription.',
-    keywords: 'générateur qr code en ligne, créer qr code gratuit, qr code en ligne, générer qr code pour lien, qr code sans inscription',
-    h1: 'Générateur de QR code en ligne',
+    title: 'Créer un QR code gratuit en ligne | ShotEasy',
+    description: 'Créez un QR code gratuit en ligne dans votre navigateur. Transformez un texte ou un lien en QR code avec vos couleurs et un niveau de correction d’erreur au choix — en local, sans envoi, sans inscription.',
+    keywords: 'créer un qr code gratuit, qr code gratuit en ligne, générateur qr code en ligne, créer qr code gratuit, qr code en ligne, générer qr code pour lien, qr code sans inscription',
+    h1: 'Créer un QR code gratuit en ligne',
     tip: 'Sans envoi : votre texte ne quitte pas le navigateur',
     online: 'Générateur de QR code en ligne',
     onlineCont1: 'Générateur de QR code en ligne gratuit pour le quotidien. Transformez un lien, un texte, une adresse e-mail ou un numéro de téléphone en QR code à scanner en quelques secondes — directement dans votre navigateur, sans rien envoyer à un serveur.',
