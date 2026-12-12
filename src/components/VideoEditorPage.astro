@@ -48,6 +48,13 @@ type CopyTriple = [string, string, string];
       </section>
 
       <section class="mx-auto mt-6 max-w-5xl rounded-xl border border-slate-100 bg-white/85 p-5 shadow-sm md:p-7">
+        <h2 class="text-xl font-extrabold text-slate-800">{copy.useCasesTitle}</h2>
+        <div class="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {copy.useCases.map((item: CopyTriple) => <article class="rounded-lg bg-slate-50 p-4"><div class="mb-2 text-xl">{item[0]}</div><h3 class="font-bold text-slate-800">{item[1]}</h3><p class="mt-2 text-sm leading-6 text-slate-600">{item[2]}</p></article>)}
+        </div>
+      </section>
+
+      <section class="mx-auto mt-6 max-w-5xl rounded-xl border border-slate-100 bg-white/85 p-5 shadow-sm md:p-7">
         <h2 class="text-xl font-extrabold text-slate-800">{copy.howTitle}</h2>
         <ol class="mt-5 grid gap-3 md:grid-cols-4">
           {copy.steps.map((step: CopyTriple) => <li class="relative rounded-lg border border-slate-100 p-4"><span class="text-3xl font-black text-blue-100">{step[0]}</span><h3 class="mt-1 font-bold text-slate-800">{step[1]}</h3><p class="mt-2 text-xs leading-5 text-slate-600">{step[2]}</p></li>)}
