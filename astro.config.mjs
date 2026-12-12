@@ -90,6 +90,10 @@ const ruVideoConverterClusterPages = [
   'kak-sdelat-gif-iz-video'
 ];
 
+const ruAudioClusterPages = [
+  'kak-izvlech-audio-iz-video'
+];
+
 const ruOcrClusterPages = [
   'kak-raspoznat-tekst'
 ];
@@ -150,6 +154,7 @@ const sitemapCustomPages = [
   ...ruBackgroundRemoverClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruCompressorClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruVideoConverterClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
+  ...ruAudioClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruOcrClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruDocxClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruPptxClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
