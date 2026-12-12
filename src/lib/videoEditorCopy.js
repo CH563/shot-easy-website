@@ -19,6 +19,15 @@ const en = {
     ['Frame presets', '16:9 exports at 1280×720, 9:16 at 720×1280 and 1:1 at 1080×1080. “Original” keeps the first clip’s size and pads the rest to match.'],
     ['Honest limits', 'Export re-encodes every frame, so long or high-resolution videos are slow and depend on your device memory and CPU. Short clips work best.'],
   ],
+  useCasesTitle: 'Made for the clips you already shoot',
+  useCases: [
+    ['📱', 'TikTok, Reels and Shorts', 'Pick the 9:16 frame, trim the dead air off each phone clip, stack the best takes in order, add a title and a music track, and export a 720×1280 MP4 ready to post. Vertical clips fill the frame; horizontal ones are padded, never stretched.'],
+    ['▶️', 'YouTube videos', 'Join screen recordings, B-roll and talking-head takes into one 16:9 video. Trim each clip to the useful part, lay background music under your voice at low volume, and export at 1280×720 for upload.'],
+    ['𝕏', 'Posts for X', 'Cut a long recording down to the moment that matters, add a title so it reads with the sound off, and export 16:9 or 1:1 — square video takes more room in the timeline and plays well on phones.'],
+    ['🛍️', 'Product demos', 'Stitch a few short product shots into one demo: unboxing, close-up, in-use. Add the product name as a title, mute the room noise, and put music underneath for a clean shop or landing-page video.'],
+    ['✈️', 'Travel montages', 'Turn a camera roll of trip clips into one story: order the shots, trim each to a few seconds, add the destination as a title and a favourite song as the soundtrack — without uploading your memories anywhere.'],
+    ['🐾', 'Family and pet clips', 'Merge the best seconds from a dozen short videos of kids or pets, cut the shaky starts and ends, and share one tidy MP4 with family instead of a pile of raw files.'],
+  ],
   howTitle: 'How to edit a video',
   steps: [
     ['1', 'Add clips', 'Drop one or more video files. They stay in this browser tab.'],
@@ -71,6 +80,15 @@ const ru = {
     ['FFmpeg в браузере', 'Инструмент загружает ffmpeg.wasm по требованию и рендерит в Web Worker, поэтому страница не зависает, пока видео обрабатывается локально.'],
     ['Пресеты кадра', '16:9 экспортируется в 1280×720, 9:16 — в 720×1280, 1:1 — в 1080×1080. «Оригинал» сохраняет размер первого клипа и дополняет остальные под него.'],
     ['Честные ограничения', 'Экспорт перекодирует каждый кадр, поэтому длинные видео и видео в высоком разрешении обрабатываются медленно и зависят от памяти и процессора устройства. Короткие клипы работают лучше всего.'],
+  ],
+  useCasesTitle: 'Для клипов, которые вы уже снимаете',
+  useCases: [
+    ['📱', 'TikTok, Reels и Shorts', 'Выберите кадр 9:16, обрежьте паузы в каждом клипе с телефона, расставьте лучшие дубли по порядку, добавьте заголовок и музыку — и экспортируйте MP4 720×1280, готовый к публикации. Вертикальные клипы заполнят кадр, горизонтальные дополнятся полями без растягивания.'],
+    ['▶️', 'Видео для YouTube', 'Склейте записи экрана, перебивки и говорящую голову в одно видео 16:9. Обрежьте каждый клип до полезной части, подложите фоновую музыку тихо под голос и экспортируйте в 1280×720 для загрузки.'],
+    ['𝕏', 'Посты для X', 'Вырежьте из длинной записи момент, который важен, добавьте заголовок, чтобы видео читалось без звука, и экспортируйте в 16:9 или 1:1 — квадратное видео занимает больше места в ленте и хорошо смотрится на телефоне.'],
+    ['🛍️', 'Демо продукта', 'Соберите несколько коротких кадров продукта в одно демо: распаковка, крупный план, использование. Название продукта — заголовком, шум комнаты уберите, снизу — музыку: чистое видео для магазина или лендинга.'],
+    ['✈️', 'Монтаж из путешествий', 'Превратите галерею отпускных клипов в одну историю: расставьте кадры по порядку, обрежьте каждый до нескольких секунд, добавьте название места заголовком и любимую песню саундтреком — не загружая воспоминания никуда.'],
+    ['🐾', 'Семья и питомцы', 'Склейте лучшие секунды из десятка коротких видео с детьми или питомцами, отрежьте дрожащие начала и концы и отправьте родным один аккуратный MP4 вместо кучи сырых файлов.'],
   ],
   howTitle: 'Как смонтировать видео',
   steps: [
