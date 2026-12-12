@@ -32,6 +32,7 @@ const localizedPages = [
   'archive-viewer',
   'long-image',
   'video-convert',
+  'video-editor',
   'audio-tools',
   'camera-effects',
   'background-remover',

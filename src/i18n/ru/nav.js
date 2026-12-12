@@ -31,6 +31,10 @@ export default {
         name: 'Video',
         title: 'Video Convert',
     },
+    videoEditor: {
+        name: 'Видеоредактор',
+        title: 'Видео редактор онлайн бесплатно',
+    },
     audioTools: {
         name: 'Аудио',
         title: 'Аудио инструменты',
