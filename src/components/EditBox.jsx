@@ -54,7 +54,7 @@ export default function App({ selectPhoto, pasteImage }) {
                 <input ref={fileInput} type="file" id="file" hidden accept="image/jpeg,image/webp,image/png,image/gif,image/bmp,image/heic,image/heif" onChange={onSelectChange} />
                 <span className="text-sm text-slate-600">{pasteImage}</span>
             </div>
-            <div className="h-[600px] min-h-[500px] rounded-md shadow-lg">
+            <div className="rounded-md shadow-lg" style={{ height: 'var(--editor-height, 600px)' }}>
                 {isReader && <FilerobotImageEditor
                     source={photoUrl}
                     defaultSavedImageName={photoName}

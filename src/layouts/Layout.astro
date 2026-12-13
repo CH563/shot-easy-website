@@ -30,6 +30,9 @@ const languagesCode = LANGUAGES_CODE as {[key: string]: string};
 const pathParts = pathname.split('/').filter(Boolean);
 const currentLocaleFromPath = CONFIG.locals.find(item => item.toLowerCase() === pathParts[0]?.toLowerCase());
 const pagePath = currentLocaleFromPath ? pathParts.slice(1) : pathParts;
+// Keep Auto ads off the photo editor while the site-wide experiment runs.
+// After stripping the locale, only the homepage has no remaining path.
+const isPhotoEditor = pagePath.length === 0;
 const toLocalizedPath = (targetLocale: string) => {
     const segments = targetLocale === 'en' ? pagePath : [targetLocale, ...pagePath];
     return segments.length ? `/${segments.join('/')}/` : '/';
@@ -123,7 +126,9 @@ const resolvedAlternates = languageAlternates === false ? undefined : (languageA
         })('dataLayer','GTM-N69NVBDF');
         </script>
         <!-- End Google Tag Manager -->
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4182383692865291" crossorigin="anonymous"></script>
+        {!isPhotoEditor && (
+            <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4182383692865291" crossorigin="anonymous"></script>
+        )}
     </head>
     <body>
         <!-- Google Tag Manager (noscript) -->

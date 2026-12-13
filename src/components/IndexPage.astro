@@ -43,10 +43,10 @@ const browserType = getBrowserType(Astro.request?.headers?.get('User-Agent'));
 ---
 
 <div class="home-glow" aria-hidden="true"></div>
-<div class="container py-8 relative z-10 flex-1">
+<div class="container home-content py-8 relative z-10 flex-1">
     <h1 class="home-title">{t.feature}</h1>
     <p class="home-intro">{copy.intro}</p>
-    <div class="min-h-[672px]">
+    <div class="photo-workspace">
         <EditBox client:only="react" selectPhoto={copy.selectPhoto} pasteImage={copy.pasteImage} />
     </div>
     <nav class="related-tools" aria-label={l.footerToolsTitle || 'ShotEasy'}>
@@ -145,6 +145,17 @@ const browserType = getBrowserType(Astro.request?.headers?.get('User-Agent'));
 })}/>
 
 <style>
+    /* Reserve room before React mounts so the links below the canvas stay in place. */
+    .photo-workspace {
+        --editor-height: 600px;
+        min-height: calc(var(--editor-height) + 72px);
+    }
+    @supports (height: 100svh) {
+        .photo-workspace { --editor-height: clamp(480px, 100svh - 310px, 600px); }
+        @media (max-width: 719px) {
+            .photo-workspace { --editor-height: clamp(440px, 100svh - 336px, 600px); }
+        }
+    }
     .other-apps { margin: 44px auto 4px; text-align: center; color: #19243b; }
     .other-apps h2 { font-size: 18px; font-weight: 650; letter-spacing: -.4px; }
     .other-apps ul { display: grid; grid-template-columns: repeat(6, 1fr); max-width: 576px; margin: 14px auto 0; }
@@ -185,7 +196,10 @@ const browserType = getBrowserType(Astro.request?.headers?.get('User-Agent'));
     #how-to-take-a-screenshot h3 { font-size: 16px; font-weight: 600; color: #19243b; }
     #how-to-take-a-screenshot .grid p { color: #536078; line-height: 1.65; font-size: 14px; }
     @media (max-width: 719px) {
-        .home-intro { font-size: 14px; }
+        .home-content { padding: 20px 16px 32px; }
+        .home-title { font-size: 28px; margin: 0 auto 8px; }
+        .home-intro { font-size: 14px; margin-bottom: 16px; line-height: 1.5; }
+        .photo-workspace { min-height: calc(var(--editor-height) + 100px); }
         .related-tools { gap: 6px 14px; }
     }
 </style>
