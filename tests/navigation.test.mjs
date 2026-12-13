@@ -40,7 +40,7 @@ const redirects = [
     ['/EN-IN/viewer/', '/en-in/viewer/'],
     ['/en', '/'],
     ['/zh-cn/', '/zh-CN/'],
-    ['/sitemap.xml', '/sitemap-index.xml'],
+    ['/sitemap.xml/', '/sitemap.xml'],
     ['/EN/take-a-screenshot/', '/take-a-screenshot/'],
     ['/ru/index.html', '/ru/'],
     ['/fr/editor/', '/fr/'],

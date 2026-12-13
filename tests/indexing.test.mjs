@@ -8,6 +8,31 @@ const base = process.env.SEO_BASE_URL;
 const localBuild = process.env.SEO_CHECK_BUILD && base &&
     ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname);
 
+const locations = xml => Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]);
+
+test('robots and pages advertise one direct sitemap with the complete canonical URL set', { skip: !process.env.SEO_CHECK_BUILD }, async () => {
+    const staticFile = name => readFile('.vercel/output/static/' + name, 'utf8');
+    const [robots, page, direct, index, localized] = await Promise.all(
+        ['robots.txt', 'about/index.html', 'sitemap.xml', 'sitemap-index.xml', 'sitemap-0.xml'].map(staticFile)
+    );
+    assert.deepEqual(robots.split(/\r?\n/).filter(line => /^sitemap:/i.test(line)), ['Sitemap: ' + CONFIG.website + '/sitemap.xml']);
+    assert.match(page, /<link rel="sitemap"[^>]+href="\/sitemap\.xml"/);
+    assert.deepEqual(locations(index), [CONFIG.website + '/sitemap-0.xml']);
+    assert.match(direct, /<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
+    assert.doesNotMatch(direct, /<sitemapindex|<xhtml:/);
+    const urls = locations(direct);
+    assert.deepEqual(urls, locations(localized));
+    assert.equal(new Set(urls).size, urls.length);
+    assert.ok(urls.every(url => url.startsWith(CONFIG.website + '/') && !/[?#]/.test(url)));
+    if (localBuild) {
+        for (const [path, text] of [['/sitemap.xml', direct], ['/sitemap-index.xml', index], ['/sitemap-0.xml', localized]]) {
+            const result = await fetch(new URL(path, base), { redirect: 'manual' });
+            assert.equal(result.status, 200, path);
+            assert.equal(await result.text(), text, path);
+        }
+    }
+});
+
 test('the production router lets legacy redirects reach clients without forcing a 404', { skip: !localBuild }, async () => {
     const { routes } = JSON.parse(await readFile('.vercel/output/config.json', 'utf8'));
     for (const [path, target] of [
@@ -31,7 +56,7 @@ test('the production router lets legacy redirects reach clients without forcing 
 
 test('sitemap targets are indexable and internal links resolve without redirects', { skip: !localBuild }, async () => {
     const xml = await readFile('.vercel/output/static/sitemap-0.xml', 'utf8');
-    const urls = new Set(Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]));
+    const urls = new Set(locations(xml));
     assert.ok(urls.has(CONFIG.website + '/'));
     const alternates = new Map();
     const inbound = new Set();

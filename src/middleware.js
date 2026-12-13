@@ -14,9 +14,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
         url.pathname = url.pathname.slice(localizedBlogMatch[1].length + 1) || '/blog';
         return redirectToPath();
     }
-    // Unknown locale spellings and the sitemap alias get a single 301 to the
-    // canonical address (/en -> /, /zh-cn/ -> /zh-CN/, /sitemap.xml ->
-    // /sitemap-index.xml). Anything else unknown is not a redirect.
+    // Noncanonical URL spellings get a single 301 to the canonical address
+    // (/en -> /, /zh-cn/ -> /zh-CN/, /SITEMAP.XML -> /sitemap.xml).
     // Paths starting with // are left to the trailing-slash rule below,
     // which collapses the leading slashes first.
     if (!url.pathname.startsWith('//')) {

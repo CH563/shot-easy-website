@@ -2,9 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getLocaleRedirect, isKnownLocale, isUnknownLocalePath } from '../src/lib/localeGuard.js';
 
-test('sitemap.xml redirects to the real sitemap', () => {
-    assert.equal(getLocaleRedirect('/sitemap.xml'), '/sitemap-index.xml');
-    assert.equal(getLocaleRedirect('/SITEMAP.XML'), '/sitemap-index.xml');
+test('canonical sitemaps do not redirect and alternate spellings resolve once', () => {
+    for (const path of ['/sitemap.xml', '/sitemap-index.xml', '/sitemap-0.xml']) {
+        assert.equal(getLocaleRedirect(path), null);
+    }
+    assert.equal(getLocaleRedirect('/SITEMAP.XML'), '/sitemap.xml');
+    assert.equal(getLocaleRedirect('/sitemap.xml/'), '/sitemap.xml');
     assert.equal(getLocaleRedirect('/sitemap.xml/extra'), null);
 });
 

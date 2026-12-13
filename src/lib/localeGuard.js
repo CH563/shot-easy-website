@@ -24,7 +24,7 @@ const canonicalLocale = (segment) => {
 export const isKnownLocale = (segment) => CONFIG.locals.includes(segment);
 
 // A root-relative destination without a query, or null for an existing URL.
-// - /sitemap.xml -> /sitemap-index.xml (the real sitemap)
+// - /SITEMAP.XML or /sitemap.xml/ -> the static /sitemap.xml
 // - /en -> / (the English homepage lives at the root, /en/ is a duplicate)
 // - a locale spelled with the wrong case -> its canonical spelling, rest kept
 //   (/zh-cn/take-a-screenshot/ -> /zh-CN/take-a-screenshot/)
@@ -33,7 +33,9 @@ export const getLocaleRedirect = (pathname = '/') => {
     const parts = splitPath(pathname);
     if (parts.length === 0) return null;
     const [first, ...rest] = parts;
-    if (parts.length === 1 && first.toLowerCase() === 'sitemap.xml') return '/sitemap-index.xml';
+    if (parts.length === 1 && first.toLowerCase() === 'sitemap.xml') {
+        return pathname === '/sitemap.xml' ? null : '/sitemap.xml';
+    }
     const canonical = first.toLowerCase() === 'in' ? 'en-in' : canonicalLocale(first);
     const page = canonical ? rest : parts;
     if (page.length === 1) {
