@@ -1,100 +1,128 @@
 ---
 import { getRelativeLocaleUrl } from '@lib/localePaths';
+import { getLocale, getLang } from '@i18n/index';
+import { navigationCopy } from '@i18n/toolNavigation';
 import Logo from '@components/Logo.astro';
-import {getLocale, getLang} from '@i18n/index';
-const { pathname } = Astro.url;
+import './navigation/header.css';
+
 const { locale } = Astro.params;
 const lang = getLocale(locale);
 const l = getLang(locale);
-// Merge with the English nav so every locale shows the same 20 links;
-// locales without a translation for a tool fall back to its English name.
 const nav = { ...getLang('en').nav, ...l.nav };
-const index = getRelativeLocaleUrl(lang);
-const groups = nav.navGroups || getLang('en').nav.navGroups;
-const item = (path: string, key: string) => ({
-    pathname: getRelativeLocaleUrl(lang, path),
-    title: nav[key].title,
-    name: nav[key].name
-});
-const optItem = (cond: unknown, path: string, key: string) => cond ? [item(path, key)] : [];
+const copy = navigationCopy[lang] ?? navigationCopy.en;
+const current = Astro.url.pathname.toLowerCase();
+const item = (path: string, key: string) => {
+    const href = getRelativeLocaleUrl(lang, path);
+    const label = nav[key] ?? { name: 'OCR', title: 'OCR & Editable PDF' };
+    return {
+        key, href, active: href.toLowerCase() === current,
+        name: copy.names?.[key] ?? label.name,
+        description: copy.descriptions?.[key] ?? label.title,
+        keywords: [label.name, label.title, navigationCopy.en.names?.[key], path].join(' ')
+    };
+};
+const optItem = (available: unknown, path: string, key: string) => available ? [item(path, key)] : [];
+const editor = item('/', 'editor');
+const screenshot = item('/take-a-screenshot', 'screenshot');
+const compressor = item('/image-compressor', 'compressor');
+const convert = item('/convert', 'convert');
+const shortcuts = { editor, screenshot, compressor, convert };
 const navGroups = [
-    {
-        label: groups.screenshot,
-        items: [
-            item('/take-a-screenshot', 'screenshot'),
-            item('/screenshot-beautifier', 'beautifier'),
-            item('/long-image', 'longImage'),
-            ...optItem(nav.cameraEffects, '/camera-effects', 'cameraEffects')
-        ]
-    },
-    {
-        label: groups.image,
-        items: [
-            { pathname: index, title: nav.editor.title, name: nav.editor.name },
-            item('/photo-to-rounded', 'rounded'),
-            item('/background-remover', 'remover'),
-            item('/blur-background-online', 'blurBackground'),
-            item('/image-compressor', 'compressor'),
-            item('/christmas-card', 'christmasCard'),
-            item('/photo-dump', 'photoDump'),
-            item('/birthday-card', 'birthdayCard'),
-            item('/invitation-card', 'invitationCard')
-        ]
-    },
-    {
-        label: groups.convert,
-        items: [
-            item('/convert', 'convert'),
-            item('/video-convert', 'videoConvert'),
-            item('/video-editor', 'videoEditor'),
-            item('/audio-tools', 'audioTools'),
-            item('/svg-to-mp4', 'svgToMp4')
-        ]
-    },
-    {
-        label: groups.documents,
-        items: [
-            item('/viewer', 'viewer'),
-            ...optItem(nav.pdfTools, '/pdf-tools', 'pdfTools'),
-            ...optItem(nav.pdfSplit, '/pdf-split', 'pdfSplit'),
-            {
-                pathname: getRelativeLocaleUrl(lang, '/ocr-pdf'),
-                title: lang === 'zh-CN' ? 'OCR 文字识别与 PDF 编辑器' : 'OCR & Editable PDF',
-                name: 'OCR'
-            }
-        ]
-    },
-    {
-        label: groups.qr,
-        items: [
-            ...optItem(nav.qrCode, '/qr-code-generator', 'qrCode'),
-            ...optItem(nav.qrScanner, '/qr-scanner', 'qrScanner')
-        ]
-    }
-].filter(group => group.items.length > 0);
-const flatList = navGroups.flatMap(group => group.items);
-const isCurrent = (path: string) => pathname.toLocaleLowerCase() === path.toLocaleLowerCase();
+    { id: 'images', items: [
+        editor, compressor, item('/background-remover', 'remover'),
+        item('/blur-background-online', 'blurBackground'), item('/photo-to-rounded', 'rounded')
+    ] },
+    { id: 'screenshots', items: [
+        screenshot, item('/screenshot-beautifier', 'beautifier'), item('/long-image', 'longImage'),
+        ...optItem(nav.cameraEffects, '/camera-effects', 'cameraEffects')
+    ] },
+    { id: 'files', items: [
+        convert, item('/viewer', 'viewer'), item('/pdf-tools', 'pdfTools'),
+        item('/pdf-split', 'pdfSplit'), item('/ocr-pdf', 'ocr')
+    ] },
+    { id: 'media', items: [
+        item('/video-editor', 'videoEditor'), item('/video-convert', 'videoConvert'),
+        item('/svg-to-mp4', 'svgToMp4'), item('/audio-tools', 'audioTools')
+    ] },
+    { id: 'cards', items: [
+        item('/photo-dump', 'photoDump'), item('/birthday-card', 'birthdayCard'),
+        item('/invitation-card', 'invitationCard'), item('/christmas-card', 'christmasCard')
+    ] },
+    { id: 'qr', items: [item('/qr-code-generator', 'qrCode'), item('/qr-scanner', 'qrScanner')] }
+] as const;
+const activeGroup = navGroups.find(group => group.items.some(tool => tool.active))?.id ?? 'images';
 ---
 
-<header class="mx-auto flex w-full max-w-[1400px] flex-col gap-3 px-4 py-3 relative z-10 select-none md:flex-row md:flex-wrap md:items-center">
-    <div class="flex items-center justify-center md:justify-start">
-        <a href={index} class="flex items-center gap-2 font-extrabold text-lg text-gray-700"><Logo height={42} />ShotEasy</a>
-    </div>
-    <nav class="hidden md:flex flex-1 flex-wrap items-center justify-center gap-x-0.5 gap-y-1 min-w-0 text-sm text-slate-600 bg-white rounded-3xl px-2 py-1">
-        {navGroups.map((group, groupIndex) => (
-            <span aria-label={group.label} class="flex items-center gap-0.5 whitespace-nowrap">
-                {groupIndex > 0 && <span class="mx-1 h-4 w-px bg-slate-200" aria-hidden="true" />}
-                {group.items.map(item => {
-                    if (isCurrent(item.pathname)) return (<span class="rounded-xl px-1.5 py-1 bg-blue-600 text-white">{item.name}</span>)
-                    return (<a href={item.pathname} title={item.title} class="rounded-xl px-1.5 py-1 hover:bg-sky-50 hover:text-blue-600">{item.name}</a>)
-                })}
-            </span>
-        ))}
-    </nav>
-    <nav class="grid grid-cols-4 justify-center gap-1 w-full max-w-[340px] text-center text-[11px] text-slate-600 bg-white rounded-3xl p-1 px-1 sm:max-w-full md:hidden [&_span]:rounded-xl [&_span]:px-1.5 [&_span]:bg-blue-600 [&_span]:text-white [&_a]:rounded-xl [&_a]:px-1.5 hover:[&_a]:bg-sky-50 hover:[&_a]:text-blue-600">
-        {flatList.map(item => {
-            if (isCurrent(item.pathname)) return (<span>{item.name}</span>)
-            return (<a href={item.pathname} title={item.title}>{item.name}</a>)
-        })}
+<header class="tool-nav">
+    <nav aria-label="ShotEasy">
+        <a class="brand" href={editor.href} data-google-vignette="false"><Logo height={36} width={36} />ShotEasy</a>
+        <button class="search-trigger mobile" aria-label={copy.search} type="button">
+            <span class="lens" aria-hidden="true"></span>
+        </button>
+        <details class="directory">
+            <summary>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <rect x=".8" y=".8" width="6.1" height="6.1" rx="1.6" /><rect x="11" y=".8" width="6.1" height="6.1" rx="1.6" />
+                    <rect x=".8" y="11" width="6.1" height="6.1" rx="1.6" /><rect x="11" y="11" width="6.1" height="6.1" rx="1.6" />
+                </svg>
+                {copy.all}<span class="chevron"></span>
+            </summary>
+            <div class="nav-panel tool-menu">
+                <button class="search-trigger mobile" type="button">
+                    <span class="lens" aria-hidden="true"></span>{copy.search}
+                </button>
+                {navGroups.map(group => (
+                    <section aria-labelledby={'heading-' + group.id}>
+                        <h2>
+                            <img src={'/navigation/' + group.id + '.svg'} alt="" width="34" height="34" />
+                            <span id={'heading-' + group.id}>{copy.groups[group.id]}</span>
+                            <button type="button" class="group-toggle mobile" aria-labelledby={'heading-' + group.id}
+                                aria-controls={'tools-' + group.id} aria-expanded={group.id === activeGroup}>
+                                <span class="chevron"></span>
+                            </button>
+                        </h2>
+                        <div id={'tools-' + group.id} class="group-links">
+                            {group.items.map(tool => (
+                                <a href={tool.href} aria-current={tool.active ? 'page' : undefined} data-google-vignette="false"
+                                    data-tool={tool.key} data-keywords={tool.keywords} data-description={tool.description}>
+                                    {tool.name}
+                                </a>
+                            ))}
+                        </div>
+                    </section>
+                ))}
+            </div>
+        </details>
+        <div class="shortcuts">
+            {Object.entries(shortcuts).map(([key, tool]) => (
+                <a href={tool.href} aria-current={tool.active ? 'page' : undefined} data-google-vignette="false">
+                    {copy.quick[key as keyof typeof shortcuts]}
+                </a>
+            ))}
+        </div>
+        <div class="tool-search">
+            <label class="search-field">
+                <span class="lens" aria-hidden="true"></span>
+                <input type="search" placeholder={copy.search} aria-label={copy.search} autocomplete="off" spellcheck="false"
+                    role="combobox" aria-controls="tool-results" aria-expanded="false" aria-autocomplete="list" enterkeyhint="search" />
+                <kbd class="search-key" aria-hidden="true">/</kbd>
+            </label>
+            <button type="button" class="clear mobile" aria-label={copy.clear} hidden>×</button>
+            <button type="button" class="cancel mobile">{copy.cancel}</button>
+            <div class="nav-panel results-panel" hidden>
+                <div id="tool-results" role="listbox" aria-label={copy.search}></div>
+                <p class="no-results" role="status" hidden>{copy.empty}</p>
+                <div class="key-help" aria-hidden="true">
+                    <span><kbd>↑</kbd><kbd>↓</kbd>{copy.navigate}</span>
+                    <span><kbd>↵</kbd>{copy.open}</span>
+                    <span><kbd>Esc</kbd>{copy.close}</span>
+                </div>
+            </div>
+        </div>
+        <div class="nav-shade" aria-hidden="true"></div>
     </nav>
 </header>
+
+<script>
+    import './navigation/header';
+</script>

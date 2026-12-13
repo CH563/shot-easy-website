@@ -1,5 +1,5 @@
 export default {
-    feature: "Modifier, redimensionner et filtrer n'importe quelle photo",
+    feature: 'Éditeur photo en ligne gratuit',
     noSign: 'Aucune inscription requise.',
     online: 'Un moyen plus rapide de modifier des photos en ligne',
     free: 'gratuitement',

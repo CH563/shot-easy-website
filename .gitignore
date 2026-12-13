@@ -30,3 +30,6 @@ pnpm-debug.log*
 
 # Superpowers brainstorming companion
 .superpowers/
+
+# Local design sources and review screenshots
+/designs/

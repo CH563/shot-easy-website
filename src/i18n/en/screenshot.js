@@ -2,8 +2,9 @@ export default {
     title: 'Take a Screenshot Online, No Install | ShotEasy',
     description: 'Take a screenshot online in your browser. Capture a window or browser tab, crop it, copy it or save it — no plugin, no install and no sign-up.',
     keywords: 'take screenshot online, screenshot online no install, capture window screenshot, browser screenshot tool, online screenshot tool',
-    tip: 'Not uploaded and editing in browser',
-    intro1: 'Capture a window or browser tab right here, crop it, and save or copy it in seconds — no app to install. For one-click full-page screenshots, use the ShotEasy browser extension, then beautify the result in the Screenshot Beautifier.',
+    h1: 'Take a screenshot online',
+    tip: 'Capture and edit in your browser.',
+    intro1: 'Capture a screen, window or browser tab. Crop the screenshot, copy it or save it as a PNG without uploading it.',
     faqTitle: 'Screenshot FAQ',
     faq: [
         {
@@ -42,17 +43,17 @@ export default {
     captureTechTitle: 'Powered by the browser screen capture API',
     captureTechCont1: 'ShotEasy uses navigator.mediaDevices.getDisplayMedia to ask the browser for screen capture permission, so no plugin or screenshot app is required.',
     captureTechCont2: 'You can capture your desktop, browser tab, chat window, game screen, or any app window, then crop, copy, and save it as a full replacement for a system screenshot tool or separate screenshot software.',
-    can: 'Can I use the screenshot tool provided by Windows/MacOS?',
+    can: 'How to take a screenshot on Windows or Mac',
     canWin: 'Screenshot on Windows PC',
     canWin1: 'Click on the window you want to capture.',
-    canWin2: 'Press <span>PrtScn</span> key.',
-    canWin3: 'Click back on this Screenshot page and press <span>Ctrl</span> + <span>V</span> keys.',
-    canMac: 'Screenshot on MacOS',
-    canMac1: 'Click on the window you want to capture.',
+    canWin2: 'Press <span>Win</span> + <span>Shift</span> + <span>S</span> and select an area.',
+    canWin3: 'Return to ShotEasy and press <span>Ctrl</span> + <span>V</span> to paste your screenshot.',
+    canMac: 'Screenshot on Mac',
+    canMac1: 'Hold Control with any shortcut below to copy the screenshot. Paste it here with Command + V.',
     canMacScreen: 'Screenshot of screen',
-    canMacScreen1: 'Press <span>shift</span> + <span>⌘command</span> + <span>3</span> keys.',
+    canMacScreen1: 'Press <span>Shift</span> + <span>⌘</span> + <span>3</span>.',
     canMacWin: 'Screenshot of window',
-    canMacWin1: 'Press <span>shift</span> + <span>⌘command</span> + <span>4</span> + <span>space</span> keys.',
+    canMacWin1: 'Press <span>Shift</span> + <span>⌘</span> + <span>4</span>, then press <span>Space</span> and click a window.',
     canMacCrop: 'Screenshot with crop',
-    canMacCrop1: 'Press <span>shift</span> + <span>⌘command</span> + <span>4</span> keys.'
+    canMacCrop1: 'Press <span>Shift</span> + <span>⌘</span> + <span>4</span>.'
 }

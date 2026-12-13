@@ -18,6 +18,14 @@ const routeTerms = {
     'pdf-viewer': 'PDF Viewer Online',
     'archive-viewer': 'ZIP & RAR Archive Viewer Online'
   },
+  id: {
+    'doc-viewer': 'Buka file DOCX online',
+    'ppt-viewer': 'Buka presentasi PPTX online',
+    'excel-viewer': 'Buka file Excel online',
+    'csv-viewer': 'Buka file CSV online',
+    'pdf-viewer': 'Buka file PDF online',
+    'archive-viewer': 'Buka RAR dan ZIP online'
+  },
   es: {
     'doc-viewer': 'Visor DOCX online',
     'ppt-viewer': 'Visor PPTX online',
@@ -94,6 +102,7 @@ const routeTerms = {
 
 const titleBenefits = {
   en: 'Free Browser-Based Viewer',
+  id: 'Gratis tanpa instalasi',
   es: 'visor gratis en el navegador',
   fr: 'visionneuse gratuite dans le navigateur',
   ja: '無料ブラウザビューア',
@@ -107,6 +116,7 @@ const titleBenefits = {
 
 const descriptionIntros = {
   en: 'No installation required and your files stay in your browser.',
+  id: 'File tetap di perangkat Anda.',
   es: 'Sin instalación y con archivos que permanecen en tu navegador.',
   fr: 'Sans installation, avec des fichiers qui restent dans votre navigateur.',
   ja: 'インストール不要で、ファイルはブラウザ内に残ります。',
@@ -135,6 +145,14 @@ const routeSubtitles = {
     'csv-viewer': 'Open CSV files online in a clean table preview for quick row and column checks.',
     'pdf-viewer': 'Open PDF files online and render pages locally in your browser without installing a PDF reader.',
     'archive-viewer': 'Open ZIP and RAR archives online, preview supported files, and download extracted items.'
+  },
+  id: {
+    'doc-viewer': 'Baca dokumen DOCX di browser tanpa memasang Word.',
+    'ppt-viewer': 'Telusuri slide PPTX tanpa memasang PowerPoint.',
+    'excel-viewer': 'Lihat isi lembar kerja XLSX di browser tanpa memasang Excel.',
+    'csv-viewer': 'Periksa baris dan kolom file CSV sebagai tabel.',
+    'pdf-viewer': 'Baca halaman PDF langsung di browser.',
+    'archive-viewer': 'Telusuri folder di dalam arsip dan unduh file pilihan.'
   },
   es: {
     'doc-viewer': 'Abre archivos DOCX online sin instalar Word. Los documentos se renderizan localmente en tu navegador.',

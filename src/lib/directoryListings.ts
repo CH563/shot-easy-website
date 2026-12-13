@@ -1,0 +1,16 @@
+type Listing = {
+    name: string;
+    href: string;
+} & ({ icon: string; badge?: never } | { badge: string; icon?: never });
+
+// Add one row per directory. Use an icon next to the name, or a full badge
+// containing its own wordmark. Keep both kinds of artwork in public/listings.
+export const directoryListings: Listing[] = [
+    { name: 'Twelve Tools', href: 'https://twelve.tools', icon: '/listings/twelve.png' },
+    // Restore https://launchtory.com/projects/shoteasy-fun when the listing is published.
+    { name: 'Launchtory', href: 'https://launchtory.com/', icon: '/listings/launchtory.png' },
+    { name: 'Launched Tools', href: 'https://launched.tools/tools/shoteasy', icon: '/listings/launched.png' },
+    { name: 'ShowMySites', href: 'https://showmysites.com', icon: '/listings/showmysites.png' },
+    { name: 'Yo.directory', href: 'https://yo.directory', icon: '/listings/yo.png' },
+    { name: 'ToolDirs', href: 'https://tooldirs.com', icon: '/listings/tooldirs.png' }
+];

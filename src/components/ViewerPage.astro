@@ -21,68 +21,52 @@ const seoContent = getToolSeoContent(lang, 'viewer', routeMeta);
 const landing = getViewerLandingContent(lang, alias);
 const faqs = landing?.faqs || t.faqs;
 const toolCopy = { ...t.tool, ...landing?.tool };
-type ViewerCard = { title: string; desc: string; icon: string };
+type ViewerCard = { title: string; desc: string };
 type FeatureSection = { title: string; body: string };
 type FaqItem = { question: string; answer: string };
-const cardRoutes = [
-    '/doc-viewer',
-    '/excel-viewer',
-    '/ppt-viewer',
-    '/csv-viewer',
-    '/pdf-viewer',
-    '/archive-viewer'
-];
-const cardTopBorders = [
-    'border-t-blue-500',
-    'border-t-emerald-500',
-    'border-t-amber-500',
-    'border-t-cyan-500',
-    'border-t-rose-500',
-    'border-t-violet-500'
-];
+const formats = [
+    { slug: 'doc-viewer', label: 'DOCX', color: '#2563d6' },
+    { slug: 'excel-viewer', label: 'XLSX', color: '#13845c' },
+    { slug: 'ppt-viewer', label: 'PPTX', color: '#cd562b' },
+    { slug: 'csv-viewer', label: 'CSV', color: '#097e90' },
+    { slug: 'pdf-viewer', label: 'PDF', color: '#cf394e' },
+    { slug: 'archive-viewer', label: 'ZIP', color: '#7452cf' }
+].map((format, index) => ({ ...format, card: t.cards[index] as ViewerCard }));
+const related = formats.filter(format => format.slug !== alias);
 ---
 
-<div class="container py-8 relative z-10 flex-1">
-    <h1 class="text-4xl text-center leading-[42px] font-bold mb-1 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">{routeMeta.h1 || t.h1 || nav.viewer.title}</h1>
-    <p class="text-slate-600 text-center mb-5">{routeMeta.tip || t.tip}</p>
-    {landing && <div id="file-viewer" class="pb-8 min-h-[320px]">
+<div class="container viewer-page py-8 relative z-10 flex-1">
+    <div class="viewer-intro">
+        <h1>{routeMeta.h1 || t.h1 || nav.viewer.title}</h1>
+        <p>{routeMeta.tip || t.tip}</p>
+    </div>
+    <div id="file-viewer">
         <ViewerTool client:only="react" copy={toolCopy} />
-    </div>}
-    {landing && <h2 class="text-lg font-bold mb-3 text-slate-800">{landing.relatedTitle}</h2>}
-    <div class="grid grid-cols-1 gap-3 mb-6 sm:grid-cols-2 lg:grid-cols-3">
-        {t.cards.map((item: ViewerCard, index: number) => (
-            <a
-                href={getRelativeLocaleUrl(lang, cardRoutes[index] || '/viewer')}
-                title={item.title}
-                class:list={[
-                    'group block rounded-md border border-t border-slate-100 bg-white/80 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2',
-                    cardTopBorders[index] || 'border-t-blue-500'
-                ]}
-            >
-                <div class="mb-2 text-xl text-blue-600">{item.icon === 'FileText' ? '📄' : item.icon === 'Table2' ? '📊' : item.icon === 'Presentation' ? '🖥️' : item.icon === 'Rows3' ? '📋' : item.icon === 'Archive' ? '🗂️' : '📕'}</div>
-                <h2 class="text-base font-bold text-slate-800 group-hover:text-blue-600">{item.title}</h2>
-                <p class="mt-2 text-sm leading-6 text-slate-600">{item.desc}</p>
+    </div>
+    {landing && <h2 class="related-title">{landing.relatedTitle}</h2>}
+    <nav class="formats" aria-label={landing?.relatedTitle || nav.viewer.title}>
+        {related.map(({ slug, label, color, card }) => (
+            <a href={getRelativeLocaleUrl(lang, '/' + slug)} data-google-vignette="false" title={card.desc}>
+                <span class="format-icon" aria-hidden="true" style={{ color }}>{label}</span>
+                <span>{card.title}</span>
             </a>
         ))}
-    </div>
-    {!landing && <div class="pb-12 min-h-[560px]">
-        <ViewerTool client:only="react" copy={t.tool} />
-    </div>}
+    </nav>
     {landing ? (
-        <>
-            <section class="my-8 rounded-md border border-slate-100 bg-white/80 p-5 shadow-sm" aria-labelledby="viewer-steps">
-                <h2 id="viewer-steps" class="text-2xl font-extrabold text-slate-800">{landing.stepsTitle}</h2>
+        <div class="guide-pair">
+            <section aria-labelledby="viewer-steps">
+                <h2 id="viewer-steps">{landing.stepsTitle}</h2>
                 <ol class="mt-3 list-decimal pl-5 text-sm leading-7 text-slate-600">
                     {landing.steps.map((step: string) => <li>{step}</li>)}
                 </ol>
             </section>
-            <section class="my-8 rounded-md border border-slate-100 bg-white/80 p-5 shadow-sm" aria-labelledby="viewer-limits">
-                <h2 id="viewer-limits" class="text-2xl font-extrabold text-slate-800">{landing.limitsTitle}</h2>
+            <section aria-labelledby="viewer-limits">
+                <h2 id="viewer-limits">{landing.limitsTitle}</h2>
                 <ul class="mt-3 list-disc pl-5 text-sm leading-7 text-slate-600">
                     {landing.limits.map((limit: string) => <li>{limit}</li>)}
                 </ul>
             </section>
-        </>
+        </div>
     ) : (
         <>
     <section class="mb-3 rounded-md p-4 bg-sky-100/40 text-xs [&>p]:mb-1">
@@ -153,3 +137,36 @@ const cardTopBorders = [
         }
     }))
 })}/>
+
+<style>
+    .viewer-page { max-width: 1240px; color: #19243b; }
+    .viewer-intro { text-align: center; margin: 0 auto 26px; max-width: 820px; text-wrap: balance; }
+    .viewer-intro h1 { font-size: clamp(28px, 3vw, 38px); line-height: 1.18; letter-spacing: -.03em; font-weight: 750; }
+    .viewer-intro p { margin-top: 12px; font-size: 15px; line-height: 1.6; color: #55647c; }
+    #file-viewer { min-height: 244px; margin-bottom: 30px; }
+    #file-viewer :global(.viewer-drop .ant-upload-drag) {
+        min-height: 244px; border-radius: 20px; border-color: #afc4ed; background: linear-gradient(120deg,#f2f7ff,#fff 50%,#f6f3ff);
+    }
+    #file-viewer :global(.viewer-drop .ant-upload-drag:is(:hover, :focus-within, .ant-upload-drag-hover)) {
+        border-color: #275deb; box-shadow: 0 0 0 3px #275deb12;
+    }
+    .related-title { font-size: 17px; font-weight: 650; margin-bottom: 12px; }
+    .formats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin-bottom: 28px; }
+    .formats a { display: flex; align-items: center; gap: 11px; padding: 14px; background: white; border: 1px solid #e4eaf4; border-radius: 12px; font-size: 13px; font-weight: 550; line-height: 1.45; }
+    .formats a:is(:hover,:focus-visible) { border-color: #a7c1ff; color: #2155d5; }
+    .format-icon { display: grid; flex: none; width: 36px; height: 41px; place-items: center; padding-top: 4px;
+        background: color-mix(in srgb,currentColor 10%,white); border-radius: 5px; font-size: 10px; font-weight: 750;
+        clip-path: polygon(0 0,70% 0,100% 26%,100% 100%,0 100%); }
+    .guide-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; margin: 32px 0; }
+    .guide-pair h2 { font-size: 20px; line-height: 1.4; font-weight: 680; letter-spacing: -.4px; }
+    .guide-pair li::marker { color: #3262d4; font-weight: 600; }
+    @media (max-width: 1060px) { .formats { grid-auto-flow: row; grid-template-columns: repeat(3,minmax(0,1fr)); } }
+    @media (max-width: 720px) {
+        .viewer-intro { margin-bottom: 20px; }
+        .viewer-intro p { font-size: 14px; }
+        .formats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+        .formats a { padding: 10px; gap: 7px; font-size: 12px; overflow-wrap: anywhere; }
+        .format-icon { width: 30px; height: 35px; font-size: 9px; }
+        .guide-pair { grid-template-columns: 1fr; gap: 22px; }
+    }
+</style>

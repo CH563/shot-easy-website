@@ -170,19 +170,25 @@ test('Russian screenshot breadcrumb entities always use production URLs', { skip
     ]);
 });
 
-test('the header nav is flat: every tool link is visible, no hover dropdown', async () => {
+test('the navigation offers four shortcuts and a searchable native tool directory', async () => {
     const header = await readFile(new URL('../src/components/Header.astro', import.meta.url), 'utf8');
-    assert.ok(!header.includes('group-hover'), 'no hover dropdown');
-    assert.ok(!header.includes('aria-haspopup'), 'no dropdown button');
-    assert.ok(!header.includes('▾'), 'no dropdown chevron');
-    assert.ok(!header.includes('absolute top-full'), 'no dropdown panel');
-    // The desktop nav renders the grouped links directly as <a> tags.
-    assert.match(header, /hidden md:flex flex-1 flex-wrap/);
-    // Logo and nav share one row on desktop: the header is a flex row and
-    // the nav takes the remaining width instead of its own strip.
-    assert.match(header, /md:flex-row/);
-    assert.ok(header.includes('flex-1'), 'desktop nav shares the logo row');
-    assert.ok(!header.includes('uppercase tracking-wider'), 'no group labels taking row width');
-    assert.ok(header.includes('navGroups.map'), 'desktop nav iterates the groups');
-    assert.ok(header.includes('{item.name}'), 'desktop nav renders each item name');
+    assert.match(header, /<details class="directory">[\s\S]*?<summary>/);
+    assert.match(header, /role="combobox" aria-controls="tool-results"/);
+    assert.match(header, /id="tool-results" role="listbox"/);
+    assert.match(header, /const shortcuts = \{ editor, screenshot, compressor, convert \}/);
+    assert.match(header, /href=\{tool.href\} aria-current=/);
+    const { navigationCopy } = await import('../src/i18n/toolNavigation.ts');
+    const categories = ['images', 'screenshots', 'files', 'media', 'cards', 'qr'];
+    const expected = Object.keys(navigationCopy.en.names);
+    assert.equal(expected.length, 24);
+    for (const lang of CONFIG.locals) {
+        const copy = navigationCopy[lang];
+        assert.deepEqual(Object.keys(copy.groups), categories, lang);
+        assert.deepEqual(Object.keys(copy.quick), ['editor', 'screenshot', 'compressor', 'convert'], lang);
+        assert.ok(copy.all && copy.cancel && copy.search && copy.empty, lang);
+        if (copy.names) {
+            assert.deepEqual(Object.keys(copy.names).sort(), [...expected].sort(), lang);
+            assert.deepEqual(Object.keys(copy.descriptions).sort(), [...expected].sort(), lang);
+        }
+    }
 });

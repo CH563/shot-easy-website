@@ -1,5 +1,7 @@
 const en = {
-    intro: 'ShotEasy is a free browser toolkit for editing photos and screenshots, compressing and converting images, viewing documents, and converting videos. Common file workflows run locally in your browser, without uploading the selected files to ShotEasy servers.',
+    intro: 'Crop, resize and annotate photos or screenshots in your browser. ShotEasy keeps your images on this device. No account required.',
+    selectPhoto: 'Choose a photo', pasteImage: 'or paste an image',
+    otherApps: 'More from us',
     faqTitle: 'Questions about ShotEasy',
     about: 'About',
     contact: 'Contact',
@@ -15,7 +17,9 @@ export const homepageCopy = {
     en,
     'en-in': en,
     'zh-CN': {
-        intro: 'ShotEasy 是免费的浏览器工具集，可编辑照片和截图、压缩和转换图片、查看文档，以及转换视频。常见文件工作流直接在浏览器中运行，无需将所选文件上传到 ShotEasy 服务器。',
+        intro: '在浏览器里裁剪图片、调整尺寸或标注截图。ShotEasy 在本地处理图片，无需登录或上传。',
+        selectPhoto: '选择图片', pasteImage: '或直接粘贴图片',
+        otherApps: '我们的其他工具',
         faqTitle: '关于 ShotEasy 的常见问题', about: '关于', contact: '联系',
         questions: [
             ['ShotEasy 可以免费使用吗？', '可以。浏览器工具无需注册账号或付费订阅，网站包含广告。'],
@@ -25,7 +29,9 @@ export const homepageCopy = {
         ]
     },
     es: {
-        intro: 'ShotEasy es un conjunto gratuito de herramientas de navegador para editar fotos y capturas, comprimir y convertir imágenes, ver documentos y convertir vídeos. Los flujos habituales procesan los archivos localmente, sin subirlos a los servidores de ShotEasy.',
+        intro: 'Recorta, cambia el tamaño y anota fotos o capturas en tu navegador. ShotEasy procesa la imagen en tu dispositivo sin pedirte una cuenta.',
+        selectPhoto: 'Elegir una foto', pasteImage: 'o pega una imagen',
+        otherApps: 'Más herramientas nuestras',
         faqTitle: 'Preguntas sobre ShotEasy', about: 'Acerca de', contact: 'Contacto',
         questions: [
             ['¿ShotEasy es gratuito?', 'Sí. Las herramientas no requieren una cuenta ni una suscripción de pago. El sitio incluye publicidad.'],
@@ -35,7 +41,9 @@ export const homepageCopy = {
         ]
     },
     fr: {
-        intro: 'ShotEasy est une boîte à outils gratuite dans le navigateur pour modifier des photos et captures, compresser et convertir des images, consulter des documents et convertir des vidéos. Les opérations courantes traitent les fichiers localement, sans les envoyer aux serveurs ShotEasy.',
+        intro: 'Recadrez, redimensionnez et annotez vos photos ou captures d’écran dans votre navigateur. ShotEasy traite vos images sur votre appareil, sans inscription.',
+        selectPhoto: 'Choisir une photo', pasteImage: 'ou collez une image',
+        otherApps: 'Nos autres outils',
         faqTitle: 'Questions sur ShotEasy', about: 'À propos', contact: 'Contact',
         questions: [
             ['ShotEasy est-il gratuit ?', 'Oui. Les outils ne nécessitent ni compte ni abonnement payant. Le site contient de la publicité.'],
@@ -45,7 +53,9 @@ export const homepageCopy = {
         ]
     },
     de: {
-        intro: 'ShotEasy bietet kostenlose Browser-Werkzeuge zum Bearbeiten von Fotos und Screenshots, Komprimieren und Konvertieren von Bildern, Anzeigen von Dokumenten und Konvertieren von Videos. Übliche Dateiabläufe laufen lokal im Browser, ohne die ausgewählten Dateien auf ShotEasy-Server hochzuladen.',
+        intro: 'Fotos und Screenshots zuschneiden, skalieren und beschriften. ShotEasy verarbeitet die Bilder direkt im Browser, ohne Anmeldung.',
+        selectPhoto: 'Foto auswählen', pasteImage: 'oder Bild einfügen',
+        otherApps: 'Weitere Tools von uns',
         faqTitle: 'Fragen zu ShotEasy', about: 'Über uns', contact: 'Kontakt',
         questions: [
             ['Ist ShotEasy kostenlos?', 'Ja. Die Werkzeuge benötigen kein Konto und kein kostenpflichtiges Abonnement. Die Website enthält Werbung.'],
@@ -55,7 +65,9 @@ export const homepageCopy = {
         ]
     },
     'pt-br': {
-        intro: 'ShotEasy é um conjunto gratuito de ferramentas no navegador para editar fotos e capturas, comprimir e converter imagens, visualizar documentos e converter vídeos. Os fluxos comuns processam os arquivos localmente, sem enviá-los aos servidores do ShotEasy.',
+        intro: 'Recorte, redimensione e anote fotos ou capturas de tela no navegador. O ShotEasy processa as imagens no seu dispositivo, sem cadastro.',
+        selectPhoto: 'Escolher uma foto', pasteImage: 'ou cole uma imagem',
+        otherApps: 'Outras ferramentas nossas',
         faqTitle: 'Perguntas sobre o ShotEasy', about: 'Sobre', contact: 'Contato',
         questions: [
             ['O ShotEasy é gratuito?', 'Sim. As ferramentas não exigem conta nem assinatura paga. O site inclui anúncios.'],
@@ -65,7 +77,9 @@ export const homepageCopy = {
         ]
     },
     ja: {
-        intro: 'ShotEasy は、写真やスクリーンショットの編集、画像の圧縮・変換、文書の閲覧、動画の変換ができる無料のブラウザーツール集です。一般的なファイル処理はブラウザー内で実行され、選択したファイルを ShotEasy のサーバーにアップロードする必要はありません。',
+        intro: 'ShotEasy なら、写真やスクリーンショットの切り抜き、サイズ変更、注釈の追加がブラウザでできます。画像のアップロードや登録は不要です。',
+        selectPhoto: '写真を選択', pasteImage: 'または画像を貼り付け',
+        otherApps: 'その他のアプリ',
         faqTitle: 'ShotEasy についてのよくある質問', about: 'このサイトについて', contact: 'お問い合わせ',
         questions: [
             ['ShotEasy は無料ですか？', 'はい。ブラウザーツールはアカウント登録や有料契約なしで利用できます。サイトには広告が表示されます。'],
@@ -75,7 +89,9 @@ export const homepageCopy = {
         ]
     },
     ko: {
-        intro: 'ShotEasy는 사진과 스크린샷 편집, 이미지 압축 및 변환, 문서 보기, 동영상 변환을 위한 무료 브라우저 도구 모음입니다. 일반적인 파일 작업은 브라우저에서 로컬로 실행되어 선택한 파일을 ShotEasy 서버에 업로드할 필요가 없습니다.',
+        intro: 'ShotEasy로 브라우저에서 사진과 스크린샷을 자르고 크기를 조절하거나 메모를 추가하세요. 가입이나 이미지 업로드가 필요 없습니다.',
+        selectPhoto: '사진 선택', pasteImage: '또는 이미지 붙여넣기',
+        otherApps: '다른 도구 둘러보기',
         faqTitle: 'ShotEasy 자주 묻는 질문', about: '소개', contact: '문의',
         questions: [
             ['ShotEasy는 무료인가요?', '네. 브라우저 도구는 계정이나 유료 구독 없이 사용할 수 있습니다. 사이트에는 광고가 포함됩니다.'],
@@ -85,7 +101,9 @@ export const homepageCopy = {
         ]
     },
     hi: {
-        intro: 'ShotEasy फ़ोटो और स्क्रीनशॉट संपादित करने, चित्रों को संपीड़ित और परिवर्तित करने, दस्तावेज़ देखने और वीडियो परिवर्तित करने के लिए मुफ़्त ब्राउज़र टूलकिट है। सामान्य फ़ाइल कार्य ब्राउज़र में स्थानीय रूप से चलते हैं और चुनी गई फ़ाइलों को ShotEasy सर्वर पर अपलोड करने की आवश्यकता नहीं होती।',
+        intro: 'ShotEasy में फ़ोटो और स्क्रीनशॉट काटें, उनका आकार बदलें और उन पर लिखें। आपका ब्राउज़र ही तस्वीरें संपादित करता है। खाते की ज़रूरत नहीं है।',
+        selectPhoto: 'फ़ोटो चुनें', pasteImage: 'या इमेज पेस्ट करें',
+        otherApps: 'हमारे अन्य टूल',
         faqTitle: 'ShotEasy के बारे में प्रश्न', about: 'परिचय', contact: 'संपर्क',
         questions: [
             ['क्या ShotEasy मुफ़्त है?', 'हाँ। ब्राउज़र टूल के लिए खाते या सशुल्क सदस्यता की आवश्यकता नहीं है। वेबसाइट पर विज्ञापन हैं।'],
@@ -95,7 +113,9 @@ export const homepageCopy = {
         ]
     },
     id: {
-        intro: 'ShotEasy adalah kumpulan alat browser gratis untuk mengedit foto dan tangkapan layar, mengompres dan mengonversi gambar, melihat dokumen, serta mengonversi video. Alur kerja umum memproses file secara lokal di browser, tanpa mengunggah file yang dipilih ke server ShotEasy.',
+        intro: 'Potong, ubah ukuran, dan beri anotasi pada foto atau tangkapan layar di browser. ShotEasy memproses gambar di perangkat Anda tanpa perlu akun.',
+        selectPhoto: 'Pilih foto', pasteImage: 'atau tempel gambar',
+        otherApps: 'Alat kami lainnya',
         faqTitle: 'Pertanyaan tentang ShotEasy', about: 'Tentang', contact: 'Kontak',
         questions: [
             ['Apakah ShotEasy gratis?', 'Ya. Alat browser tidak memerlukan akun atau langganan berbayar. Situs menyertakan iklan.'],
@@ -105,7 +125,9 @@ export const homepageCopy = {
         ]
     },
     vn: {
-        intro: 'ShotEasy là bộ công cụ trình duyệt miễn phí để chỉnh sửa ảnh và ảnh chụp màn hình, nén và chuyển đổi ảnh, xem tài liệu và chuyển đổi video. Các tác vụ tệp thông thường chạy cục bộ trong trình duyệt, không cần tải tệp đã chọn lên máy chủ ShotEasy.',
+        intro: 'Cắt, đổi kích thước và chú thích ảnh ngay trong trình duyệt. ShotEasy xử lý ảnh trên thiết bị của bạn mà không cần đăng ký.',
+        selectPhoto: 'Chọn ảnh', pasteImage: 'hoặc dán ảnh',
+        otherApps: 'Các công cụ khác của chúng tôi',
         faqTitle: 'Câu hỏi về ShotEasy', about: 'Giới thiệu', contact: 'Liên hệ',
         questions: [
             ['ShotEasy có miễn phí không?', 'Có. Công cụ không yêu cầu tài khoản hoặc gói đăng ký trả phí. Trang web có quảng cáo.'],
@@ -115,7 +137,9 @@ export const homepageCopy = {
         ]
     },
     uk: {
-        intro: 'ShotEasy — безкоштовний набір браузерних інструментів для редагування фото та скриншотів, стиснення й конвертації зображень, перегляду документів і конвертації відео. Типові операції виконуються локально в браузері без завантаження вибраних файлів на сервери ShotEasy.',
+        intro: 'Обрізайте фото й скриншоти, змінюйте розмір і додавайте підписи. ShotEasy обробляє зображення у браузері без реєстрації.',
+        selectPhoto: 'Вибрати фото', pasteImage: 'або вставте зображення',
+        otherApps: 'Інші наші інструменти',
         faqTitle: 'Запитання про ShotEasy', about: 'Про проєкт', contact: 'Контакти',
         questions: [
             ['Чи безкоштовний ShotEasy?', 'Так. Інструменти не потребують облікового запису або платної підписки. На сайті є реклама.'],
@@ -125,7 +149,9 @@ export const homepageCopy = {
         ]
     },
     ru: {
-        intro: 'ShotEasy — бесплатный набор браузерных инструментов для редактирования фото и скриншотов, сжатия и конвертации изображений, просмотра документов и конвертации видео. Типовые операции выполняются локально в браузере без загрузки выбранных файлов на серверы ShotEasy.',
+        intro: 'Обрезайте фото и скриншоты, меняйте размер и добавляйте подписи. ShotEasy обрабатывает изображения в браузере без регистрации.',
+        selectPhoto: 'Выбрать фото', pasteImage: 'или вставьте изображение',
+        otherApps: 'Другие наши инструменты',
         faqTitle: 'Вопросы о ShotEasy', about: 'О проекте', contact: 'Контакты',
         questions: [
             ['ShotEasy бесплатный?', 'Да. Инструменты не требуют учётной записи или платной подписки. На сайте есть реклама.'],

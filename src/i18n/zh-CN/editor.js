@@ -1,5 +1,5 @@
 export default {
-    feature: '编辑、调整大小和美化任何照片',
+    feature: '免费在线图片编辑器',
     noSign: '无需注册。',
     online: '更快捷的在线编辑照片方式',
     free: '免费',

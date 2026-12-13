@@ -1,5 +1,5 @@
 export default {
-    feature: 'Edit, Resize, and Filter any photos',
+    feature: 'Free Online Photo Editor',
     noSign: 'No sign up required.',
     online: 'A faster way to edit photos online',
     free: 'for free',

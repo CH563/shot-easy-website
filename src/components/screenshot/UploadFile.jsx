@@ -7,7 +7,7 @@ import state from '@states/screenshot';
 import { fileToDataURL } from '@lib/utils';
 import { getScreenshotToolCopy } from '@lib/screenshotToolCopy';
 
-export default observer(({ copy = getScreenshotToolCopy() }) => {
+export default observer(({ copy = getScreenshotToolCopy(), primary = false }) => {
     const [messageApi, contextHolder] = message.useMessage();
     const openImage = async file => {
         try {
@@ -31,7 +31,7 @@ export default observer(({ copy = getScreenshotToolCopy() }) => {
             beforeUpload={beforeUpload}
             showUploadList={false}
         >
-            <Button type="link" size="small">{copy.openImage}</Button>
+            <Button type={primary ? "primary" : "link"} size={primary ? "large" : "middle"}>{copy.openImage}</Button>
         </Upload>
         <p className="text-slate-500 text-xs mt-1">{copy.pasteHint}</p>
         </>

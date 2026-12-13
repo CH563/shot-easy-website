@@ -51,8 +51,9 @@ test('cluster landing redirects land on the requested locale tool page, never a 
 
 const baseUrl = process.env.LOCALE_PARITY_BASE_URL;
 
-test('every locale homepage shows all 18 header links and every locale convert page renders the full directory', { skip: !baseUrl }, async () => {
+test('every locale homepage includes all 24 tools and every locale convert page renders the full directory', { skip: !baseUrl }, async () => {
     const toolPaths = [
+        '/', '/video-editor/', '/svg-to-mp4/', '/photo-dump/', '/invitation-card/', '/birthday-card/', '/christmas-card/',
         '/take-a-screenshot/', '/screenshot-beautifier/', '/long-image/', '/camera-effects/',
         '/photo-to-rounded/', '/background-remover/', '/blur-background-online/', '/image-compressor/',
         '/convert/', '/video-convert/', '/audio-tools/', '/viewer/', '/pdf-tools/', '/pdf-split/',
@@ -65,8 +66,12 @@ test('every locale homepage shows all 18 header links and every locale convert p
         const homeHtml = await home.text();
         assert.doesNotMatch(homeHtml, /Internal server error/, `${prefix}/ body`);
         const header = homeHtml.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)[1];
+        const directory = header.match(/<details\b[^>]*>([\s\S]*?)<\/details>/)[1];
+        assert.equal((directory.match(/<section\b/g) || []).length, 6, locale);
+        assert.equal((directory.match(/data-tool="/g) || []).length, 24, locale);
+        assert.equal((directory.match(/aria-current="page"/g) || []).length, 1, locale);
         for (const tool of toolPaths) {
-            assert.ok(header.includes(`href="${prefix}${tool}"`), `${prefix}/ header missing ${tool}`);
+            assert.ok(directory.includes(`href="${prefix}${tool}"`), `${prefix}/ directory missing ${tool}`);
         }
         const convert = await fetch(new URL(`${prefix}/convert/`, baseUrl), { signal: AbortSignal.timeout(30000) });
         assert.equal(convert.status, 200, `${prefix}/convert/`);

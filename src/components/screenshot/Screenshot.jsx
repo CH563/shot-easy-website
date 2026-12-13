@@ -9,6 +9,7 @@ import { getScreenshotToolCopy, getCaptureErrorKey } from '@lib/screenshotToolCo
 
 /** @param {{ copy?: ReturnType<typeof getScreenshotToolCopy> }} props */
 function Screenshot({ copy = getScreenshotToolCopy() }) {
+    const canCapture = typeof navigator.mediaDevices?.getDisplayMedia === 'function';
     const [ImageBox, setImageBox] = useState(null);
     const [loading, setLoading] = useState(true);
     const [capturing, setCapturing] = useState(false);
@@ -26,10 +27,6 @@ function Screenshot({ copy = getScreenshotToolCopy() }) {
     }, [copy]);
     const toCapture = async () => {
         setError('');
-        if (!navigator.mediaDevices?.getDisplayMedia) {
-            setError(copy.captureUnsupported);
-            return;
-        }
         setCapturing(true);
         try {
             const value = await captureScreen({ throwOnError: true });
@@ -41,15 +38,25 @@ function Screenshot({ copy = getScreenshotToolCopy() }) {
         }
     }
     let component = (
-        <div className="text-center py-16">
-            <Button className="[&_span]:align-middle" style={{
-                width: 'min(320px, 100%)',
-                height: '54px'
-            }} size="large" type="primary" icon={<Icon name="Camera" size={25} />} loading={loading || capturing} disabled={!ImageBox} onClick={toCapture}>{copy.capture}</Button>
-            <p className="text-slate-500 text-xs mt-2 max-w-lg mx-auto">{copy.captureHint}</p>
+        <div className="mx-auto max-w-3xl rounded-3xl border border-white bg-white/90 px-5 py-8 text-center shadow-[0_8px_36px_#2838670a] sm:px-10">
+            {canCapture && (
+                <Button
+                    className="[&_span]:align-middle"
+                    style={{ width: 'min(320px, 100%)', height: 50, borderRadius: 12 }}
+                    size="large"
+                    type="primary"
+                    icon={<Icon name="Camera" size={24} />}
+                    loading={loading || capturing}
+                    disabled={!ImageBox}
+                    onClick={toCapture}
+                >{copy.capture}</Button>
+            )}
+            <p className="text-slate-600 text-sm mt-3 max-w-lg mx-auto">
+                {canCapture ? copy.captureHint : copy.captureUnsupported}
+            </p>
             {error && <p role="alert" className="text-red-600 text-sm mt-3 max-w-lg mx-auto">{error}</p>}
-            <div className="pt-1">
-                <UploadFile copy={copy} />
+            <div className={canCapture ? "mt-5 border-t border-slate-100 pt-4" : "mt-4"}>
+                <UploadFile copy={copy} primary={!canCapture} />
             </div>
         </div>
     );

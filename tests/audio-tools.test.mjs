@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { buildAudioArgs, atempoChain, pitchFilter } from '../src/lib/audioTools.js';
 import { getAudioToolsCopy } from '../src/lib/audioToolsCopy.js';
 
-const LOCALES = ['en', 'zh-CN', 'ru', 'uk', 'fr'];
+const LOCALES = ['en', 'zh-CN', 'ru', 'uk', 'fr', 'de'];
 
 test('copy: every locale has complete audio page copy', () => {
   for (const locale of LOCALES) {
@@ -21,10 +21,10 @@ test('copy: every locale has complete audio page copy', () => {
   }
 });
 
-test('copy: ru/uk/fr titles differ from English and unknown locale falls back', () => {
+test('copy: localized titles differ from English and unknown locale falls back', () => {
   const en = getAudioToolsCopy('en').title;
-  for (const locale of ['ru', 'uk', 'fr']) assert.notEqual(getAudioToolsCopy(locale).title, en);
-  assert.equal(getAudioToolsCopy('de').title, en);
+  for (const locale of LOCALES.filter(lang => lang !== 'en')) assert.notEqual(getAudioToolsCopy(locale).title, en);
+  assert.equal(getAudioToolsCopy('xx').title, en);
   assert.equal(getAudioToolsCopy(undefined).title, en);
 });
 

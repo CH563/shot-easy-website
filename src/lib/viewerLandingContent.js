@@ -27,10 +27,10 @@ const content = {
       title: 'Открыть презентацию онлайн бесплатно, без PowerPoint | ShotEasy',
       h1: 'Открыть презентацию онлайн',
       description: 'Откройте презентацию PPTX онлайн без установки PowerPoint. Бесплатно просматривайте слайды в браузере: файл обрабатывается локально и не отправляется на сервер ShotEasy.',
-      intro: 'Выберите презентацию PPTX или перетащите её в поле ниже. ShotEasy покажет слайды прямо в браузере — без установки PowerPoint и отправки файла на сервер ShotEasy.',
+      intro: 'Просматривайте слайды PPTX без PowerPoint и сохраняйте их в PNG. Презентация остаётся в вашем браузере.',
       keywords: 'открыть pptx онлайн, открыть презентацию онлайн, просмотр слайдов pptx',
       tool: { emptyTitle: 'Выберите или перетащите презентацию PPTX', emptyHint: 'Просмотр .pptx в браузере. Старый формат .ppt не поддерживается.' },
-      stepsTitle: 'Как открыть презентацию без PowerPoint?',
+      stepsTitle: 'Как открыть PPTX онлайн без PowerPoint?',
       steps: ['Выберите файл с расширением .pptx на устройстве или перетащите его в поле просмотра.', 'Дождитесь загрузки предпросмотра. При первом открытии браузер загружает необходимые компоненты.', 'Переключайте слайды с помощью миниатюр или кнопок. Можно открыть полноэкранный режим или скачать текущий слайд как PNG.'],
       limitsTitle: 'Что можно просмотреть в PPTX?',
       limits: ['Это просмотрщик слайдов, а не редактор презентаций: изменить текст и сохранить правки нельзя.', 'Поддерживается PPTX. Старые файлы PPT нужно сначала преобразовать в PPTX в PowerPoint или LibreOffice.', 'Просмотр не заменяет показ презентации: анимация, переходы и встроенные медиа могут не воспроизводиться.', 'Шрифты и сложное оформление могут отличаться от PowerPoint. Для больших презентаций требуется больше памяти.'],
@@ -257,15 +257,38 @@ const content = {
       featureList: ['Локальний перегляд ZIP і RAR', 'Список файлів усередині архіву', 'Перегляд файлів з архіву', 'Завантаження окремих файлів']
     }
   },
+  id: {
+    'archive-viewer': {
+      title: 'Buka RAR dan ZIP Online Tanpa Unggah | ShotEasy',
+      h1: 'Buka RAR dan ZIP online',
+      description: 'Buka file RAR atau ZIP di browser, lihat isi folder, lalu ekstrak dan unduh file yang dipilih. Gratis, tanpa mengunggah arsip ke server.',
+      intro: 'Lihat isi arsip dan unduh file yang Anda perlukan. File diproses di browser tanpa dikirim ke server ShotEasy.',
+      keywords: 'buka rar online, buka file rar online, ekstrak zip online',
+      tool: { emptyTitle: 'Pilih atau seret file RAR atau ZIP ke sini', emptyHint: 'Anda dapat memilih satu file dari dalam arsip untuk diunduh.' },
+      stepsTitle: 'Cara membuka file RAR online',
+      steps: ['Pilih arsip .rar atau .zip dari perangkat Anda.', 'Buka folder di daftar isi, lalu pilih file untuk mengekstraknya.', 'Periksa pratinjau jika tersedia. Klik “Unduh file pilihan” untuk menyimpan file tersebut.'],
+      limitsTitle: 'Jika arsip tidak terbuka',
+      limits: ['Arsip yang dilindungi kata sandi tidak dapat dibuka di sini.', 'Pastikan unduhan arsip sudah selesai dan file tidak rusak.', 'Arsip besar membutuhkan memori yang cukup di perangkat Anda.', 'Format yang tidak dapat dipratinjau masih bisa diunduh setelah diekstrak.'],
+      faqTitle: 'Pertanyaan tentang file RAR dan ZIP',
+      faqs: [
+        { question: 'Apakah saya perlu memasang WinRAR?', answer: 'Tidak. Pilih arsip untuk melihat isinya langsung di browser.' },
+        { question: 'Apakah arsip saya diunggah?', answer: 'Tidak. Browser membaca dan mengekstrak arsip di perangkat Anda.' },
+        { question: 'Bisakah saya mengambil satu file saja?', answer: 'Ya. Pilih file di dalam folder, lalu klik “Unduh file pilihan”.' },
+        { question: 'Apa perbedaan antara unduhan asli dan file pilihan?', answer: 'Unduhan asli menyimpan arsip lengkap. Unduhan file pilihan menyimpan satu file yang sudah diekstrak.' }
+      ],
+      relatedTitle: 'Buka format lain',
+      featureList: ['Buka RAR dan ZIP di browser', 'Jelajahi folder dalam arsip', 'Ekstrak dan unduh satu file']
+    }
+  },
   fr: {
     'excel-viewer': {
       title: 'Ouvrir Excel en ligne gratuitement | ShotEasy',
       h1: 'Ouvrir Excel en ligne',
       description: 'Ouvrez un fichier Excel XLSX en ligne sans installer Excel. Consultez les feuilles gratuitement dans votre navigateur, avec un traitement local du fichier.',
-      intro: 'Sélectionnez un classeur XLSX ou déposez-le ci-dessous pour consulter ses feuilles sans installer Excel. Le fichier est traité dans votre navigateur, sans être envoyé au serveur ShotEasy.',
+      intro: 'Parcourez les feuilles d’un classeur XLSX sans installer Excel. Le fichier reste dans votre navigateur.',
       keywords: 'ouvrir excel en ligne, ouvrir xlsx en ligne, visionneuse excel en ligne',
       tool: { emptyTitle: 'Sélectionnez ou déposez un fichier Excel XLSX', emptyHint: 'Aperçu des fichiers .xlsx. Le format ancien .xls n’est pas pris en charge.' },
-      stepsTitle: 'Comment ouvrir un fichier XLSX sans Excel ?',
+      stepsTitle: 'Comment ouvrir un fichier Excel en ligne ?',
       steps: ['Sélectionnez un fichier .xlsx sur votre appareil ou déposez-le dans la zone de consultation.', 'Attendez le chargement de l’aperçu. Lors de la première ouverture, le navigateur télécharge les composants nécessaires.', 'Parcourez les feuilles avec les commandes de navigation. Vous pouvez passer en plein écran ou télécharger le fichier original.'],
       limitsTitle: 'Que permet cette visionneuse Excel ?',
       limits: ['Elle permet de consulter un classeur, pas de modifier des cellules ou d’enregistrer des changements.', 'Le format XLSX est pris en charge, contrairement au format ancien XLS. Convertissez celui-ci en XLSX avec Excel ou LibreOffice.', 'Cet aperçu ne remplace pas Excel pour recalculer des formules, exécuter des macros ou vérifier un modèle financier.', 'Les polices et les mises en forme complexes peuvent différer d’Excel. Les gros classeurs demandent davantage de mémoire.'],
@@ -343,10 +366,10 @@ const content = {
       featureList: ['Consultation locale des archives ZIP et RAR', 'Liste des fichiers de l’archive', 'Aperçu des fichiers de l’archive', 'Téléchargement de fichiers seuls']
     },
     'doc-viewer': {
-      title: 'Ouvrir DOCX en ligne gratuitement | ShotEasy',
-      h1: 'Ouvrir DOCX en ligne',
-      description: 'Ouvrez un fichier Word DOCX en ligne sans installer Word. Consultez les pages gratuitement dans votre navigateur, avec un traitement local du fichier.',
-      intro: 'Sélectionnez un document DOCX ou déposez-le ci-dessous pour consulter ses pages sans installer Word. Le fichier est traité dans votre navigateur, sans être envoyé au serveur ShotEasy.',
+      title: 'Ouvrir un fichier DOCX en ligne sans Word | ShotEasy',
+      h1: 'Ouvrir un fichier DOCX en ligne',
+      description: 'Ouvrez un fichier DOCX sans installer Word. Parcourez les pages dans votre navigateur et enregistrez celle de votre choix au format PNG.',
+      intro: 'Consultez les pages d’un document Word et enregistrez une page en PNG. Le fichier reste dans votre navigateur.',
       keywords: 'ouvrir docx en ligne, ouvrir fichier word en ligne, visionneuse docx en ligne',
       tool: { emptyTitle: 'Sélectionnez ou déposez un fichier Word DOCX', emptyHint: 'Aperçu des fichiers .docx. Le format ancien .doc n’est pas pris en charge.' },
       stepsTitle: 'Comment ouvrir un fichier DOCX sans Word ?',

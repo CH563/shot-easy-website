@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { getCameraEffectsCopy } from '../src/lib/cameraEffectsCopy.js';
 
-const LOCALES = ['en', 'zh-CN', 'ru', 'uk', 'fr'];
+const LOCALES = ['en', 'zh-CN', 'ru', 'uk', 'fr', 'de'];
 
 test('copy: every locale has complete page copy', () => {
   for (const locale of LOCALES) {
@@ -25,15 +25,15 @@ test('copy: every locale has complete page copy', () => {
   }
 });
 
-test('copy: ru/uk/fr titles differ from the English title', () => {
+test('copy: localized titles differ from the English title', () => {
   const en = getCameraEffectsCopy('en').title;
-  for (const locale of ['ru', 'uk', 'fr']) {
+  for (const locale of LOCALES.filter(lang => lang !== 'en')) {
     assert.notEqual(getCameraEffectsCopy(locale).title, en, `${locale} title should be translated`);
   }
 });
 
 test('copy: unknown locale falls back to English', () => {
-  assert.equal(getCameraEffectsCopy('de').title, getCameraEffectsCopy('en').title);
+  assert.equal(getCameraEffectsCopy('xx').title, getCameraEffectsCopy('en').title);
   assert.equal(getCameraEffectsCopy(undefined).title, getCameraEffectsCopy('en').title);
 });
 

@@ -933,23 +933,20 @@ export default function ViewerTool({ copy = {} }) {
         <div>
             {contextHolder}
             {!source && (
-                <div className="border-t border-t-gray-600 p-8 rounded-md shadow-md polka">
-                    <div className="bg-white p-2 rounded-md shadow-md">
-                        <Dragger
-                            accept={accept}
-                            beforeUpload={addFile}
-                            showUploadList={false}
-                            rootClassName="rounded-md bg-white shadow-md"
-                            className="min-h-[160px]"
-                        >
-                            <div className="p-5">
-                                <p className="text-2xl"><Icon name="ImagePlus" size={32} className="opacity-60" /></p>
-                                <p className="px-4 text-sm">{copy.emptyTitle || 'Click or drag a document, PDF, CSV, ZIP, or RAR file here'}</p>
-                                <p className="p-4 pb-0 text-sm opacity-70">{copy.emptyHint || 'DOCX / XLSX / PPTX / CSV / PDF / ZIP / RAR'}</p>
-                            </div>
-                        </Dragger>
+                <Dragger
+                    accept={accept}
+                    beforeUpload={addFile}
+                    showUploadList={false}
+                    rootClassName="viewer-drop"
+                >
+                    <div className="flex flex-col items-center px-4 py-6">
+                        <span className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-blue-50 text-blue-600">
+                            <Icon name="FileUp" size={29} aria-hidden="true" />
+                        </span>
+                        <p className="text-base font-semibold text-slate-800 sm:text-lg">{copy.emptyTitle || 'Click or drag a document, PDF, CSV, ZIP, or RAR file here'}</p>
+                        <p className="mt-2 text-sm leading-6 text-slate-500">{copy.emptyHint || 'DOCX / XLSX / PPTX / CSV / PDF / ZIP / RAR'}</p>
                     </div>
-                </div>
+                </Dragger>
             )}
             {source && (
                 <div className={cn(

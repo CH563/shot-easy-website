@@ -7,7 +7,7 @@ import { getViewerAliasMeta } from '../src/lib/viewerAliasMeta.js';
 import { getScreenshotToolCopy, getCaptureErrorKey } from '../src/lib/screenshotToolCopy.js';
 import { CONFIG, LANGUAGES_CODE } from '../src/lib/config.js';
 
-const targets = [['ru', 'doc-viewer', 'DOCX', 'DOCX'], ['uk', 'ppt-viewer', 'PPTX', 'PPTX'], ['fr', 'excel-viewer', 'Excel', 'XLSX']];
+const targets = [['ru', 'doc-viewer', 'DOCX', 'DOCX'], ['uk', 'ppt-viewer', 'PPTX', 'PPTX'], ['fr', 'excel-viewer', 'Excel', 'XLSX'], ['fr', 'doc-viewer', 'DOCX', 'DOCX'], ['ru', 'ppt-viewer', 'презентацию', 'PPTX'], ['id', 'archive-viewer', 'RAR', 'ZIP']];
 
 test('each priority landing has format-specific metadata, steps, limits and FAQs', () => {
     for (const [locale, alias, h1Token, format] of targets) {

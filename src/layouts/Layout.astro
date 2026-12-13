@@ -18,7 +18,7 @@ interface Props {
 }
 const { pathname } = Astro.url;
 const { locale } = Astro.params;
-const defaultOgImage = `${CONFIG.website}/og-image.png`;
+const defaultOgImage = `${CONFIG.website}/og-image.png?v=2`;
 const ogLocales = {
     en: 'en_US', 'pt-br': 'pt_BR', es: 'es_ES', fr: 'fr_FR', de: 'de_DE', ja: 'ja_JP',
     'en-in': 'en_IN', hi: 'hi_IN', ko: 'ko_KR', id: 'id_ID', vn: 'vi_VN', uk: 'uk_UA',
@@ -47,10 +47,11 @@ const { title, description, keywords, image, languageAlternates, noindex } = Ast
 const headTitle = title || t.title;
 const headDesc = description || t.description;
 const headKeywords = keywords || t.keywords;
-const ogImage = image ? new URL(image, CONFIG.website).toString() : defaultOgImage;
+const ogImage = image && image !== '/og-image.png' ? new URL(image, CONFIG.website).toString() : defaultOgImage;
 const isDefaultOgImage = ogImage === defaultOgImage;
 const ogImageType = ogImage.endsWith('.webp') ? 'image/webp' : ogImage.endsWith('.jpg') || ogImage.endsWith('.jpeg') ? 'image/jpeg' : 'image/png';
 const ogTitle = headTitle.replace(/\s*\|\s*ShotEasy$/, '') || headTitle;
+const imageAlt = isDefaultOgImage ? 'ShotEasy — Free photo & screenshot tools' : `${ogTitle} — ShotEasy`;
 const ogLocale = ogLocales[lang] || 'en_US';
 const ogLocaleAlternate = CONFIG.locals.filter(item => item !== lang).map(item => ogLocales[item]).filter(Boolean);
 const resolvedAlternates = languageAlternates === false ? undefined : (languageAlternates || alternates);
@@ -79,7 +80,7 @@ const resolvedAlternates = languageAlternates === false ? undefined : (languageA
                 card: 'summary_large_image',
                 title: ogTitle,
                 image: ogImage,
-                imageAlt: `${ogTitle} — ShotEasy`,
+                imageAlt,
                 description: headDesc,
             }}
             openGraph={{
@@ -101,7 +102,7 @@ const resolvedAlternates = languageAlternates === false ? undefined : (languageA
                     type: ogImageType,
                     width: isDefaultOgImage ? 1200 : undefined,
                     height: isDefaultOgImage ? 630 : undefined,
-                    alt: `${ogTitle} — ShotEasy`,
+                    alt: imageAlt,
                 },
             }}
         />
