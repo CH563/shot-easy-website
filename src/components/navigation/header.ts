@@ -1,4 +1,8 @@
+import { protectToolViewport } from './toolViewport';
+
 const header = document.querySelector<HTMLElement>('.tool-nav')!;
+const bar = header.querySelector('nav')!;
+const main = header.closest('main');
 const directory = header.querySelector('details')!;
 const menu = header.querySelector<HTMLElement>('.tool-menu')!;
 const groups = [...menu.querySelectorAll('section')];
@@ -82,14 +86,20 @@ function renderResults() {
     select(mobile.matches || !results.length ? -1 : 0);
 }
 
-// A phone keyboard can cover the results without changing the layout viewport.
-function fitSearch() {
-    if (panel.hidden) return;
-    const viewport = window.visualViewport;
-    if (mobile.matches && viewport) {
-        const bottom = viewport.offsetTop + viewport.height;
-        panel.style.maxHeight = Math.max(80, bottom - header.getBoundingClientRect().bottom - 24) + 'px';
+// Measure the bar, not a header that may also contain a full-width banner.
+function fitPanels() {
+    const active = directory.open ? menu : panel.hidden ? null : panel;
+    if (!active) {
+        bar.style.removeProperty('--panel-space');
+        bar.style.removeProperty('--panel-limit');
+        return;
     }
+    const view = window.visualViewport;
+    const bottom = Math.min(view ? view.offsetTop + view.height : window.innerHeight,
+        main?.getBoundingClientRect().bottom ?? Infinity);
+    const limit = Math.max(80, Math.floor(bottom - bar.getBoundingClientRect().bottom - 26));
+    bar.style.setProperty('--panel-limit', limit + 'px');
+    bar.style.setProperty('--panel-space', (active.offsetHeight + 28) + 'px');
 }
 
 function openSearch() {
@@ -100,7 +110,7 @@ function openSearch() {
         search.querySelector('kbd')!.textContent = 'Esc';
         panel.hidden = false;
         renderResults();
-        fitSearch();
+        fitPanels();
     }
     if (document.activeElement !== input) input.focus();
 }
@@ -110,7 +120,6 @@ function closePanels(restoreFocus = false) {
     directory.open = false;
     if (!panel.hidden) {
         panel.hidden = true;
-        panel.style.maxHeight = '';
         input.setAttribute('aria-expanded', 'false');
         input.removeAttribute('aria-activedescendant');
         input.value = '';
@@ -118,6 +127,7 @@ function closePanels(restoreFocus = false) {
         search.querySelector('kbd')!.textContent = '/';
         header.classList.remove('searching');
     }
+    fitPanels();
     if (restoreFocus) {
         if (!wasDirectory && mobile.matches) header.querySelector<HTMLButtonElement>('nav > .search-trigger')!.focus();
         else header.querySelector('summary')!.focus();
@@ -125,18 +135,34 @@ function closePanels(restoreFocus = false) {
 }
 
 header.classList.add('enhanced');
+if (main && main.querySelector('astro-island') && !main.querySelector('.photo-workspace')) {
+    protectToolViewport(main);
+}
+const panelSizes = new ResizeObserver(fitPanels);
+for (const element of [menu, panel, bar]) panelSizes.observe(element);
+if (main) panelSizes.observe(main);
 directory.addEventListener('toggle', () => {
     if (directory.open) {
-        header.scrollIntoView({ block: 'nearest' });
+        bar.scrollIntoView({ block: 'nearest' });
         menu.scrollTop = 0;
     }
+    fitPanels();
 });
 const toggles = menu.querySelectorAll<HTMLButtonElement>('.group-toggle');
 for (const toggle of toggles) {
     toggle.addEventListener('click', () => {
         const expand = toggle.getAttribute('aria-expanded') !== 'true';
         for (const button of toggles) button.setAttribute('aria-expanded', String(button === toggle && expand));
-        toggle.scrollIntoView({ block: 'nearest' });
+        // Keep focus in the menu, without scrolling the entire tool behind it.
+        bar.scrollIntoView({ block: 'nearest' });
+        const bounds = menu.getBoundingClientRect();
+        const row = toggle.getBoundingClientRect();
+        if (row.top < bounds.top) menu.scrollTop -= bounds.top - row.top;
+        if (row.bottom > bounds.bottom) menu.scrollTop += row.bottom - bounds.bottom;
+        if (expand) {
+            const group = toggle.closest('section')!.getBoundingClientRect();
+            if (group.height <= bounds.height && group.bottom > bounds.bottom) menu.scrollTop += group.bottom - bounds.bottom;
+        }
     });
 }
 for (const trigger of header.querySelectorAll('.search-trigger')) trigger.addEventListener('click', openSearch);
@@ -180,12 +206,12 @@ document.addEventListener('keydown', event => {
     if (event.target instanceof HTMLElement && (event.target.isContentEditable ||
         event.target.closest('input, textarea, select, [role="textbox"], [role="dialog"], dialog'))) return;
     event.preventDefault();
-    header.scrollIntoView({ block: 'nearest' });
+    bar.scrollIntoView({ block: 'nearest' });
     openSearch();
 });
 mobile.addEventListener('change', () => closePanels());
-window.visualViewport?.addEventListener('resize', fitSearch);
-window.visualViewport?.addEventListener('scroll', fitSearch);
+window.visualViewport?.addEventListener('resize', fitPanels);
+window.visualViewport?.addEventListener('scroll', fitPanels);
 window.addEventListener('pageshow', event => { if (event.persisted) closePanels(); });
 
 export {};

@@ -12,7 +12,7 @@ export default observer(({ copy }) => {
     return (
         <div className={cn("rounded-md shadow-lg border-t overflow-hidden border-t-gray-600 antialiased", state.isGrid ? 'tr' : 'polka')}>
             <ToolBar copy={copy} />
-            <div className="relative h-[420px]">
+            <div className="relative h-[clamp(240px,44svh,420px)] sm:h-[420px]">
                 {!state.isCrop ? <img src={state.imageSrc} alt={copy.preview} className="w-full h-full object-scale-down" /> :
                     <Cropper
                         image={state.imageSrc}

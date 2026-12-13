@@ -32,11 +32,11 @@ const seoContent = getToolSeoContent(lang, 'screenshot', t);
 <div class="container capture-page py-8 relative z-10 flex-1">
     <div class="capture-intro">
         <h1>{t.h1 || l.nav.screenshot.title}</h1>
-        <p>{t.intro1 || t.tip}</p>
     </div>
     <div class="capture-workspace">
         <Screenshot client:only="react" copy={getScreenshotToolCopy(lang)} />
     </div>
+    <p class="capture-description">{t.intro1 || t.tip}</p>
     <section class="capture-guide" id="keyboard-shortcuts">
         <h2 class="text-lg font-bold mb-2">{t.can}</h2>
         <div class="systems">
@@ -145,7 +145,7 @@ const seoContent = getToolSeoContent(lang, 'screenshot', t);
     .capture-page { max-width: 1240px; color: #19243b; }
     .capture-intro { text-align: center; margin: 0 auto 24px; max-width: 740px; text-wrap: balance; }
     .capture-intro h1 { font-size: clamp(28px, 3vw, 38px); line-height: 1.18; font-weight: 750; letter-spacing: -.03em; }
-    .capture-intro p { margin-top: 12px; line-height: 1.6; font-size: 15px; color: #47556d; }
+    .capture-description { max-width: 740px; margin: 16px auto 0; text-align: center; line-height: 1.6; font-size: 15px; color: #47556d; }
     .capture-workspace { min-height: 240px; }
     .capture-guide { margin: 34px auto; max-width: 980px; font-size: 14px; line-height: 1.75; color: #485972; overflow-wrap: anywhere; }
     .capture-guide h2 { margin: 0 0 14px; font-weight: 680; font-size: 21px; line-height: 1.35; color: #19243b; }
@@ -157,6 +157,7 @@ const seoContent = getToolSeoContent(lang, 'screenshot', t);
     .systems :global(span) { display: inline-block; padding: 0 6px; font-size: 13px; color: #32415e; border-radius: 5px; border: 1px solid #d9e0eb; border-bottom-width: 2px; background: white; }
     @media (max-width: 720px) {
         .systems { grid-template-columns: 1fr; gap: 18px; }
-        .capture-intro p { font-size: 14px; }
+        .capture-intro { margin-bottom: 14px; }
+        .capture-description { font-size: 14px; }
     }
 </style>

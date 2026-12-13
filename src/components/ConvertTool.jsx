@@ -4,7 +4,7 @@ import JSZip from 'jszip';
 import { Icon } from './Icons';
 import { UploadDragger } from './UploadDragger';
 import { FormatTag } from './FormatTag';
-import { toDownloadFile } from '@lib/utils';
+import { cn, toDownloadFile } from '@lib/utils';
 import { convertImageFile, extensionForMime, formatBytes, imageExtensions, imageInputTypes, loadAnyImageFile, mimeForImageExtension, pngBlobToIcoBlob, replaceExtension } from '@lib/imageConvert';
 import { convertDataFile, convertMarkdownFile, dataInputTypes, getFileExtension } from '@lib/dataConvert';
 import { createImagesPdfBlob, renderPdfPages } from '@lib/pdfConvert';
@@ -649,7 +649,7 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
             </div>
             <div className="p-4 grid gap-6">
                 {items.map((item) => (
-                    <div key={item.id} className="flex items-center justify-between gap-4 pb-5 relative after:block after:absolute after:bottom-0 after:left-16 after:right-0 after:h-[1px] after:bg-slate-200 last:after:hidden">
+                    <div key={item.id} className="flex min-w-0 flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 relative after:block after:absolute after:bottom-0 after:left-16 after:right-0 after:h-[1px] after:bg-slate-200 last:after:hidden">
                         <div className="flex items-center min-w-0 flex-1">
                             <div className="w-12 h-12 mr-4 rounded-md overflow-hidden flex-shrink-0 bg-slate-100 border border-slate-100 flex items-center justify-center text-slate-400">
                                 {item.src
@@ -667,7 +667,7 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
                                 </div>
                             </div>
                         </div>
-                        <div className="flex items-center gap-2 flex-shrink-0">
+                        <div className="flex flex-wrap justify-end items-center gap-2 flex-shrink-0">
                             <Tooltip title={item.skipReason || item.error || getStatusLabel(item)}>
                                 <span className="text-xs rounded bg-slate-100 text-slate-600 px-2 py-1">{getStatusLabel(item)}</span>
                             </Tooltip>
@@ -681,12 +681,13 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
                                     type="primary"
                                     className="bg-black"
                                     icon={<Icon name="Download" />}
+                                    aria-label={`Download ${item.name}`}
                                     disabled={!item.outputs?.length || loading}
                                     onClick={() => downloadItemOutputs(item)}
                                 />
                             </Tooltip>
                             <Tooltip title="Remove">
-                                <Button type="text" icon={<Icon name="X" />} disabled={loading} onClick={() => removeItem(item.id)} />
+                                <Button type="text" aria-label={`Remove ${item.name}`} icon={<Icon name="X" />} disabled={loading} onClick={() => removeItem(item.id)} />
                             </Tooltip>
                         </div>
                     </div>
@@ -710,14 +711,14 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
         <>
             {contextHolder}
             <div className="bg-white shadow-md rounded-md overflow-hidden border-t border-t-gray-600">
-                <div className="flex min-w-0 gap-4 p-2 justify-center flex-col-reverse min-[1300px]:flex-row min-[1300px]:justify-between border-b border-dotted bg-white">
+                <div className="flex min-w-0 gap-3 p-2 justify-center flex-col min-[1300px]:flex-row min-[1300px]:justify-between border-b border-dotted bg-white">
                     <div className="flex min-w-0 w-full gap-3 items-center justify-center flex-wrap min-[1300px]:w-auto">
                         <Upload name="file" multiple={true} beforeUpload={beforeUpload} showUploadList={false} accept={acceptAttr}>
                             <Button className="max-w-full whitespace-normal" disabled={loading} icon={<Icon name="ImagePlus" />}>{copy.addFiles || 'Add Files'}</Button>
                         </Upload>
                         {supportsDirectoryPicker && <Button className="max-w-full whitespace-normal" disabled={loading} icon={<Icon name="FolderPlus" />} onClick={addFolder}>{copy.addFolder || 'Add Folder'}</Button>}
                     </div>
-                    <div className="flex min-w-0 w-full gap-3 items-center justify-center flex-wrap min-[1300px]:w-auto">
+                    <div className={cn('min-w-0 w-full gap-3 items-center justify-center flex-wrap min-[1300px]:w-auto', items.length ? 'flex' : 'hidden sm:flex')}>
                         <Tooltip placement="top" title={copy.convertAll || 'Convert All'}>
                             <Button
                                 type="primary"
@@ -780,7 +781,7 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
                         >{copy.reset || 'Reset'}</Button>
                     </div>
                 </div>
-                <div className="relative min-h-[240px] p-5" style={dotBackground}>
+                <div className="relative min-h-[240px] p-2 sm:p-5" style={dotBackground}>
                     <div className="flex w-full justify-center z-10">
                         {listComponent}
                     </div>

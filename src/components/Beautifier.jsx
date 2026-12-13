@@ -254,7 +254,7 @@ export default function Beautifier() {
     return (
         <>
             {contextHolder}
-            <div className={cn("polka flex flex-col rounded-md shadow-lg border-t overflow-hidden border-t-gray-600 antialiased", isFull ? "w-full h-full fixed z-10 top-0 left-0": "min-h-[680px]")}>
+            <div className={cn("polka flex flex-col rounded-md shadow-lg border-t overflow-hidden border-t-gray-600 antialiased", isFull ? "tool-overlay w-full h-full fixed z-10 top-0 left-0": "min-h-[680px]")}>
                 <div className="flex flex-col md:flex-row md:justify-between items-center shrink-0 gap-1 bg-white p-2 border-b border-b-gray-50 shadow-sm relative z-0">
                     <Toolbar
                         disabled={!photoUrl}
@@ -558,7 +558,7 @@ export default function Beautifier() {
                 </div>
             </div>
             {compareUrl && createPortal(
-                <div className="fixed z-50 inset-0 flex items-center justify-center">
+                <div className="tool-overlay fixed z-50 inset-0 flex items-center justify-center">
                     <div className="w-[min(92vw,900px)] relative z-[1]">
                         <ReactCompareImage leftImage={photoUrl} rightImage={compareUrl} leftImageLabel="Original" rightImageLabel="Beautified" />
                     </div>

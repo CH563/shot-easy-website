@@ -74,9 +74,9 @@ const Compressor = observer(() => {
                 <div className="p-4 grid gap-6">
                     {Array.from(compressorState.list.values()).reverse().map(info => {
                         return (
-                            <div key={info.key} className="flex items-center justify-between pb-5 relative after:block after:absolute after:bottom-0 after:left-16 after:right-0 after:h-[1px] after:bg-slate-200">
-                                <div className="flex items-center max-w-[50%]">
-                                    <div className="overflow-hidden w-[48px] h-[48px] mr-4 rounded-md relative cursor-pointer [&_div]:hover:flex select-none">
+                            <div key={info.key} className="min-w-0 flex flex-col gap-3 sm:flex-row sm:items-center justify-between pb-5 relative after:block after:absolute after:bottom-0 after:left-16 after:right-0 after:h-[1px] after:bg-slate-200">
+                                <div className="flex items-center min-w-0 sm:max-w-[50%]">
+                                    <div className="overflow-hidden shrink-0 w-[48px] h-[48px] mr-4 rounded-md relative cursor-pointer [&_div]:hover:flex select-none">
                                         <img src={info.preview?.src || info.src} alt={`${info.name || 'Image'} compression preview`} className="w-full h-full flex-shrink-0 object-cover aspect-[1/1] relative z-0" />
                                         {info.compress?.src && 
                                             <div
@@ -87,9 +87,9 @@ const Compressor = observer(() => {
                                             </div>
                                         }
                                     </div>
-                                    <div className="flex-1 w-full">
+                                    <div className="flex-1 min-w-0">
                                         <div className="font-semibold mb-1.5 truncate">{info.name}</div>
-                                        <div className="text-xs flex gap-1">
+                                        <div className="text-xs flex flex-wrap gap-1">
                                             {info.blob?.type && <span><FormatTag type={info.blob.type.replace('image/', '').toLocaleUpperCase()} /></span>}
                                             <span className="text-xs">{!info.compress?.width && !info.compress?.height ? "-" : `${info.compress.width}*${info.compress.height}`}</span>
                                             <span className="text-xs">{formatSize(info.blob.size)}</span>
@@ -97,8 +97,8 @@ const Compressor = observer(() => {
                                     </div>
                                 </div>
                                 {info.compress &&
-                                    <div className="flex items-center">
-                                        <div className="px-1 text-right">
+                                    <div className="flex items-center gap-1">
+                                        <div className="px-1 text-right mr-auto sm:mr-0">
                                             <div className="flex justify-end items-center gap-1">
                                                 <span
                                                     className="font-bold text-sm"
@@ -113,12 +113,13 @@ const Compressor = observer(() => {
                                         </div>
                                         <div className="p-1">
                                             <Tooltip placement="top" title="Compare before / after">
-                                                <Button type="text" icon={<Icons.comparer />} onClick={() => compressorState.setCompareId(info.key)} />
+                                                <Button aria-label="Compare before and after" type="text" icon={<Icons.comparer />} onClick={() => compressorState.setCompareId(info.key)} />
                                             </Tooltip>
                                         </div>
                                         <div className="p-1">
                                             <Button
                                                 type="primary"
+                                                aria-label={`Download ${info.name}`}
                                                 className="bg-black"
                                                 icon={<Icon name="Download" />}
                                                 onClick={() => {
@@ -143,12 +144,14 @@ const Compressor = observer(() => {
             {contextHolder}
             <div className="bg-white border-b shadow-md">
                 <div className="flex gap-4 p-2 justify-center flex-col-reverse md:flex-row md:justify-between">
-                    <div className="flex gap-3 items-center justify-center">
+                    <div className="flex flex-wrap gap-2 items-center justify-center">
                         <Upload name="file" multiple={true} beforeUpload={beforeUpload} showUploadList={false}>
                             <Button disabled={disabled} icon={<Icon name="ImagePlus" />}>Add Images</Button>
                         </Upload>
                         {!!window.showDirectoryPicker && <Button disabled={disabled} icon={<Icon name="FolderPlus" />} onClick={addFolder}>Add Folder</Button>}
                         <Button
+                            aria-label="Compression settings"
+                            aria-expanded={showSetting}
                             type={showSetting ? "primary" : "text"}
                             icon={<Icon name="Settings2" />}
                             onClick={() => setShowSetting(!showSetting)}
@@ -156,10 +159,11 @@ const Compressor = observer(() => {
                         {(showSetting && compressorState.list.size > 0) && <span className="text-xs text-slate-500">Use Recompress to apply the new settings</span>}
                     </div>
                     {compressorState.list.size > 0 &&
-                        <div className="flex gap-3 items-center justify-center">
+                        <div className="flex flex-wrap gap-2 items-center justify-center">
                             <Tooltip placement="top" title="Recompress">
                                 <Button
                                     type="text"
+                                    aria-label="Recompress"
                                     icon={<Icon name="RotateCw" />}
                                     onClick={() => compressorState.reCompress()}
                                 ></Button>
@@ -177,6 +181,7 @@ const Compressor = observer(() => {
                             <Tooltip placement="top" title="Clear all">
                                 <Button
                                     type="text"
+                                    aria-label="Clear all"
                                     loading={loading}
                                     icon={<Icon name="Eraser" />}
                                     onClick={() => {
@@ -189,7 +194,7 @@ const Compressor = observer(() => {
                 </div>
                 {showSetting && <Setting />}
             </div>
-            <div className="relative min-h-[200px] p-5">
+            <div className="relative min-h-[200px] p-2 sm:p-5">
                 <div className="flex w-full justify-center z-10">
                     {listComponent}
                 </div>

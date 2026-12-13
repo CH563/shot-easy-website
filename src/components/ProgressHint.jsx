@@ -33,7 +33,7 @@ export const ProgressHint = observer(() => {
                 strokeWidth={20}
                 size={14}
             />
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm">
                 <span className="text-slate-400">
                     <span className="font-semibold text-green-500">
                         {info.loadedNum}

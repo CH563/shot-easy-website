@@ -1,3 +1,30 @@
+/* Keep the page scrollable between the two screen edges reserved for ads.
+   Normal document scrolling remains in use when there is no anchor. */
+main.tool-scroll {
+    margin-top: var(--tool-offset);
+    height: calc(100vh - var(--tool-top) - var(--tool-bottom));
+    height: calc(100dvh - var(--tool-top) - var(--tool-bottom));
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    scroll-padding-block: 16px;
+}
+main.tool-scroll > * { flex-shrink: 0; }
+main.tool-scroll:has(.tool-nav.enhanced details[open], .tool-nav.searching, .tool-overlay),
+body:has(> .tool-overlay) main.tool-scroll { overflow-y: hidden; }
+main.tool-scroll:has(.tool-nav.enhanced details[open], .tool-nav.searching) { overflow-anchor: none; }
+body:has(> main.tool-scroll) .tool-overlay {
+    top: var(--tool-top);
+    bottom: var(--tool-bottom);
+    height: auto;
+}
+@media (max-width: 719px) {
+    main.tool-page > .container { padding: 16px 16px 28px; }
+    main.tool-page > .container h1 { font-size: 25px; line-height: 1.2; text-wrap: balance; }
+    main.tool-page > .container > h1 + p { font-size: 14px; line-height: 1.45; margin: 6px auto 14px; }
+    main.tool-page astro-island .ant-btn:not(.ant-btn-sm) { min-height: 40px; }
+    main.tool-page astro-island .ant-btn-icon-only:not(.ant-btn-sm) { min-width: 40px; }
+}
 .tool-nav {
     --ink: #171f35;
     --body: #354158;
@@ -23,6 +50,8 @@
 .tool-nav :is(a, button, summary):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .tool-nav :is(button, summary) { letter-spacing: inherit; cursor: pointer; }
 .tool-nav nav {
+    /* A banner can be appended inside the header, after this bar. */
+    position: relative;
     display: flex;
     align-items: center;
     height: var(--height);
@@ -31,6 +60,7 @@
     background: white;
     box-shadow: var(--shadow);
 }
+.tool-nav nav:not(:last-child) { margin-bottom: var(--panel-space, 0px); }
 .tool-nav .brand {
     display: flex;
     align-items: center;
@@ -108,7 +138,7 @@
 .tool-nav .nav-shade {
     display: none;
     position: fixed;
-    inset: 0;
+    inset: var(--tool-top, 0px) 0 var(--tool-bottom, 0px);
     z-index: -1;
     background: linear-gradient(125deg, #e4f2ffcf, #fafbffe6 45%, #e6ddffd6);
     backdrop-filter: blur(12px);
@@ -119,7 +149,7 @@ html:has(.tool-nav.enhanced details[open], .tool-nav.searching) { overflow: hidd
 .tool-nav .nav-panel {
     position: absolute;
     top: calc(100% + 12px);
-    max-height: calc(100dvh - var(--height) - 44px);
+    max-height: var(--panel-limit, calc(100dvh - var(--height) - 44px));
     overflow: auto;
     overscroll-behavior: contain;
     background: white;

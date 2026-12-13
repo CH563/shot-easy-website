@@ -38,7 +38,7 @@ function Screenshot({ copy = getScreenshotToolCopy() }) {
         }
     }
     let component = (
-        <div className="mx-auto max-w-3xl rounded-3xl border border-white bg-white/90 px-5 py-8 text-center shadow-[0_8px_36px_#2838670a] sm:px-10">
+        <div className="mx-auto max-w-3xl rounded-3xl border border-white bg-white/90 px-4 py-4 text-center shadow-[0_8px_36px_#2838670a] sm:px-10 sm:py-8">
             {canCapture && (
                 <Button
                     className="[&_span]:align-middle"
@@ -51,13 +51,13 @@ function Screenshot({ copy = getScreenshotToolCopy() }) {
                     onClick={toCapture}
                 >{copy.capture}</Button>
             )}
+            {error && <p role="alert" className="text-red-600 text-sm mt-3 max-w-lg mx-auto">{error}</p>}
+            <div className={canCapture ? "mt-2 sm:mt-4" : ""}>
+                <UploadFile copy={copy} primary={!canCapture} />
+            </div>
             <p className="text-slate-600 text-sm mt-3 max-w-lg mx-auto">
                 {canCapture ? copy.captureHint : copy.captureUnsupported}
             </p>
-            {error && <p role="alert" className="text-red-600 text-sm mt-3 max-w-lg mx-auto">{error}</p>}
-            <div className={canCapture ? "mt-5 border-t border-slate-100 pt-4" : "mt-4"}>
-                <UploadFile copy={copy} primary={!canCapture} />
-            </div>
         </div>
     );
     if (state.imageSrc && ImageBox) {

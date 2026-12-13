@@ -29,7 +29,7 @@ const convertOptions = [
 const sizeOption = [
     { value: 'auto', label: <span>Auto</span> },
     { value: 'fitWidth', label: <span>Width</span> },
-    { value: 'fitHeight', label: <span>Hight</span> },
+    { value: 'fitHeight', label: <span>Height</span> },
 ];
 
 export default observer(() => {
@@ -70,10 +70,10 @@ export default observer(() => {
         compressorState.setSizeType(sizeType, value);
     }
     return (
-        <div className="py-1 px-2 flex items-center gap-4 border-t border-dotted bg-slate-50 text-xs select-none">
-            <div className="flex gap-2 items-center">
+        <div className="py-2 px-3 flex flex-wrap items-center gap-4 border-t border-dotted bg-slate-50 text-xs select-none">
+            <div className="flex gap-2 items-center w-full sm:w-auto">
                 <label className="font-semibold">Quality:</label>
-                <Slider className="flex-1 w-52" defaultValue={quality} value={quality} min={0} max={100} step={1} onChange={onQualityChange} />
+                <Slider className="flex-1 min-w-0 sm:w-52" defaultValue={quality} value={quality} min={0} max={100} step={1} onChange={onQualityChange} />
                 <span className="w-12 text-blue-500">{showTip(quality)}</span>
             </div>
             <div className="flex gap-2 items-center">
@@ -99,7 +99,7 @@ export default observer(() => {
                     />
                 </Tooltip>
             }
-            <div className="flex gap-2 items-center">
+            <div className="flex flex-wrap gap-2 items-center">
                 <label className="font-semibold">Size:</label>
                 <Select
                     className="w-24"

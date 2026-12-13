@@ -951,7 +951,7 @@ export default function ViewerTool({ copy = {} }) {
             {source && (
                 <div className={cn(
                     'rounded-md bg-white p-4 shadow-md border-t border-t-gray-600',
-                    isFullscreen && 'fixed inset-0 z-50 overflow-auto rounded-none p-4 md:p-6'
+                    isFullscreen && 'tool-overlay fixed inset-0 z-50 overflow-auto rounded-none p-4 md:p-6'
                 )}>
                     <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                         <div className="flex min-w-0 items-center gap-3">

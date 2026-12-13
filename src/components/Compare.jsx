@@ -10,7 +10,6 @@ import { cn } from '@lib/utils';
 export default observer(() => {
     const containerRef = useRef(null)
     const scale = useRef(0.8);
-    const bodyStyle = useRef(null);
     const [show, setShow] = useState(true);
     const [width, setWidth] = useState(620);
 
@@ -57,13 +56,13 @@ export default observer(() => {
         };
         window.addEventListener('resize', resize);
         window.addEventListener('wheel', wheel);
-        bodyStyle.current = document.body.style;
+        const previousOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
         resize();
         return (() => {
             window.removeEventListener("resize", resize);
             window.removeEventListener("wheel", wheel);
-            document.body.style = bodyStyle.current;
+            document.body.style.overflow = previousOverflow;
         });
         
     }, [])
@@ -76,7 +75,7 @@ export default observer(() => {
     return createPortal(
         <div
             ref={containerRef}
-            className={cn("fixed z-50 inset-0 flex items-center justify-center transition-opacity", show ? "opacity-100 ease-in":"opacity-0 ease-out")}
+            className={cn("tool-overlay fixed z-50 inset-0 flex items-center justify-center transition-opacity", show ? "opacity-100 ease-in":"opacity-0 ease-out")}
         >
             <div
                 className="w-[614px] relative z-[1]"
