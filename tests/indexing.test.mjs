@@ -8,6 +8,27 @@ const base = process.env.SEO_BASE_URL;
 const localBuild = process.env.SEO_CHECK_BUILD && base &&
     ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname);
 
+test('the production router lets legacy redirects reach clients without forcing a 404', { skip: !localBuild }, async () => {
+    const { routes } = JSON.parse(await readFile('.vercel/output/config.json', 'utf8'));
+    for (const [path, target] of [
+        ['/in/resize/', '/en-in/#resize'],
+        ['/fr/editor/', '/fr/'],
+        ['/ru/index.html', '/ru/'],
+    ]) {
+        const route = routes.find(rule => rule.src && new RegExp(rule.src).test(path));
+        assert.equal(route?.dest, '_render', path);
+        assert.equal(route.status, undefined, path);
+        const response = await fetch(new URL(path, base), { redirect: 'manual' });
+        assert.equal(response.status, 301, path);
+        assert.equal(response.headers.get('location'), target, path);
+    }
+    for (const path of ['/vn/shop', '/de/zh-TW.html', '/ja/unrelated/']) {
+        const response = await fetch(new URL(path, base), { redirect: 'manual' });
+        assert.equal(response.status, 404, path);
+        assert.match(await response.text(), /<meta[^>]*noindex/i, path);
+    }
+});
+
 test('sitemap targets are indexable and internal links resolve without redirects', { skip: !localBuild }, async () => {
     const xml = await readFile('.vercel/output/static/sitemap-0.xml', 'utf8');
     const urls = new Set(Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]));

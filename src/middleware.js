@@ -38,6 +38,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
             });
         }
     }
+    // An unmatched legacy URL has no canonical route to add a slash to.
+    if (context.routePattern === '/[locale]/[legacy]') return next();
     // API routes are not pages: a POST to /api/remove-bg must reach the
     // handler, not 301 to the slashed URL (a fetch follows a 301 by
     // re-issuing as GET, which the endpoint rejects with 404).

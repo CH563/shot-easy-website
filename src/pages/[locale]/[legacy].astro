@@ -1,0 +1,9 @@
+---
+import NotFound from '../404.astro';
+
+// A named route lets middleware redirect retired /locale/page URLs. Vercel's
+// default catch-all forces status 404 even when the function returns a 301.
+// Unrecognized pages still get the standard error body and status.
+Astro.response.status = 404;
+---
+<NotFound />
