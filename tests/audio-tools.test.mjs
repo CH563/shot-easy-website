@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { buildAudioArgs, atempoChain, pitchFilter } from '../src/lib/audioTools.js';
 import { getAudioToolsCopy } from '../src/lib/audioToolsCopy.js';
 
-const LOCALES = ['en', 'zh-CN', 'ru', 'uk', 'fr', 'de'];
+const LOCALES = ['en', 'zh-CN', 'ru', 'uk', 'fr', 'de', 'ko'];
 
 test('copy: every locale has complete audio page copy', () => {
   for (const locale of LOCALES) {

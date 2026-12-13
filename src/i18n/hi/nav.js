@@ -17,7 +17,7 @@ export default {
     },
     blurBackground: {
         name: 'Blur BG',
-        title: 'Background online blur करें',
+        title: 'फोटो का बैकग्राउंड ब्लर करें',
     },
     compressor: {
         name: 'Compress',

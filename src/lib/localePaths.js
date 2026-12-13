@@ -1,5 +1,15 @@
 import { CONFIG } from './config.js';
 
+export const convertModeLocales = ['en', 'ru', 'uk'];
+
+// Only offer a translation if the target renders the same page directly.
+export const getPageLocales = (pathname) => {
+    const parts = pathname.split('/').filter(Boolean);
+    if (CONFIG.locals.includes(parts[0])) parts.shift();
+    if (parts[0] === 'convert' && parts.length === 2) return convertModeLocales;
+    return CONFIG.locals;
+};
+
 const normalizePath = (path = '/') => {
     if (!path || path === '/') return '';
     return `/${path.replace(/^\/+|\/+$/g, '')}`;

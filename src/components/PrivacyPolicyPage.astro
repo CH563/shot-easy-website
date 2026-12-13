@@ -36,7 +36,7 @@ const url = `${CONFIG.website}/privacy-policy/`;
             <p>See <a href="/contact/">Contact ShotEasy</a> for the existing public project and maintainer channels. Please do not attach confidential documents or screenshots to a public issue. This policy will be updated when the described processing practices materially change.</p>
         </article>
     </main>
-    <Footer />
+    <Footer showLanguageSwitcher={false} />
     <script type="application/ld+json" set:html={serializeJsonLd({
         '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`,
         url, name: 'ShotEasy Privacy Policy', inLanguage: 'en-US',

@@ -19,6 +19,7 @@ async function onSaveToClipboard(imageInfo) {
 }
 
 export default function App({ selectPhoto, pasteImage }) {
+    const resize = window.location.hash === '#resize';
     const fileInput = useRef(null);
     const [isReader, setIsReader] = useState(true);
     const [photoUrl, setPhotoUrl] = useState(photo.src);
@@ -111,8 +112,8 @@ export default function App({ selectPhoto, pasteImage }) {
                         // ],
                     }}
                     tabsIds={[TABS.ADJUST, TABS.ANNOTATE, TABS.WATERMARK, TABS.FILTERS, TABS.FINETUNE, TABS.RESIZE]} // or {['Adjust', 'Annotate', 'Watermark']}
-                    defaultTabId={TABS.ADJUST} // or 'Annotate'
-                    defaultToolId={TOOLS.CROP} // or 'Text'
+                    defaultTabId={resize ? TABS.RESIZE : TABS.ADJUST}
+                    defaultToolId={resize ? TOOLS.RESIZE : TOOLS.CROP}
                     useBackendTranslations={false}
                     avoidChangesNotSavedAlertOnLeave={true}
                 />}

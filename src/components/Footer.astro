@@ -1,10 +1,12 @@
 ---
-import { getRelativeLocaleUrl, getLocaleSwitcherPath } from '@lib/localePaths';
+import { getRelativeLocaleUrl, getLocaleSwitcherPath, getPageLocales } from '@lib/localePaths';
 import {getLocale, getLang} from '@i18n/index';
-import { CONFIG, LANGUAGES } from '@lib/config';
+import { LANGUAGES } from '@lib/config';
 import { directoryListings } from '@lib/directoryListings';
 import { navigationCopy } from '@i18n/toolNavigation';
 import { homepageCopy } from '@lib/homepageCopy';
+import { toolGuides } from '@lib/toolGuides';
+const guides = toolGuides[Astro.url.pathname];
 interface Props {
     showLanguageSwitcher?: boolean;
 }
@@ -63,12 +65,17 @@ const googleAiUrl = `https://www.google.com/search?udm=50&aep=11&q=${encodedAiPr
 const claudeUrl = `https://claude.ai/new?q=${encodedAiPrompt}`;
 const perplexityUrl = `https://www.perplexity.ai/?q=${encodedAiPrompt}`;
 const grokUrl = `https://grok.com/?q=${encodedAiPrompt}`;
-const langUrls = CONFIG.locals.map(item => {
+const langUrls = getPageLocales(Astro.url.pathname).map(item => {
     const href = getLocaleSwitcherPath(Astro.url.pathname, item);
     return {href, hrefLang: languages[item] || item, isActive: item.toLocaleLowerCase() === lang.toLocaleLowerCase()};
 });
 ---
 
+{guides && (
+    <aside class="relative flex flex-wrap justify-center gap-x-6 gap-y-2 px-5 pb-8 text-sm text-blue-700">
+        {guides.map(([url, title]) => <a class="underline underline-offset-4" href={url}>{title}</a>)}
+    </aside>
+)}
 <footer class="site-footer">
     <div class="footer-inner">
         <nav class="tool-groups" aria-label={l.footerToolsTitle || labels.all}>
@@ -102,8 +109,8 @@ const langUrls = CONFIG.locals.map(item => {
             <nav aria-label="ShotEasy information">
                 <a href="/about/" hreflang="en">{copy.about}</a>
                 <a href="/contact/" hreflang="en">{copy.contact}</a>
-                <a href={getRelativeLocaleUrl(lang, '/privacy-policy')}>{l.privacy}</a>
-                <a href={getRelativeLocaleUrl(lang, '/terms-of-service')}>{l.terms}</a>
+                <a href="/privacy-policy/" hreflang="en">{l.privacy}</a>
+                <a href="/terms-of-service/" hreflang="en">{l.terms}</a>
                 <a href="/blog/">{l.blog}</a>
             </nav>
             <div class="social">

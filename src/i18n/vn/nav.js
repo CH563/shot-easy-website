@@ -5,15 +5,15 @@ export default {
     },
     beautifier: {
         name: 'Làm Đẹp',
-        title: 'Làm Đẹp Ảnh Chụp Màn Hình'
+        title: 'Làm đẹp ảnh chụp màn hình'
     },
     rounded: {
         name: 'Bo Góc',
-        title: 'Chuyển Ảnh Thành Hình Tròn'
+        title: 'Bo góc ảnh online'
     },
     remover: {
         name: 'Gỡ Bỏ',
-        title: 'Gỡ Bỏ Nền Ảnh'
+        title: 'Xóa nền ảnh online'
     },
     blurBackground: {
         name: 'Làm mờ',
@@ -21,7 +21,7 @@ export default {
     },
     compressor: {
         name: 'Nén',
-        title: 'Nén Ảnh'
+        title: 'Nén ảnh online'
     },
     longImage: {
         name: 'Ảnh dài',

@@ -113,7 +113,56 @@ const de = {
   tip: 'Audio-Dateien lokal im Browser konvertieren, extrahieren, trimmen und bearbeiten. Deine Medien verlassen dieses Gerät nicht.'
 };
 
-const copies = { en, 'zh-CN': zh, ru, uk, fr, de };
+const ko = {
+  title: '온라인 오디오 편집기 | MP3 변환, 자르기, 동영상 음원 추출 | ShotEasy',
+  description: '동영상에서 소리를 추출해 MP3로 저장하거나 원하는 구간만 잘라 보세요. 브라우저에서 재생 속도와 음량을 조절하고 결과를 미리 들을 수 있습니다.',
+  keywords: '오디오 편집, 동영상 음원 추출, MP3 변환, 음악 자르기',
+  badge: '브라우저에서 처리 · 파일 업로드 없음',
+  h1: '오디오 편집 및 음원 추출',
+  tip: '오디오나 동영상을 선택하세요. 파일은 이 기기에서 처리됩니다.',
+  cards: [
+    ['🎧', '동영상에서 소리 추출', '강의 영상에서 음성만 추출해 MP3나 M4A로 저장하세요.'],
+    ['✂️', '필요한 구간만 편집', '시작과 끝을 지정하거나 페이드 효과를 넣어 자연스럽게 마무리하세요.'],
+    ['🔒', '내 기기에서 작업', '브라우저에서 FFmpeg를 실행하므로 원본 파일을 서버에 보낼 필요가 없습니다.'],
+  ],
+  introTitle: '오디오 편집을 시작하는 방법',
+  intro: '녹음에서 긴 침묵을 잘라 내려면 미리 듣기로 시간을 확인한 뒤 시작과 끝을 입력하세요. 영상의 소리 전체를 저장하려면 구간 설정을 그대로 두고 변환을 선택하세요.',
+  techTitle: '출력 설정 알아보기',
+  tech: [
+    ['처음 실행할 때', '첫 작업을 시작할 때 브라우저가 FFmpeg를 불러옵니다.'],
+    ['오디오 전용 출력', '동영상을 열어도 결과 파일에는 오디오만 포함됩니다.'],
+    ['음질과 용량', 'MP3 비트 전송률을 낮추면 파일은 작아지지만 음질이 떨어질 수 있습니다.'],
+    ['긴 녹음 처리', '브라우저 메모리가 부족하면 다른 탭을 닫거나 짧은 구간부터 시도하세요.'],
+  ],
+  howTitle: '파일을 편집하고 저장하려면',
+  steps: [
+    ['1', '파일 선택', '오디오 또는 동영상 파일을 추가하세요.'],
+    ['2', '작업 선택', '변환, 속도 조절, 음량 변경 등 원하는 작업을 선택하세요.'],
+    ['3', '출력 설정', '저장할 형식을 고르고 필요한 경우 구간과 음질을 설정하세요.'],
+    ['4', '결과 확인', '처리가 끝나면 미리 듣고 파일을 다운로드하세요.'],
+  ],
+  faqTitle: '자주 묻는 질문',
+  faqs: [
+    ['MP4를 MP3로 바꾸려면 어떻게 하나요?', 'MP4 파일을 열고 변환 및 추출을 선택한 뒤 출력 형식을 MP3로 설정하세요.'],
+    ['파일이 서버에 저장되나요?', '아니요. 브라우저에서 파일을 읽고 변환합니다.'],
+    ['어떤 출력 형식을 지원하나요?', 'MP3, AAC, WAV, FLAC, OGG, M4A, Opus로 저장할 수 있습니다.'],
+    ['작업이 끝난 뒤 원본이 바뀌나요?', '아니요. 결과를 새 파일로 다운로드할 수 있습니다.'],
+  ],
+  tool: {
+    upload: '오디오나 동영상을 선택하거나 여기로 끌어 놓으세요', uploadHint: '파일은 이 브라우저에서 처리됩니다.',
+    process: '오디오 처리', loading: 'FFmpeg 불러오는 중', load: 'FFmpeg 불러오기', ready: 'FFmpeg 준비 완료', processing: '처리 중', download: '다운로드', clear: '지우기',
+    file: '파일', size: '크기', duration: '길이', trim: '구간 자르기', start: '시작', end: '끝', settings: '설정', output: '결과', outputEmpty: '처리가 끝나면 결과를 미리 들을 수 있습니다.', command: '명령어 미리 보기', log: 'FFmpeg 로그',
+    format: '출력 형식', bitrate: '비트 전송률', sampleRate: '샘플링 주파수', channels: '채널', auto: '자동', mono: '모노', stereo: '스테레오',
+    speed: '속도', pitch: '음높이', semitones: '반음', volume: '음량', fadeDuration: '페이드 길이', targetLoudness: '목표 음량', loopCount: '총 재생 횟수',
+    operations: {
+      convert: ['변환 및 추출', '형식을 바꾸거나 영상에서 소리만 추출합니다.'], speed: ['속도', '음높이를 유지하며 속도를 조절합니다.'], pitch: ['음높이', '음을 높이거나 낮춥니다.'],
+      volume: ['음량', '소리를 키우거나 줄입니다.'], normalize: ['음량 정규화', '목표 음량에 맞춥니다.'], fade: ['페이드', '소리가 서서히 커지고 작아집니다.'],
+      reverse: ['역재생', '소리를 거꾸로 재생합니다.'], loop: ['반복', '선택한 구간을 반복합니다.'], metadata: ['메타데이터', '파일에 포함된 메타데이터를 지웁니다.'],
+    },
+  },
+};
+
+const copies = { en, 'zh-CN': zh, ru, uk, fr, de, ko };
 export function getAudioToolsCopy(locale) {
   return copies[locale] || en;
 }

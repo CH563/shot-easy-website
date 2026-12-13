@@ -3,6 +3,7 @@
 import { SEO } from 'astro-seo';
 import '@static/global.css';
 import { CONFIG, LANGUAGES_CODE } from '@lib/config';
+import { getPageLocales } from '@lib/localePaths';
 import { getLocale, getLang } from '@i18n/index';
 import { siteGraph, serializeJsonLd } from '@lib/siteIdentity';
 import Analytics from '@vercel/analytics/astro';
@@ -37,7 +38,8 @@ const toLocalizedPath = (targetLocale: string) => {
     const segments = targetLocale === 'en' ? pagePath : [targetLocale, ...pagePath];
     return segments.length ? `/${segments.join('/')}/` : '/';
 };
-const alternates = CONFIG.locals.map(item => {
+const locales = getPageLocales(pathname);
+const alternates = locales.map(item => {
     const href = new URL(toLocalizedPath(item), CONFIG.website).toString();
     return {href, hrefLang: languagesCode[item] || item};
 })
@@ -56,7 +58,7 @@ const ogImageType = ogImage.endsWith('.webp') ? 'image/webp' : ogImage.endsWith(
 const ogTitle = headTitle.replace(/\s*\|\s*ShotEasy$/, '') || headTitle;
 const imageAlt = isDefaultOgImage ? 'ShotEasy — Free photo & screenshot tools' : `${ogTitle} — ShotEasy`;
 const ogLocale = ogLocales[lang] || 'en_US';
-const ogLocaleAlternate = CONFIG.locals.filter(item => item !== lang).map(item => ogLocales[item]).filter(Boolean);
+const ogLocaleAlternate = languageAlternates === false ? [] : locales.filter(item => item !== lang).map(item => ogLocales[item]).filter(Boolean);
 const resolvedAlternates = languageAlternates === false ? undefined : (languageAlternates || alternates);
 ---
 

@@ -41,7 +41,14 @@ const redirects = [
     ['/en', '/'],
     ['/zh-cn/', '/zh-CN/'],
     ['/sitemap.xml', '/sitemap-index.xml'],
-    ['/EN/take-a-screenshot/', '/en/take-a-screenshot/'],
+    ['/EN/take-a-screenshot/', '/take-a-screenshot/'],
+    ['/ru/index.html', '/ru/'],
+    ['/fr/editor/', '/fr/'],
+    ['/resize/', '/#resize'],
+    ['/in/resize/?ref=test', '/en-in/?ref=test#resize'],
+    ['/zh-cn/resize/', '/zh-CN/#resize'],
+    ['/de/terms-of-service', '/terms-of-service/'],
+    ['/vn/privacy-policy/', '/privacy-policy/'],
     ['/RU/take-a-screenshot/', '/ru/take-a-screenshot/'],
     ['//untrusted/viewer', '/untrusted/viewer/']
 ];

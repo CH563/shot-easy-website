@@ -14,8 +14,8 @@ test('/en redirects to the root homepage', () => {
     assert.equal(getLocaleRedirect('/EN/'), '/');
 });
 
-test('valid localized tool pages are not redirected', () => {
-    assert.equal(getLocaleRedirect('/en/take-a-screenshot/'), null);
+test('English aliases resolve to the unprefixed page and other locales keep their paths', () => {
+    assert.equal(getLocaleRedirect('/en/take-a-screenshot/'), '/take-a-screenshot/');
     assert.equal(getLocaleRedirect('/ru/take-a-screenshot/'), null);
     assert.equal(getLocaleRedirect('/zh-CN/'), null);
     assert.equal(getLocaleRedirect('/'), null);
@@ -26,7 +26,7 @@ test('a locale with the wrong case redirects to its canonical spelling', () => {
     assert.equal(getLocaleRedirect('/ZH-CN/'), '/zh-CN/');
     assert.equal(getLocaleRedirect('/zh-cn/take-a-screenshot/'), '/zh-CN/take-a-screenshot/');
     assert.equal(getLocaleRedirect('/RU/take-a-screenshot/'), '/ru/take-a-screenshot/');
-    assert.equal(getLocaleRedirect('/EN/take-a-screenshot/'), '/en/take-a-screenshot/');
+    assert.equal(getLocaleRedirect('/EN/take-a-screenshot/'), '/take-a-screenshot/');
 });
 
 test('unknown segments are not redirects (they 404 instead)', () => {

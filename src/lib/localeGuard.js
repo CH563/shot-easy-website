@@ -23,7 +23,7 @@ const canonicalLocale = (segment) => {
 
 export const isKnownLocale = (segment) => CONFIG.locals.includes(segment);
 
-// Redirect target (path only, without query) for locale/sitemap mistakes, or null.
+// A root-relative destination without a query, or null for an existing URL.
 // - /sitemap.xml -> /sitemap-index.xml (the real sitemap)
 // - /en -> / (the English homepage lives at the root, /en/ is a duplicate)
 // - a locale spelled with the wrong case -> its canonical spelling, rest kept
@@ -34,13 +34,16 @@ export const getLocaleRedirect = (pathname = '/') => {
     if (parts.length === 0) return null;
     const [first, ...rest] = parts;
     if (parts.length === 1 && first.toLowerCase() === 'sitemap.xml') return '/sitemap-index.xml';
-    const canonical = canonicalLocale(first);
-    if (!canonical) return null;
-    if (canonical === 'en') {
-        if (rest.length === 0) return '/';
-        if (first !== 'en') return `/en/${rest.join('/')}/`;
-        return null;
+    const canonical = first.toLowerCase() === 'in' ? 'en-in' : canonicalLocale(first);
+    const page = canonical ? rest : parts;
+    if (page.length === 1) {
+        const home = !canonical || canonical === 'en' ? '/' : `/${canonical}/`;
+        if (page[0] === 'index.html' || page[0] === 'editor') return home;
+        if (page[0] === 'resize') return home + '#resize';
+        if (canonical && ['privacy-policy', 'terms-of-service'].includes(page[0])) return `/${page[0]}/`;
     }
+    if (!canonical) return null;
+    if (canonical === 'en') return rest.length ? `/${rest.join('/')}/` : '/';
     if (first !== canonical) return `/${canonical}${rest.length ? `/${rest.join('/')}` : ''}/`;
     return null;
 };

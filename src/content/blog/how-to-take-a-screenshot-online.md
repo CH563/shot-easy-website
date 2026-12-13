@@ -7,24 +7,24 @@ coverAlt: "Browser screenshot capture interface with crop handles"
 tags: ["screenshot", "browser tools", "productivity"]
 ---
 
-Screenshots are part of everyday work: reporting bugs, saving receipts, sharing a design review, or explaining a workflow to a teammate. The problem is that built-in screenshot tools are often split across shortcuts, folders, and extra editing steps.
+For a support ticket, a screenshot usually needs just two things in the frame — the step that failed and the message explaining why. Here’s how to capture that area and paste it into a report.
 
-[ShotEasy Screenshot Tool](/take-a-screenshot/) keeps the screenshot flow in the browser. You can capture the screen, crop the important part, copy the result, or download the image without installing another desktop application.
+## Capture one tab or window
 
-## When an online screenshot tool is useful
+1. Open the page you want to capture. Close any menus or notifications that reveal private details.
+2. In a separate tab, open the [Screenshot Tool](/take-a-screenshot/) and choose **Screenshot**.
+3. In the browser’s sharing dialog, select the tab or window with the issue. Check its thumbnail before you confirm. If you select the ShotEasy tab, you will capture the editor itself.
+4. Select **Crop image**. Frame the error and the button or field that triggered it, then choose **Apply crop**.
+5. Use **Copy image** to paste the result into a ticket, or **Save PNG** to attach a file.
 
-An online screenshot workflow is useful when you need a clean image quickly and do not want to open a full image editor. It works well for support tickets, product documentation, tutorials, social posts, QA notes, and short client updates. If you want a more polished frame for sharing, you can also use the [Screenshot Beautifier](/screenshot-beautifier/) after capturing.
+## On a phone or a browser without screen capture
 
-It is also practical on shared computers where installing software is not convenient. Open the page, grant browser capture permission, make the capture, and export the result.
+Take a screenshot with your device’s usual shortcut. Open the [screenshot editor](/take-a-screenshot/), tap **Open / Paste image** and choose the screenshot from your photos. Crop away the status bar and any private notifications before saving.
 
-## Privacy-first capture
+On a desktop you can also paste a screenshot from the clipboard with **Ctrl+V** or **Command+V**. This works when you already have the image and want to skip the sharing dialog.
 
-Modern browsers ask for permission before sharing a screen, window, or tab. ShotEasy uses that browser permission flow, so you choose exactly what to capture.
+## If something is missing
 
-After capture, the editing workflow is designed to stay simple: crop, preview, copy, or save. For many screenshot tasks, that is enough to finish the job without uploading a file to a separate service. If the final image is too large for a website or help article, run it through the [Image Compressor](/image-compressor/) before publishing.
-
-## Tips for better screenshots
-
-Use the smallest capture area that still explains the issue. Remove private information before sharing. If the screenshot is for documentation, keep the browser zoom consistent and use the same window width across your examples.
-
-For bug reports, include the visible error message and enough surrounding context for someone else to understand where the issue happened.
+- **The window is missing from the picker.** Bring the window to the front, maximize it and open the picker again. You can also take a system screenshot and open the saved image.
+- **The page extends below the captured area.** Take overlapping screenshots as you scroll, then combine them with the [Long Image Composer](/long-image/). Check the joins for repeated lines.
+- **The ticket form only accepts files.** Choose **Save PNG**. If the file exceeds the size limit, try the [Image Compressor](/image-compressor/) and check that the smallest text remains legible.

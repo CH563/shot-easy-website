@@ -19,7 +19,7 @@ const t = getLang(locale).convert;
 const nav = getLang(locale).nav;
 ---
 
-<Layout title={page.title} description={page.description} keywords={page.keywords} languageAlternates={false}>
+<Layout title={page.title} description={page.description} keywords={page.keywords}>
     <main class="relative overflow-hidden min-h-screen flex flex-col">
         <Header />
         <ConvertModePage page={page} mode={mode} toolCopy={t.tool} convertUrl={`/${locale}/convert/`} convertName={nav.convert.title} />
