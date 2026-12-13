@@ -95,7 +95,9 @@ function fitPanels() {
         return;
     }
     const view = window.visualViewport;
+    const inset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tool-bottom')) || 0;
     const bottom = Math.min(view ? view.offsetTop + view.height : window.innerHeight,
+        window.innerHeight - inset,
         main?.getBoundingClientRect().bottom ?? Infinity);
     const limit = Math.max(80, Math.floor(bottom - bar.getBoundingClientRect().bottom - 26));
     bar.style.setProperty('--panel-limit', limit + 'px');

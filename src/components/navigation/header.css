@@ -2,8 +2,10 @@
    Normal document scrolling remains in use when there is no anchor. */
 main.tool-scroll {
     margin-top: var(--tool-offset);
-    height: calc(100vh - var(--tool-top) - var(--tool-bottom));
-    height: calc(100dvh - var(--tool-top) - var(--tool-bottom));
+    /* Inline banners can set height: auto on their ancestors. Limit the
+       scrollport independently, without changing the banner or its height. */
+    max-height: calc(100vh - var(--tool-top) - var(--tool-bottom));
+    max-height: calc(100dvh - var(--tool-top) - var(--tool-bottom));
     min-height: 0;
     overflow-y: auto;
     scrollbar-gutter: stable;
