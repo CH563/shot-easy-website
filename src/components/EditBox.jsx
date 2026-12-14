@@ -6,24 +6,101 @@ import FilerobotImageEditor, {
 import photo from '../static/photo.png';
 import usePaste from '../lib/usePaste';
 import { url2Blob, toDownloadFile } from '../lib/utils'
+import { filerobotRu } from '../lib/filerobotRu';
 
-async function onSaveToClipboard(imageInfo) {
-    const blob = await url2Blob(imageInfo.imageBase64);
-    navigator.clipboard.write([
-        new ClipboardItem({
-            [imageInfo.mimeType]: blob,
-        }),
-        ]).catch((error) => {
-            console.error(error);
-        });
-}
+const theme = {
+    palette: {
+        'accent-primary': '#275deb',
+        'accent-primary-hover': '#1d4ed8',
+        'accent-primary-active': '#1e40af',
+        'accent-stateless': '#275deb',
+        'accent_0_5_opacity': 'rgba(39, 93, 235, 0.05)',
+        'accent_1_2_opacity': 'rgba(39, 93, 235, 0.12)',
+        'accent_1_8_opacity': 'rgba(39, 93, 235, 0.18)',
+        'accent_2_8_opacity': 'rgba(39, 93, 235, 0.28)',
+        'accent_4_0_opacity': 'rgba(39, 93, 235, 0.4)',
+    },
+};
 
-export default function App({ selectPhoto, pasteImage }) {
+const enPresetTranslations = {
+    socialMedia: 'Social media',
+    instagram: 'Instagram',
+    youtube: 'YouTube',
+    xSocial: 'X',
+    avatar: 'Avatar',
+    igSquare: 'Square post',
+    igPortrait: 'Portrait post',
+    igStory: 'Story / Reels',
+    ytVideo: 'Video',
+    ytThumbnail: 'Thumbnail',
+    xPost: 'Post',
+    xSquare: 'Square post',
+    avatarSquare: 'Avatar 1:1',
+};
+
+const cropPresetsFolders = [
+    {
+        titleKey: 'socialMedia',
+        groups: [
+            {
+                titleKey: 'instagram',
+                items: [
+                    { titleKey: 'igSquare', descriptionKey: '1:1', ratio: 1 },
+                    { titleKey: 'igPortrait', descriptionKey: '4:5', ratio: 4 / 5 },
+                    { titleKey: 'igStory', descriptionKey: '9:16', ratio: 9 / 16 },
+                ],
+            },
+            {
+                titleKey: 'youtube',
+                items: [
+                    { titleKey: 'ytVideo', descriptionKey: '16:9', ratio: 16 / 9 },
+                    { titleKey: 'ytThumbnail', descriptionKey: '1280x720', width: 1280, height: 720 },
+                ],
+            },
+            {
+                titleKey: 'xSocial',
+                items: [
+                    { titleKey: 'xPost', descriptionKey: '16:9', ratio: 16 / 9 },
+                    { titleKey: 'xSquare', descriptionKey: '1:1', ratio: 1 },
+                ],
+            },
+            {
+                titleKey: 'avatar',
+                items: [
+                    { titleKey: 'avatarSquare', descriptionKey: '1:1', ratio: 1 },
+                ],
+            },
+        ],
+    },
+];
+
+export default function App({ selectPhoto, pasteImage, locale }) {
     const resize = window.location.hash === '#resize';
     const fileInput = useRef(null);
     const [isReader, setIsReader] = useState(true);
     const [photoUrl, setPhotoUrl] = useState(photo.src);
     const [photoName, setPhotoName] = useState('neom-s6g6ZSxM3kQ-unsplash');
+    const [copyStatus, setCopyStatus] = useState('');
+
+    const isRu = locale === 'ru';
+    const copyLabel = isRu ? 'Копировать в буфер обмена' : 'Copy to clipboard';
+    const copiedLabel = isRu ? 'Изображение скопировано в буфер обмена' : 'Image copied to clipboard';
+    const copyFailedLabel = isRu ? 'Не удалось скопировать изображение' : 'Could not copy the image';
+
+    async function onSaveToClipboard(imageInfo) {
+        try {
+            const blob = await url2Blob(imageInfo.imageBase64);
+            await navigator.clipboard.write([
+                new ClipboardItem({
+                    [imageInfo.mimeType]: blob,
+                }),
+            ]);
+            setCopyStatus(copiedLabel);
+        } catch (error) {
+            setCopyStatus(copyFailedLabel);
+        }
+        setTimeout(() => setCopyStatus(''), 4000);
+    }
 
     usePaste((file) => {
         setPhotoUrl(window.URL.createObjectURL(file));
@@ -54,6 +131,7 @@ export default function App({ selectPhoto, pasteImage }) {
                 </button>
                 <input ref={fileInput} type="file" id="file" hidden accept="image/jpeg,image/webp,image/png,image/gif,image/bmp,image/heic,image/heif" onChange={onSelectChange} />
                 <span className="text-sm text-slate-600">{pasteImage}</span>
+                {copyStatus && <span role="status" className="text-sm font-medium text-blue-700">{copyStatus}</span>}
             </div>
             <div className="rounded-md shadow-lg" style={{ height: 'var(--editor-height, 600px)' }}>
                 {isReader && <FilerobotImageEditor
@@ -64,7 +142,21 @@ export default function App({ selectPhoto, pasteImage }) {
                         const { fullName: fileName } = editedImageObject;
                         toDownloadFile(url, fileName);
                     }}
-                    theme={{}}
+                    moreSaveOptions={[
+                        {
+                            label: copyLabel,
+                            icon: (
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                </svg>
+                            ),
+                            onClick: (triggerSaveModal, triggerSave) => {
+                                triggerSave(onSaveToClipboard);
+                            },
+                        },
+                    ]}
+                    theme={theme}
                     annotationsCommon={{
                         fill: '#ff0000',
                     }}
@@ -76,45 +168,20 @@ export default function App({ selectPhoto, pasteImage }) {
                                 titleKey: 'classicTv',
                                 descriptionKey: '4:3',
                                 ratio: 4 / 3,
-                                // icon: CropClassicTv, // optional, CropClassicTv is a React Function component. Possible (React Function component, string or HTML Element)
                             },
                             {
                                 titleKey: 'cinemascope',
                                 descriptionKey: '21:9',
                                 ratio: 21 / 9,
-                                // icon: CropCinemaScope, // optional, CropCinemaScope is a React Function component.  Possible (React Function component, string or HTML Element)
                             },
                         ],
-                        // presetsFolders: [
-                        //     {
-                        //         titleKey: 'socialMedia', // will be translated into Social Media as backend contains this translation key
-                        //         // icon: Social, // optional, Social is a React Function component. Possible (React Function component, string or HTML Element)
-                        //         groups: [
-                        //             {
-                        //                 titleKey: 'facebook',
-                        //                 items: [
-                        //                     {
-                        //                         titleKey: 'profile',
-                        //                         width: 180,
-                        //                         height: 180,
-                        //                         descriptionKey: 'fbProfileSize',
-                        //                     },
-                        //                     {
-                        //                         titleKey: 'coverPhoto',
-                        //                         width: 820,
-                        //                         height: 312,
-                        //                         descriptionKey:'fbCoverPhotoSize',
-                        //                     },
-                        //                 ],
-                        //             },
-                        //         ],
-                        //     },
-                        // ],
+                        presetsFolders: cropPresetsFolders,
                     }}
-                    tabsIds={[TABS.ADJUST, TABS.ANNOTATE, TABS.WATERMARK, TABS.FILTERS, TABS.FINETUNE, TABS.RESIZE]} // or {['Adjust', 'Annotate', 'Watermark']}
+                    tabsIds={[TABS.ADJUST, TABS.ANNOTATE, TABS.WATERMARK, TABS.FILTERS, TABS.FINETUNE, TABS.RESIZE]}
                     defaultTabId={resize ? TABS.RESIZE : TABS.ADJUST}
                     defaultToolId={resize ? TOOLS.RESIZE : TOOLS.CROP}
                     useBackendTranslations={false}
+                    translations={isRu ? filerobotRu : enPresetTranslations}
                     avoidChangesNotSavedAlertOnLeave={true}
                 />}
             </div>
