@@ -11,7 +11,7 @@ const NON_LOCALE_PREFIXES = [
   'image-compressor', 'long-image', 'ocr-pdf', 'pdf-split', 'pdf-tools',
   'pdf-viewer', 'photo-to-rounded', 'ppt-viewer', 'privacy-policy',
   'qr-code-generator', 'qr-scanner', 'christmas-card', 'svg-to-mp4', 'photo-dump', 'birthday-card', 'invitation-card', 'screenshot-beautifier',
-  'take-a-screenshot', 'terms-of-service', 'video-convert', 'video-editor', 'audio-tools', 'camera-effects', 'viewer',
+  'take-a-screenshot', 'terms-of-service', 'video-convert', 'video-editor', 'capcut-alternative', 'remove-bg-alternative', 'audio-tools', 'camera-effects', 'viewer',
 ];
 
 const splitPath = (pathname = '/') => String(pathname).split('/').filter(Boolean);

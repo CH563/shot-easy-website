@@ -32,7 +32,8 @@ const viewer = (path: string, card: number) => ({
 const groups = [
     { name: labels.groups.images, links: [
         tool('/', 'editor'), tool('/image-compressor', 'compressor'),
-        tool('/background-remover', 'remover'), tool('/blur-background-online', 'blurBackground')
+        tool('/background-remover', 'remover'), tool('/blur-background-online', 'blurBackground'),
+        { href: getRelativeLocaleUrl(lang, '/remove-bg-alternative'), label: 'remove.bg Alternative', title: 'Free remove.bg alternative — remove backgrounds locally' }
     ] },
     { name: labels.groups.screenshots, links: [
         tool('/take-a-screenshot', 'screenshot'), tool('/screenshot-beautifier', 'beautifier'),
@@ -44,7 +45,8 @@ const groups = [
     ] },
     { name: labels.groups.media, links: [
         tool('/video-editor', 'videoEditor'), tool('/video-convert', 'videoConvert'),
-        tool('/audio-tools', 'audioTools'), tool('/svg-to-mp4', 'svgToMp4')
+        tool('/audio-tools', 'audioTools'), tool('/svg-to-mp4', 'svgToMp4'),
+        { href: getRelativeLocaleUrl(lang, '/capcut-alternative'), label: 'CapCut Alternative', title: 'Free CapCut alternative online — edit video in your browser' }
     ] },
     { name: labels.groups.cards, links: [
         tool('/photo-dump', 'photoDump'), tool('/birthday-card', 'birthdayCard'),
