@@ -2,6 +2,7 @@
 title: "How to Take a Screenshot Online Without Installing an App"
 description: "Learn how to capture, crop, copy, and save screenshots directly in your browser with ShotEasy."
 date: 2026-06-30
+updatedDate: 2026-12-14
 cover: "/blog/how-to-take-a-screenshot-online.webp"
 coverAlt: "Browser screenshot capture interface with crop handles"
 tags: ["screenshot", "browser tools", "productivity"]
@@ -16,6 +17,10 @@ For a support ticket, a screenshot usually needs just two things in the frame �
 3. In the browser’s sharing dialog, select the tab or window with the issue. Check its thumbnail before you confirm. If you select the ShotEasy tab, you will capture the editor itself.
 4. Select **Crop image**. Frame the error and the button or field that triggered it, then choose **Apply crop**.
 5. Use **Copy image** to paste the result into a ticket, or **Save PNG** to attach a file.
+
+## Capture a tab in a remote browser
+
+If the page is open in a [virtual browser](https://cloudbrowser.tv/virtual-browser), your local browser’s sharing dialog can select the tab that displays the streamed desktop. Capture that tab and crop to the issue. If you need just the page, open a supported screenshot tool inside the remote browser and select the page in the remote browser’s sharing dialog.
 
 ## On a phone or a browser without screen capture
 
