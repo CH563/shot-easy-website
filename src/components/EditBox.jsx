@@ -8,6 +8,12 @@ import usePaste from '../lib/usePaste';
 import { url2Blob, toDownloadFile } from '../lib/utils'
 import { filerobotRu } from '../lib/filerobotRu';
 
+// react-filerobot-image-editor 5.0.1 ships three modules (TabsNavbar,
+// TabsResponsive, HistoryButtons) that reference React.createElement
+// without importing React, which throws "React is not defined" at render.
+// Expose React globally before the editor renders.
+globalThis.React = React;
+
 const theme = {
     palette: {
         'accent-primary': '#275deb',
