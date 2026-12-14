@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Icon } from './Icons';
 import { loadFFmpegWithProgress } from '@lib/ffmpegLoader';
-import { buildExportArgs, canvasSize, clipRange, parseAudioStreams, timelineDuration } from '@lib/videoEditor';
+import { buildExportArgs, canvasSize, clipRange, parseAudioStreams, splitClip, textLayerWindows, timelineDuration } from '@lib/videoEditor';
 
 function formatBytes(bytes) {
     if (!bytes) return '0 B';
@@ -41,16 +41,16 @@ function probeClip(file) {
     });
 }
 
-// Render the title to a transparent full-frame PNG so ffmpeg only needs an
+// Render text to a transparent full-frame PNG so ffmpeg only needs an
 // overlay filter (no drawtext/font inside the wasm core, Cyrillic-safe).
-function renderTitlePng(timeline) {
+function renderTextPng(timeline, rawText, position, size) {
     const { width, height } = canvasSize(timeline);
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext('2d');
-    const text = String(timeline.title.text || '').trim();
-    const scale = { s: 0.045, m: 0.065, l: 0.09 }[timeline.title.size] || 0.065;
+    const text = String(rawText || '').trim();
+    const scale = { s: 0.045, m: 0.065, l: 0.09 }[size] || 0.065;
     const fontSize = Math.max(20, Math.round(height * scale));
     ctx.font = `700 ${fontSize}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
     ctx.textAlign = 'center';
@@ -62,9 +62,9 @@ function renderTitlePng(timeline) {
         const shrunk = Math.max(14, Math.floor(fontSize * (maxWidth / measured)));
         ctx.font = `700 ${shrunk}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
     }
-    const y = timeline.title.position === 'top'
+    const y = position === 'top'
         ? height * 0.1
-        : timeline.title.position === 'center'
+        : position === 'center'
             ? height * 0.5
             : height * 0.9;
     ctx.lineWidth = Math.max(3, fontSize / 10);
@@ -83,6 +83,7 @@ export default function VideoEditor({ copy }) {
     const [timeline, setTimeline] = useState({
         clips: [],
         title: { text: '', position: 'bottom', size: 'm' },
+        textLayers: [],
         music: null,
         keepOriginalAudio: true,
         aspect: '16:9',
@@ -156,9 +157,49 @@ export default function VideoEditor({ copy }) {
         });
     };
 
+    const splitClipAtMidpoint = (id) => {
+        setTimeline((value) => {
+            const index = value.clips.findIndex((clip) => clip.id === id);
+            if (index < 0) return value;
+            const parts = splitClip(value.clips[index]);
+            if (!parts) return value;
+            const clips = [...value.clips];
+            clips.splice(index, 1,
+                { ...parts[0], id: `clip-${++clipSeq}` },
+                { ...parts[1], id: `clip-${++clipSeq}` });
+            return { ...value, clips };
+        });
+        setOutput(null);
+    };
+
+    const addTextLayer = () => {
+        setTimeline((value) => ({
+            ...value,
+            textLayers: [...(value.textLayers || []), {
+                id: `layer-${++clipSeq}`, text: '', start: 0,
+                end: Math.min(3, Math.max(1, Math.round(timelineDuration(value)))),
+                position: 'bottom', size: 'm',
+            }],
+        }));
+    };
+
+    const updateTextLayer = (id, patch) => {
+        setTimeline((value) => ({
+            ...value,
+            textLayers: (value.textLayers || []).map((layer) => (layer.id === id ? { ...layer, ...patch } : layer)),
+        }));
+    };
+
+    const removeTextLayer = (id) => {
+        setTimeline((value) => ({
+            ...value,
+            textLayers: (value.textLayers || []).filter((layer) => layer.id !== id),
+        }));
+    };
+
     const clearAll = () => {
         timeline.clips.forEach((clip) => clip.url && URL.revokeObjectURL(clip.url));
-        setTimeline((value) => ({ ...value, clips: [], music: null }));
+        setTimeline((value) => ({ ...value, clips: [], music: null, textLayers: [] }));
         setOutput(null);
         setStatus('idle');
         setProgress(0);
@@ -211,11 +252,22 @@ export default function VideoEditor({ copy }) {
 
             let titleImageName = '';
             if (timeline.title.text.trim()) {
-                const png = await renderTitlePng(timeline);
+                const png = await renderTextPng(timeline, timeline.title.text, timeline.title.position, timeline.title.size);
                 if (png) {
                     titleImageName = 'title.png';
                     await ffmpeg.writeFile(titleImageName, new Uint8Array(await png.arrayBuffer()));
                 }
+            }
+
+            const textLayerImageNames = [];
+            const layerWindows = textLayerWindows(timeline);
+            for (let index = 0; index < layerWindows.length; index += 1) {
+                const { layer } = layerWindows[index];
+                const png = await renderTextPng(timeline, layer.text, layer.position, layer.size);
+                if (!png) throw new Error('Could not render text layer');
+                const name = `layer${index}.png`;
+                await ffmpeg.writeFile(name, new Uint8Array(await png.arrayBuffer()));
+                textLayerImageNames.push(name);
             }
 
             let musicName = '';
@@ -227,7 +279,7 @@ export default function VideoEditor({ copy }) {
             const args = buildExportArgs(
                 { ...timeline, clips },
                 inputNames,
-                { titleImageName, musicName, outputName: 'output.mp4' }
+                { titleImageName, textLayerImageNames, musicName, outputName: 'output.mp4' }
             );
             addLog(`ffmpeg ${args.join(' ')}`);
             const exitCode = await ffmpeg.exec(args);
@@ -239,7 +291,7 @@ export default function VideoEditor({ copy }) {
             outputUrlRef.current = url;
             setOutput({ blob, url, size: blob.size });
             addLog(`Done. Output size: ${formatBytes(blob.size)}.`);
-            for (const name of [...inputNames, titleImageName, musicName, 'output.mp4']) {
+            for (const name of [...inputNames, titleImageName, ...textLayerImageNames, musicName, 'output.mp4']) {
                 if (name) await ffmpeg.deleteFile(name).catch(() => {});
             }
             setStatus('ready');
@@ -375,6 +427,9 @@ export default function VideoEditor({ copy }) {
                                             <button type="button" title={t.moveDown} onClick={() => moveClip(index, index + 1)} className="rounded-md border border-slate-200 p-1 text-slate-500 hover:bg-slate-50">
                                                 <Icon name="ChevronDown" size={14} />
                                             </button>
+                                            <button type="button" title={t.split} onClick={() => splitClipAtMidpoint(clip.id)} className="rounded-md border border-slate-200 p-1 text-slate-500 hover:bg-blue-50 hover:text-blue-600">
+                                                <Icon name="Scissors" size={14} />
+                                            </button>
                                             <button type="button" title={t.remove} onClick={() => removeClip(clip.id)} className="rounded-md border border-slate-200 p-1 text-slate-500 hover:bg-red-50 hover:text-red-600">
                                                 <Icon name="Trash2" size={14} />
                                             </button>
@@ -452,6 +507,83 @@ export default function VideoEditor({ copy }) {
                                 </select>
                             </label>
                         </div>
+                    </section>
+
+                    <section className="space-y-2 rounded-md border border-slate-100 bg-white p-3 shadow-sm">
+                        <h2 className="text-xs font-bold text-slate-700">{t.textLayers}</h2>
+                        <p className="text-[11px] text-slate-400">{t.textLayersHint}</p>
+                        {(timeline.textLayers || []).map((layer) => (
+                            <div key={layer.id} className="space-y-2 rounded-md border border-slate-100 bg-slate-50/60 p-2">
+                                <div className="flex items-center gap-2">
+                                    <input
+                                        type="text"
+                                        value={layer.text}
+                                        placeholder={t.textLayerPlaceholder}
+                                        onChange={(event) => updateTextLayer(layer.id, { text: event.target.value })}
+                                        className="min-w-0 flex-1 rounded-md border border-slate-200 px-2 py-1.5 text-sm text-slate-700"
+                                    />
+                                    <button
+                                        type="button"
+                                        title={t.removeLayer}
+                                        onClick={() => removeTextLayer(layer.id)}
+                                        className="shrink-0 rounded-md border border-slate-200 bg-white p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-600"
+                                    >
+                                        <Icon name="Trash2" size={14} />
+                                    </button>
+                                </div>
+                                <div className="grid grid-cols-4 gap-2">
+                                    <label className="text-[11px] font-semibold text-slate-500">
+                                        {t.layerStart}
+                                        <input
+                                            type="number" min="0" step="0.1"
+                                            value={layer.start}
+                                            onChange={(event) => updateTextLayer(layer.id, { start: Math.max(0, Number(event.target.value) || 0) })}
+                                            className="mt-0.5 w-full rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-700"
+                                        />
+                                    </label>
+                                    <label className="text-[11px] font-semibold text-slate-500">
+                                        {t.layerEnd}
+                                        <input
+                                            type="number" min="0" step="0.1"
+                                            value={layer.end}
+                                            onChange={(event) => updateTextLayer(layer.id, { end: Math.max(0, Number(event.target.value) || 0) })}
+                                            className="mt-0.5 w-full rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-700"
+                                        />
+                                    </label>
+                                    <label className="text-[11px] font-semibold text-slate-500">
+                                        {t.titlePosition}
+                                        <select
+                                            value={layer.position}
+                                            onChange={(event) => updateTextLayer(layer.id, { position: event.target.value })}
+                                            className="mt-0.5 w-full rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-700"
+                                        >
+                                            <option value="top">{t.posTop}</option>
+                                            <option value="center">{t.posCenter}</option>
+                                            <option value="bottom">{t.posBottom}</option>
+                                        </select>
+                                    </label>
+                                    <label className="text-[11px] font-semibold text-slate-500">
+                                        {t.titleSize}
+                                        <select
+                                            value={layer.size}
+                                            onChange={(event) => updateTextLayer(layer.id, { size: event.target.value })}
+                                            className="mt-0.5 w-full rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-700"
+                                        >
+                                            <option value="s">{t.sizeS}</option>
+                                            <option value="m">{t.sizeM}</option>
+                                            <option value="l">{t.sizeL}</option>
+                                        </select>
+                                    </label>
+                                </div>
+                            </div>
+                        ))}
+                        <button
+                            type="button"
+                            onClick={addTextLayer}
+                            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-200 px-3 text-xs font-bold text-slate-600 hover:border-blue-300 hover:text-blue-600"
+                        >
+                            <Icon name="Type" size={14} /> {t.addTextLayer}
+                        </button>
                     </section>
 
                     <section className="space-y-2 rounded-md border border-slate-100 bg-white p-3 shadow-sm">

@@ -6,6 +6,8 @@
 //   {
 //     clips: [{ name, duration, width, height, hasAudio, trimStart, trimEnd }],
 //     title: { text, position: 'top'|'center'|'bottom', size: 's'|'m'|'l' },
+//     textLayers: [{ text, start, end, position, size }], // seconds on the
+//                        // output timeline; each rendered to a transparent PNG
 //     music: { name, volume } | null,          // volume 0..1
 //     keepOriginalAudio: true,
 //     aspect: 'original' | '16:9' | '9:16' | '1:1'
@@ -49,6 +51,37 @@ export function timelineDuration(timeline) {
     return (timeline?.clips || []).reduce((sum, clip) => sum + clipRange(clip).length, 0);
 }
 
+// Split one clip into two consecutive clips at `atSeconds` (source time).
+// Defaults to the midpoint of the trimmed range. Returns [first, second]
+// with continuous trims, or null when the split point is not strictly
+// inside the trimmed range. Pure: the caller assigns ids/files.
+export function splitClip(clip, atSeconds) {
+    const { start, end, length } = clipRange(clip);
+    if (length < 0.2) return null;
+    const at = atSeconds == null ? start + length / 2 : num(atSeconds);
+    if (at <= start + 0.05 || at >= end - 0.05) return null;
+    const round = (value) => Math.round(value * 1000) / 1000;
+    return [
+        { ...clip, trimStart: round(start), trimEnd: round(at) },
+        { ...clip, trimStart: round(at), trimEnd: round(end) },
+    ];
+}
+
+// Valid timed text layers: non-empty text and a positive window clamped to
+// the timeline length.
+export function textLayerWindows(timeline) {
+    const total = timelineDuration(timeline);
+    return (timeline?.textLayers || [])
+        .map((layer, index) => {
+            const start = Math.max(0, num(layer?.start));
+            let end = num(layer?.end);
+            if (end <= start) end = start + 1;
+            if (total > 0) end = Math.min(end, total);
+            return { layer, index, start, end };
+        })
+        .filter(({ layer, start, end }) => String(layer?.text || '').trim() && end > start);
+}
+
 export function canvasSize(timeline) {
     const preset = ASPECT_PRESETS[timeline?.aspect];
     if (preset) return { ...preset };
@@ -62,6 +95,8 @@ export function canvasSize(timeline) {
 // inputNames: file names already written into the ffmpeg FS, one per clip,
 //             in timeline order.
 // options.titleImageName: transparent PNG input for the title overlay.
+// options.textLayerImageNames: transparent PNG inputs aligned with
+//             textLayerWindows(timeline) order (timed text layers).
 // options.musicName: background-music input file name.
 export function buildExportArgs(timeline, inputNames, options = {}) {
     const clips = timeline?.clips || [];
@@ -71,6 +106,8 @@ export function buildExportArgs(timeline, inputNames, options = {}) {
     const keepAudio = timeline.keepOriginalAudio !== false;
     const hasMusic = Boolean(options.musicName);
     const hasTitle = Boolean(options.titleImageName && String(timeline.title?.text || '').trim());
+    const layerWindows = textLayerWindows(timeline);
+    const layerImageNames = (options.textLayerImageNames || []).slice(0, layerWindows.length);
     const withAudio = keepAudio || hasMusic;
 
     const args = [];
@@ -78,10 +115,15 @@ export function buildExportArgs(timeline, inputNames, options = {}) {
     let nextInput = inputNames.length;
     let titleInput = -1;
     let musicInput = -1;
+    const layerInputs = [];
     if (hasTitle) {
         args.push('-loop', '1', '-i', options.titleImageName);
         titleInput = nextInput++;
     }
+    layerImageNames.forEach((name) => {
+        args.push('-loop', '1', '-i', name);
+        layerInputs.push(nextInput++);
+    });
     if (hasMusic) {
         // Loop short music beds so they cover the whole timeline; the filter
         // trims them back to the exact timeline length.
@@ -125,10 +167,22 @@ export function buildExportArgs(timeline, inputNames, options = {}) {
         filters.push(`${videos}concat=n=${clips.length}:v=1:a=0[vcat]`);
     }
 
+    let videoLabel = 'vcat';
     if (hasTitle) {
-        filters.push(`[vcat][${titleInput}:v]overlay=0:0:shortest=1,format=yuv420p[vout]`);
-    } else {
-        filters.push('[vcat]null[vout]');
+        filters.push(`[${videoLabel}][${titleInput}:v]overlay=0:0:shortest=1,format=yuv420p[vtitle]`);
+        videoLabel = 'vtitle';
+    }
+    layerInputs.forEach((input, index) => {
+        const { start, end } = layerWindows[index];
+        const outLabel = index === layerInputs.length - 1 ? 'vout' : `vlayer${index}`;
+        filters.push(
+            `[${videoLabel}][${input}:v]overlay=0:0:shortest=1:` +
+            `enable='between(t,${fmt(start)},${fmt(end)})',format=yuv420p[${outLabel}]`
+        );
+        videoLabel = outLabel;
+    });
+    if (videoLabel !== 'vout') {
+        filters.push(`[${videoLabel}]null[vout]`);
     }
 
     if (hasMusic) {

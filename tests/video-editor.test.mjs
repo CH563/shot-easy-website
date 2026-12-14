@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildExportArgs, canvasSize, clipRange, parseAudioStreams, timelineDuration } from '../src/lib/videoEditor.js';
+import { buildExportArgs, canvasSize, clipRange, parseAudioStreams, splitClip, textLayerWindows, timelineDuration } from '../src/lib/videoEditor.js';
 
 const clip = (overrides = {}) => ({
     name: 'a.mp4', duration: 10, width: 1920, height: 1080,
@@ -93,6 +93,57 @@ test('muted original audio with music only, and fully silent export', () => {
     const silent = buildExportArgs(timeline({ keepOriginalAudio: false }), ['clip0.mp4']);
     assert.equal(silent.includes('-c:a'), false);
     assert.equal(filterOf(silent).includes('concat'), false);
+});
+
+test('splitClip splits at midpoint and at a given second', () => {
+    const [a, b] = splitClip(clip({ trimStart: 2, trimEnd: 8 }));
+    assert.deepEqual([a.trimStart, a.trimEnd, b.trimStart, b.trimEnd], [2, 5, 5, 8]);
+    const [c, d] = splitClip(clip({ trimStart: 2, trimEnd: 8 }), 3.5);
+    assert.deepEqual([c.trimStart, c.trimEnd, d.trimStart, d.trimEnd], [2, 3.5, 3.5, 8]);
+    assert.equal(splitClip(clip({ trimStart: 2, trimEnd: 8 }), 2), null);
+    assert.equal(splitClip(clip({ trimStart: 2, trimEnd: 8 }), 8), null);
+    assert.equal(splitClip(clip({ trimStart: 2, trimEnd: 2.1 })), null);
+    // Split parts keep the source identity fields for the component to reuse.
+    assert.equal(a.name, 'a.mp4');
+    assert.equal(b.duration, 10);
+});
+
+test('timed text layers overlay with enable windows', () => {
+    const tl = timeline({
+        clips: [clip({ trimEnd: 6 })],
+        textLayers: [
+            { text: 'Первая', start: 0, end: 2, position: 'bottom', size: 'm' },
+            { text: 'Вторая', start: 3, end: 99, position: 'top', size: 'l' },
+            { text: '  ', start: 1, end: 2, position: 'center', size: 's' },
+        ],
+    });
+    assert.deepEqual(
+        textLayerWindows(tl).map(({ start, end }) => [start, end]),
+        [[0, 2], [3, 6]]
+    );
+    const args = buildExportArgs(tl, ['clip0.mp4'], {
+        textLayerImageNames: ['layer0.png', 'layer1.png'],
+    });
+    const filter = filterOf(args);
+    assert.match(filter, /\[vcat\]\[1:v\]overlay=0:0:shortest=1:enable='between\(t,0,2\)',format=yuv420p\[vlayer0\]/);
+    assert.match(filter, /\[vlayer0\]\[2:v\]overlay=0:0:shortest=1:enable='between\(t,3,6\)',format=yuv420p\[vout\]/);
+    assert.equal(args.filter((arg) => arg === '-loop').length, 2);
+});
+
+test('title plus text layers chain in order', () => {
+    const args = buildExportArgs(
+        timeline({
+            title: { text: 'Заголовок', position: 'bottom', size: 'm' },
+            textLayers: [{ text: 'Слой', start: 1, end: 4, position: 'center', size: 's' }],
+            music: { name: 'song.mp3', volume: 0.5 },
+        }),
+        ['clip0.mp4'],
+        { titleImageName: 'title.png', textLayerImageNames: ['layer0.png'], musicName: 'music.mp3' }
+    );
+    const filter = filterOf(args);
+    assert.match(filter, /\[vcat\]\[1:v\]overlay=0:0:shortest=1,format=yuv420p\[vtitle\]/);
+    assert.match(filter, /\[vtitle\]\[2:v\]overlay=0:0:shortest=1:enable='between\(t,1,4\)',format=yuv420p\[vout\]/);
+    assert.match(filter, /\[3:a\]atrim=0:10/);
 });
 
 test('parseAudioStreams reads ffmpeg probe logs', () => {

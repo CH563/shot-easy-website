@@ -6,8 +6,8 @@ const en = {
   h1: 'Free Online Video Editor',
   tip: 'Merge clips, trim them, add a title and music, then export an MP4 — everything is processed locally in your browser. Your videos never leave this device.',
   cards: [
-    ['🎬', 'Merge and trim', 'Add several clips, drag them into order, and trim the start and end of each one before joining them into a single video.'],
-    ['🎵', 'Title and music', 'Put one title over the whole video and add a background music track with its own volume, keeping or muting the original sound.'],
+    ['🎬', 'Merge, trim and split', 'Add several clips, drag them into order, trim each one, or split a clip in two to reorder or cut the middle out.'],
+    ['🎵', 'Titles, text layers and music', 'Put a title over the whole video, add timed text layers that appear only for the seconds you choose, and lay background music underneath.'],
     ['🔒', 'Private by design', 'FFmpeg runs through WebAssembly in this tab. Clips are edited on your device, not uploaded to an editing server.'],
   ],
   introTitle: 'A lightweight editor for everyday cuts',
@@ -31,8 +31,8 @@ const en = {
   howTitle: 'How to edit a video',
   steps: [
     ['1', 'Add clips', 'Drop one or more video files. They stay in this browser tab.'],
-    ['2', 'Order and trim', 'Drag clips into order and set each clip’s start and end seconds.'],
-    ['3', 'Title, music, frame', 'Add an optional title and music track, then pick 16:9, 9:16, 1:1 or the original size.'],
+    ['2', 'Order, trim and split', 'Drag clips into order, set each clip’s start and end seconds, or split a clip at its midpoint and adjust both halves.'],
+    ['3', 'Title, text, music, frame', 'Add an optional title, timed text layers and a music track, then pick 16:9, 9:16, 1:1 or the original size.'],
     ['4', 'Export MP4', 'Render locally with a real progress percentage and download the result.'],
   ],
   faqTitle: 'Video editor FAQ',
@@ -41,6 +41,7 @@ const en = {
     ['Can I merge videos with different sizes?', 'Yes. Every clip is scaled to fit the chosen frame and padded with black bars instead of being stretched, so mixed phone and camera clips join cleanly.'],
     ['What happens to the original sound?', 'You choose: keep it (clips without sound get silence so timing stays correct), mute it, and optionally mix background music underneath at your chosen volume. Short music loops to cover the video.'],
     ['Why is export slow?', 'The whole timeline is re-encoded frame by frame in WebAssembly on your device — there is no server doing it for you. Shorter clips and the 720p presets render much faster than long 4K footage.'],
+    ['Can I split a clip and show text only for part of the video?', 'Yes. Split cuts a clip into two halves at the midpoint of its trimmed range; adjust each half’s start and end afterwards. Text layers each have their own start and end second on the output timeline, plus position and size.'],
     ['Is there a watermark or a time limit?', 'No watermark and no account. The practical limit is your browser memory: very large files may fail, so trimming clips down first helps.'],
   ],
   tool: {
@@ -57,6 +58,10 @@ const en = {
     export: 'Export MP4', exporting: 'Exporting', loading: 'Loading FFmpeg', processing: 'Rendering',
     download: 'Download MP4', outputEmpty: 'Export to preview the result here.',
     log: 'FFmpeg log', clear: 'Clear all', seconds: 's',
+    split: 'Split at midpoint',
+    textLayers: 'Timed text layers', textLayersHint: 'Each layer shows only between its start and end second.',
+    addTextLayer: 'Add text layer', textLayerPlaceholder: 'Text shown for a few seconds',
+    layerStart: 'From (s)', layerEnd: 'To (s)', removeLayer: 'Remove layer',
   },
 };
 
@@ -68,8 +73,8 @@ const ru = {
   h1: 'Видео редактор онлайн бесплатно',
   tip: 'Склеивайте клипы, обрезайте их, добавляйте заголовок и музыку и экспортируйте MP4 — всё обрабатывается локально в браузере. Видео не покидают ваше устройство.',
   cards: [
-    ['🎬', 'Склейка и обрезка', 'Добавьте несколько клипов, расставьте их перетаскиванием и обрежьте начало и конец каждого перед склейкой в одно видео.'],
-    ['🎵', 'Заголовок и музыка', 'Один заголовок поверх всего видео и фоновая музыка со своей громкостью; исходный звук можно сохранить или убрать.'],
+    ['🎬', 'Склейка, обрезка и разрезание', 'Добавьте несколько клипов, расставьте их перетаскиванием, обрежьте каждый или разрежьте клип на две части, чтобы поменять порядок или вырезать середину.'],
+    ['🎵', 'Заголовок, текстовые слои и музыка', 'Заголовок поверх всего видео, текстовые слои, которые появляются только на выбранных секундах, и фоновая музыка снизу.'],
     ['🔒', 'Приватно по дизайну', 'FFmpeg работает через WebAssembly в этой вкладке. Клипы монтируются на вашем устройстве, а не на сервере.'],
   ],
   introTitle: 'Лёгкий редактор для повседневных задач',
@@ -93,8 +98,8 @@ const ru = {
   howTitle: 'Как смонтировать видео',
   steps: [
     ['1', 'Добавьте клипы', 'Перетащите один или несколько видеофайлов. Они останутся в этой вкладке браузера.'],
-    ['2', 'Порядок и обрезка', 'Перетащите клипы в нужном порядке и задайте начало и конец каждого в секундах.'],
-    ['3', 'Заголовок, музыка, кадр', 'Добавьте заголовок и музыку при желании, затем выберите 16:9, 9:16, 1:1 или оригинальный размер.'],
+    ['2', 'Порядок, обрезка и разрезание', 'Перетащите клипы в нужном порядке, задайте начало и конец каждого в секундах или разрежьте клип посередине и настройте обе половины.'],
+    ['3', 'Заголовок, текст, музыка, кадр', 'Добавьте заголовок, текстовые слои и музыку при желании, затем выберите 16:9, 9:16, 1:1 или оригинальный размер.'],
     ['4', 'Экспорт MP4', 'Рендер локально с настоящим процентом прогресса, затем скачайте результат.'],
   ],
   faqTitle: 'Вопросы о видео редакторе',
@@ -103,6 +108,7 @@ const ru = {
     ['Можно ли склеить видео разного размера?', 'Да. Каждый клип масштабируется под выбранный кадр и дополняется чёрными полями вместо растягивания, поэтому клипы с телефона и камеры склеиваются аккуратно.'],
     ['Что будет с исходным звуком?', 'Вы выбираете: сохранить его (клипы без звука получат тишину, чтобы тайминг не сбился), убрать и при желании подмешать фоновую музыку с выбранной громкостью. Короткая музыка зацикливается на всё видео.'],
     ['Почему экспорт медленный?', 'Весь таймлайн перекодируется покадрово в WebAssembly на вашем устройстве — сервера, который сделал бы это за вас, нет. Короткие клипы и пресеты 720p рендерятся намного быстрее длинного 4K.'],
+    ['Можно ли разрезать клип и показать текст только на части видео?', 'Да. Кнопка разрезания делит клип на две половины посередине обрезанного диапазона; начало и конец каждой половины потом можно настроить. У каждого текстового слоя свои секунды начала и конца на итоговом таймлайне, позиция и размер.'],
     ['Есть ли водяной знак или лимит времени?', 'Водяного знака и аккаунта нет. Практический лимит — память браузера: очень большие файлы могут не обработаться, поэтому сначала обрежьте клипы.'],
   ],
   tool: {
@@ -119,6 +125,10 @@ const ru = {
     export: 'Экспорт MP4', exporting: 'Экспорт', loading: 'Загрузка FFmpeg', processing: 'Рендер',
     download: 'Скачать MP4', outputEmpty: 'Экспортируйте видео, чтобы увидеть результат здесь.',
     log: 'Лог FFmpeg', clear: 'Очистить всё', seconds: 'с',
+    split: 'Разрезать посередине',
+    textLayers: 'Текстовые слои по времени', textLayersHint: 'Каждый слой показывается только между своими секундами начала и конца.',
+    addTextLayer: 'Добавить текстовый слой', textLayerPlaceholder: 'Текст на несколько секунд',
+    layerStart: 'С (с)', layerEnd: 'По (с)', removeLayer: 'Удалить слой',
   },
 };
 
