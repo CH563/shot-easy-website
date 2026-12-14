@@ -47,7 +47,7 @@ const browserType = getBrowserType(Astro.request?.headers?.get('User-Agent'));
     <h1 class="home-title">{t.feature}</h1>
     <p class="home-intro">{copy.intro}</p>
     <div class="photo-workspace">
-        <EditBox client:only="react" selectPhoto={copy.selectPhoto} pasteImage={copy.pasteImage} />
+        <EditBox client:only="react" selectPhoto={copy.selectPhoto} pasteImage={copy.pasteImage} locale={lang} />
     </div>
     <nav class="related-tools" aria-label={l.footerToolsTitle || 'ShotEasy'}>
         {related.map(item => (
