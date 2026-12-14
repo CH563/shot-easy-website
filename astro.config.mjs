@@ -33,6 +33,8 @@ const localizedPages = [
   'long-image',
   'video-convert',
   'video-editor',
+  'capcut-alternative',
+  'remove-bg-alternative',
   'audio-tools',
   'camera-effects',
   'background-remover',
