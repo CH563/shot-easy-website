@@ -3,8 +3,32 @@ import assert from 'node:assert/strict';
 import * as XLSX from 'xlsx';
 import { convertDataFile, convertMarkdownFile, getFileExtension, isDataFile, isTextFile } from '../src/lib/dataConvert.js';
 import { decodeTiffRgba, extensionForMime, imageInputTypes } from '../src/lib/imageConvert.js';
+import { converterAccept, converterInputType, isConverterInput } from '../src/lib/converterInput.js';
 
 const csvText = 'name,age\nAlice,30\nBob,25\n';
+
+test('converter queues PDF, data and Markdown files without invoking image preview', () => {
+    for (const [ext, expected] of [
+        ['pdf', 'application/pdf'], ['csv', 'text/csv'], ['tsv', 'text/tab-separated-values'],
+        ['json', 'application/json'], ['xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],
+        ['md', 'text/markdown'],
+    ]) {
+        assert.ok(converterAccept.split(',').includes('.' + ext));
+        for (const type of [expected, '', 'application/octet-stream']) {
+            const file = new File(['sample'], 'Example.' + ext.toUpperCase(), { type });
+            assert.ok(isConverterInput(file));
+            assert.equal(converterInputType(file), expected);
+            assert.ok(!imageInputTypes.includes(converterInputType(file)));
+        }
+    }
+});
+
+test('converter recognises images from a clipboard MIME type or filename and rejects unknown files', () => {
+    assert.equal(converterInputType(new File([], 'clipboard', { type: 'image/png' })), 'image/png');
+    assert.equal(converterInputType(new File([], 'scan.HEIC')), 'image/heic');
+    assert.equal(converterInputType(new File([], 'photo.JPG')), 'image/jpeg');
+    assert.equal(isConverterInput(new File([], 'notes.bin')), false);
+});
 
 const readXlsxRows = async (blob) => {
     const workbook = XLSX.read(await blob.arrayBuffer(), { type: 'array' });

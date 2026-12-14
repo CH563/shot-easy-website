@@ -6,8 +6,9 @@ import { Icon } from './Icons';
 import { UploadDragger } from './UploadDragger';
 import { FormatTag } from './FormatTag';
 import { cn, toDownloadFile } from '@lib/utils';
-import { convertImageFile, extensionForMime, formatBytes, imageExtensions, imageInputTypes, loadAnyImageFile, mimeForImageExtension, pngBlobToIcoBlob, replaceExtension } from '@lib/imageConvert';
-import { convertDataFiles, convertMarkdownFile, dataInputTypes, getFileExtension } from '@lib/dataConvert';
+import { convertImageFile, extensionForMime, formatBytes, imageInputTypes, loadAnyImageFile, pngBlobToIcoBlob, replaceExtension } from '@lib/imageConvert';
+import { convertDataFiles, convertMarkdownFile, getFileExtension } from '@lib/dataConvert';
+import { converterAccept as acceptAttr, converterInputType, isConverterInput } from '@lib/converterInput';
 import { createImagesPdfBlob, renderPdfPages } from '@lib/pdfConvert';
 
 const modes = [
@@ -33,12 +34,6 @@ const modes = [
     { value: 'md-to-html', labelKey: 'mdToHtml', group: 'data', kind: 'text', extensions: ['md'], output: 'text/html' },
 ];
 
-const inputTypes = [...new Set([...imageInputTypes, 'application/pdf', ...dataInputTypes])];
-const acceptedExtensions = ['csv', 'tsv', 'json', 'xlsx', 'md', 'heic', 'heif', 'ico'];
-const acceptAttr = [...inputTypes, ...acceptedExtensions.map((ext) => `.${ext}`)].join(',');
-
-// Browsers report flaky MIME types for .csv/.tsv/.json/.md, so fall back to the extension.
-const isAcceptedFile = (file) => inputTypes.includes(file.type) || acceptedExtensions.includes(getFileExtension(file.name));
 const dotBackground = {
     backgroundImage: 'radial-gradient(circle, rgba(100,116,139,.45) 1px, transparent 1px)',
     backgroundSize: '16px 16px',
@@ -148,10 +143,6 @@ const getFormatLabel = (item) => {
 
 const isCompatible = (item, activeMode) => {
     if (activeMode.accept?.includes(item.type)) return true;
-    // Browsers report flaky or empty MIME types for some image files, so fall
-    // back to the extension-derived type before rejecting the file.
-    const extType = mimeForImageExtension(getFileExtension(item.name));
-    if (extType && activeMode.accept?.includes(extType)) return true;
     if (activeMode.extensions?.includes(getFileExtension(item.name))) return true;
     return false;
 };
@@ -269,7 +260,7 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
 
     const addFiles = async (files) => {
         const sortedFiles = sortFiles(files);
-        const acceptedFiles = sortedFiles.filter((file) => isAcceptedFile(file));
+        const acceptedFiles = sortedFiles.filter(isConverterInput);
         if (acceptedFiles.length !== sortedFiles.length) {
             messageApi.warning('Unsupported files were skipped.');
         }
@@ -287,13 +278,13 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
                     id: `${file.name}-${file.size}-${file.lastModified}-${Math.random()}`,
                     file,
                     name: file.name,
-                    type: file.type || 'application/octet-stream',
+                    type: converterInputType(file),
                     size: file.size,
                     status: 'ready',
                     outputs: [],
                 };
 
-                if (imageInputTypes.includes(file.type) || imageExtensions.includes(getImageExtension(file.name))) {
+                if (imageInputTypes.includes(baseItem.type)) {
                     try {
                         const preview = await loadAnyImageFile(file);
                         loadedItems.push({
@@ -327,7 +318,7 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
         }
     };
 
-    useFilePaste(loading ? null : addFiles, isAcceptedFile);
+    useFilePaste(loading ? null : addFiles, isConverterInput);
 
     const flushUploadQueue = async () => {
         const files = uploadQueueRef.current.files;
