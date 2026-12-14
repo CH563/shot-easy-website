@@ -49,7 +49,8 @@ const ruScreenshotClusterPages = [
 ];
 
 const ruQrClusterPages = [
-  'kak-sdelat-qr-kod'
+  'kak-sdelat-qr-kod',
+  'kak-sdelat-qr-kod-dlya-ssylki'
 ];
 
 const ruPdfClusterPages = [
