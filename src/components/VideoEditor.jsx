@@ -1,7 +1,7 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from './Icons';
 import { loadFFmpegWithProgress } from '@lib/ffmpegLoader';
-import { buildExportArgs, canvasSize, clipRange, parseAudioStreams, splitClip, textLayerWindows, timelineDuration } from '@lib/videoEditor';
+import { buildExportArgs, canvasSize, clampTrim, clipRange, locateTimelineTime, parseAudioStreams, splitClip, textLayerWindows, timelineDuration, timelineSegments } from '@lib/videoEditor';
 
 function formatBytes(bytes) {
     if (!bytes) return '0 B';
@@ -93,6 +93,13 @@ export default function VideoEditor({ copy }) {
     const [output, setOutput] = useState(null);
     const [logs, setLogs] = useState([]);
     const [dragIndex, setDragIndex] = useState(-1);
+    const [playhead, setPlayhead] = useState(0);
+    const [playing, setPlaying] = useState(false);
+    const [previewId, setPreviewId] = useState(null);
+    const previewVideoRef = useRef(null);
+    const trackRef = useRef(null);
+    const pendingSeekRef = useRef(null);
+    const dragRef = useRef(null);
     const fileInputRef = useRef(null);
     const musicInputRef = useRef(null);
     const ffmpegRef = useRef(null);
@@ -102,6 +109,128 @@ export default function VideoEditor({ copy }) {
 
     const total = useMemo(() => timelineDuration(timeline), [timeline]);
     const busy = status === 'loading' || status === 'processing';
+    const segments = useMemo(() => timelineSegments(timeline), [timeline]);
+    const located = useMemo(() => locateTimelineTime(timeline, playhead), [timeline, playhead]);
+    const previewClip = timeline.clips.find((clip) => clip.id === previewId) || located?.clip || null;
+    const layerWindows = useMemo(() => textLayerWindows(timeline), [timeline]);
+
+    // Seek the preview to an output-timeline second.
+    const seekOutput = (seconds) => {
+        const hit = locateTimelineTime(timeline, seconds);
+        if (!hit) return;
+        setPlayhead(Math.min(Math.max(0, seconds), hit.total));
+        pendingSeekRef.current = { id: hit.clip.id, time: hit.sourceTime };
+        if (hit.clip.id === previewClip?.id && previewVideoRef.current) {
+            previewVideoRef.current.currentTime = hit.sourceTime;
+            pendingSeekRef.current = null;
+        } else {
+            setPreviewId(hit.clip.id);
+        }
+    };
+
+    useEffect(() => {
+        const video = previewVideoRef.current;
+        if (!video) return;
+        if (playing) video.play().catch(() => setPlaying(false));
+        else video.pause();
+    }, [playing, previewId]);
+
+    useEffect(() => {
+        if (playhead > total) setPlayhead(total);
+    }, [total, playhead]);
+
+    const togglePlay = () => {
+        if (!timeline.clips.length) return;
+        if (playing) { setPlaying(false); return; }
+        if (playhead >= total - 0.05) seekOutput(0);
+        setPlaying(true);
+    };
+
+    const onPreviewTimeUpdate = () => {
+        const video = previewVideoRef.current;
+        if (!video || !playing || dragRef.current) return;
+        const segment = segments.find((item) => item.clip.id === previewClip?.id);
+        if (!segment) return;
+        if (video.currentTime >= segment.range.end - 0.04) {
+            const next = segments[segment.index + 1];
+            if (next) seekOutput(next.start + 0.001);
+            else { setPlaying(false); setPlayhead(total); }
+        } else {
+            setPlayhead(segment.start + Math.max(0, video.currentTime - segment.range.start));
+        }
+    };
+
+    const splitAtPlayhead = () => {
+        if (!located) return;
+        const parts = splitClip(located.clip, located.sourceTime);
+        if (!parts) return;
+        setTimeline((value) => {
+            const index = value.clips.findIndex((clip) => clip.id === located.clip.id);
+            if (index < 0) return value;
+            const clips = [...value.clips];
+            clips.splice(index, 1,
+                { ...parts[0], id: `clip-${++clipSeq}` },
+                { ...parts[1], id: `clip-${++clipSeq}` });
+            return { ...value, clips };
+        });
+        setOutput(null);
+    };
+    const canSplitAtPlayhead = Boolean(located && splitClip(located.clip, located.sourceTime));
+
+    const trackSecondsAt = (clientX) => {
+        const rect = trackRef.current?.getBoundingClientRect();
+        if (!rect || !rect.width || !total) return 0;
+        return Math.min(Math.max(0, (clientX - rect.left) / rect.width), 1) * total;
+    };
+
+    const onTrackPointerDown = (event) => {
+        if (event.target.closest('[data-edge]')) return;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        dragRef.current = { kind: 'scrub' };
+        setPlaying(false);
+        seekOutput(trackSecondsAt(event.clientX));
+    };
+
+    const onEdgePointerDown = (event, segment, edge) => {
+        event.stopPropagation();
+        event.currentTarget.setPointerCapture(event.pointerId);
+        const rect = trackRef.current?.getBoundingClientRect();
+        dragRef.current = {
+            kind: 'edge', edge, clipId: segment.clip.id,
+            startX: event.clientX,
+            pxPerSec: rect && total ? rect.width / total : 1,
+            initial: edge === 'start' ? segment.range.start : segment.range.end,
+            segmentStart: segment.start,
+        };
+        setPlaying(false);
+    };
+
+    const onTimelinePointerMove = (event) => {
+        const drag = dragRef.current;
+        if (!drag) return;
+        if (drag.kind === 'scrub') {
+            seekOutput(trackSecondsAt(event.clientX));
+            return;
+        }
+        const clip = timeline.clips.find((item) => item.id === drag.clipId);
+        if (!clip) return;
+        const value = clampTrim(clip, drag.edge, drag.initial + (event.clientX - drag.startX) / drag.pxPerSec);
+        updateClip(clip.id, drag.edge === 'start' ? { trimStart: value } : { trimEnd: value });
+        // Show the edge frame in the preview while dragging.
+        const range = clipRange({ ...clip, ...(drag.edge === 'start' ? { trimStart: value } : { trimEnd: value }) });
+        pendingSeekRef.current = { id: clip.id, time: drag.edge === 'start' ? range.start : Math.max(range.start, range.end - 0.01) };
+        setPreviewId(clip.id);
+        if (previewVideoRef.current && previewClip?.id === clip.id) {
+            previewVideoRef.current.currentTime = pendingSeekRef.current.time;
+        }
+        setPlayhead(drag.edge === 'start' ? drag.segmentStart : drag.segmentStart + range.length);
+    };
+
+    const onTimelinePointerUp = () => { dragRef.current = null; };
+
+    const rulerStep = [0.5, 1, 2, 5, 10, 15, 30, 60, 120].find((step) => total / step <= 20) || 300;
+    const rulerTicks = [];
+    for (let at = 0; at <= total + 0.001; at += rulerStep) rulerTicks.push(at);
 
     const addLog = (message) => {
         logBufferRef.current.push(message);
@@ -201,6 +330,9 @@ export default function VideoEditor({ copy }) {
         timeline.clips.forEach((clip) => clip.url && URL.revokeObjectURL(clip.url));
         setTimeline((value) => ({ ...value, clips: [], music: null, textLayers: [] }));
         setOutput(null);
+        setPlaying(false);
+        setPlayhead(0);
+        setPreviewId(null);
         setStatus('idle');
         setProgress(0);
     };
@@ -352,6 +484,120 @@ export default function VideoEditor({ copy }) {
                         <p className="text-sm font-bold text-slate-700">{timeline.clips.length ? t.addMore : t.upload}</p>
                         <p className="mt-1 text-xs text-slate-400">{t.uploadHint}</p>
                     </div>
+
+
+                    {!!timeline.clips.length && (
+                        <div className="space-y-2 rounded-md border border-slate-100 bg-slate-50/70 p-3">
+                            <div className="flex items-center justify-between text-xs font-bold text-slate-600">
+                                <span>{t.preview}</span>
+                                <span className="font-normal text-slate-400">{t.timelineHint}</span>
+                            </div>
+                            <video
+                                ref={previewVideoRef}
+                                src={previewClip?.url}
+                                playsInline
+                                preload="auto"
+                                className="max-h-[360px] w-full rounded bg-black"
+                                onLoadedMetadata={() => {
+                                    const pending = pendingSeekRef.current;
+                                    if (pending && pending.id === previewClip?.id && previewVideoRef.current) {
+                                        previewVideoRef.current.currentTime = pending.time;
+                                        pendingSeekRef.current = null;
+                                    }
+                                }}
+                                onTimeUpdate={onPreviewTimeUpdate}
+                                onEnded={() => { if (playing) onPreviewTimeUpdate(); }}
+                            />
+                            <div className="flex items-center gap-3">
+                                <button
+                                    type="button"
+                                    title={playing ? t.pause : t.play}
+                                    onClick={togglePlay}
+                                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white hover:bg-slate-700"
+                                >
+                                    <Icon name={playing ? 'Pause' : 'Play'} size={16} />
+                                </button>
+                                <span className="text-sm font-semibold tabular-nums text-slate-700">
+                                    {formatTime(Math.min(playhead, total))} <span className="text-slate-300">|</span> {formatTime(total)}
+                                </span>
+                                <button
+                                    type="button"
+                                    disabled={!canSplitAtPlayhead}
+                                    onClick={splitAtPlayhead}
+                                    className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 text-xs font-bold text-slate-600 hover:border-blue-300 hover:text-blue-600 disabled:cursor-not-allowed disabled:text-slate-300"
+                                >
+                                    <Icon name="Scissors" size={14} /> {t.splitAtPlayhead}
+                                </button>
+                            </div>
+                            <div className="overflow-x-auto pb-1">
+                                <div
+                                    ref={trackRef}
+                                    className="relative min-w-[520px] select-none"
+                                    style={{ touchAction: 'none' }}
+                                    onPointerDown={onTrackPointerDown}
+                                    onPointerMove={onTimelinePointerMove}
+                                    onPointerUp={onTimelinePointerUp}
+                                    onPointerCancel={onTimelinePointerUp}
+                                >
+                                    <div className="relative h-6 border-b border-slate-200">
+                                        {rulerTicks.map((at) => (
+                                            <span key={at} className="absolute top-0 h-full" style={{ left: `${total ? (at / total) * 100 : 0}%` }}>
+                                                <span className="block h-2 w-px bg-slate-300" />
+                                                <span className="absolute left-0.5 top-2 text-[10px] tabular-nums text-slate-400">{formatTime(at)}</span>
+                                            </span>
+                                        ))}
+                                    </div>
+                                    <div className="relative mt-1 flex h-11 gap-0.5">
+                                        {segments.map((segment) => (
+                                            <div
+                                                key={segment.clip.id}
+                                                className={`relative min-w-[28px] overflow-hidden rounded border ${previewClip?.id === segment.clip.id ? 'border-blue-600 bg-slate-800' : 'border-slate-300 bg-slate-700'} text-white`}
+                                                style={{ width: `${total ? (segment.range.length / total) * 100 : 0}%` }}
+                                                title={segment.clip.name}
+                                            >
+                                                <span
+                                                    data-edge="start"
+                                                    onPointerDown={(event) => onEdgePointerDown(event, segment, 'start')}
+                                                    className="absolute inset-y-0 left-0 z-10 w-2.5 cursor-ew-resize rounded-l bg-white/25 hover:bg-blue-400/70"
+                                                />
+                                                <span className="pointer-events-none block truncate px-3 pt-1 text-[11px] font-semibold">
+                                                    {segment.index + 1}. {segment.clip.name}
+                                                </span>
+                                                <span className="pointer-events-none block px-3 text-[10px] tabular-nums text-slate-300">
+                                                    {formatTime(segment.range.length)}
+                                                </span>
+                                                <span
+                                                    data-edge="end"
+                                                    onPointerDown={(event) => onEdgePointerDown(event, segment, 'end')}
+                                                    className="absolute inset-y-0 right-0 z-10 w-2.5 cursor-ew-resize rounded-r bg-white/25 hover:bg-blue-400/70"
+                                                />
+                                            </div>
+                                        ))}
+                                    </div>
+                                    {!!layerWindows.length && (
+                                        <div className="relative mt-1 h-6">
+                                            {layerWindows.map(({ layer, start, end }) => (
+                                                <span
+                                                    key={layer.id}
+                                                    className="absolute inset-y-0 overflow-hidden truncate rounded bg-amber-100 px-1.5 text-[10px] font-semibold leading-6 text-amber-800"
+                                                    style={{ left: `${total ? (start / total) * 100 : 0}%`, width: `${total ? Math.max(2, ((end - start) / total) * 100) : 0}%` }}
+                                                    title={layer.text}
+                                                >
+                                                    {layer.text}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    )}
+                                    <div
+                                        className="pointer-events-none absolute inset-y-0 z-20 w-0.5 bg-red-500"
+                                        style={{ left: `${total ? (Math.min(playhead, total) / total) * 100 : 0}%` }}
+                                    >
+                                        <span className="absolute -left-[5px] top-0 h-3 w-3 rounded-sm bg-red-500" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
 
                     <div>
                         <div className="mb-2 flex items-center justify-between text-xs font-bold text-slate-600">

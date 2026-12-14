@@ -51,6 +51,49 @@ export function timelineDuration(timeline) {
     return (timeline?.clips || []).reduce((sum, clip) => sum + clipRange(clip).length, 0);
 }
 
+// Output-timeline segments: each clip's trimmed range placed end to end.
+export function timelineSegments(timeline) {
+    let cursor = 0;
+    return (timeline?.clips || []).map((clip, index) => {
+        const range = clipRange(clip);
+        const segment = { clip, index, range, start: cursor, end: cursor + range.length };
+        cursor = segment.end;
+        return segment;
+    });
+}
+
+// Map an output-timeline second to the clip and source second to show.
+// Clamps into [0, total]; returns null for an empty timeline.
+export function locateTimelineTime(timeline, outputSeconds) {
+    const segments = timelineSegments(timeline);
+    if (!segments.length) return null;
+    const total = segments[segments.length - 1].end;
+    const at = Math.min(Math.max(0, num(outputSeconds)), total);
+    const segment = segments.find((item) => at < item.end) || segments[segments.length - 1];
+    const offset = Math.min(at - segment.start, segment.range.length);
+    return {
+        index: segment.index,
+        clip: segment.clip,
+        segmentStart: segment.start,
+        segmentEnd: segment.end,
+        offset,
+        sourceTime: segment.range.start + offset,
+        total,
+    };
+}
+
+// Clamp a dragged trim edge: inside the source, keeping >= 0.1s of clip.
+export function clampTrim(clip, edge, value) {
+    const duration = Math.max(0, num(clip?.duration));
+    const { start, end } = clipRange(clip);
+    const round = (v) => Math.round(v * 1000) / 1000;
+    if (edge === 'start') {
+        return round(Math.min(Math.max(0, num(value)), Math.max(0, end - 0.1)));
+    }
+    const maxEnd = duration > 0 ? duration : Math.max(end, num(value));
+    return round(Math.max(Math.min(maxEnd, num(value)), start + 0.1));
+}
+
 // Split one clip into two consecutive clips at `atSeconds` (source time).
 // Defaults to the midpoint of the trimmed range. Returns [first, second]
 // with continuous trims, or null when the split point is not strictly
