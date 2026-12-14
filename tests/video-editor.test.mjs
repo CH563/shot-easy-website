@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildExportArgs, canvasSize, clipRange, parseAudioStreams, splitClip, textLayerWindows, timelineDuration } from '../src/lib/videoEditor.js';
+import { buildExportArgs, canvasSize, clampTrim, clipRange, locateTimelineTime, parseAudioStreams, splitClip, textLayerWindows, timelineDuration, timelineSegments } from '../src/lib/videoEditor.js';
 
 const clip = (overrides = {}) => ({
     name: 'a.mp4', duration: 10, width: 1920, height: 1080,
@@ -155,4 +155,30 @@ test('parseAudioStreams reads ffmpeg probe logs', () => {
         '  Stream #1:0(und): Video: h264 (High), yuv420p, 1280x720, 30 fps',
     ].join('\n');
     assert.deepEqual(parseAudioStreams(log, 2), [true, false]);
+});
+
+test('timelineSegments and locateTimelineTime map output to source time', () => {
+    const tl = timeline({
+        clips: [
+            clip({ trimStart: 2, trimEnd: 5 }),
+            clip({ name: 'b.mp4', duration: 6, trimStart: 1, trimEnd: 6 }),
+        ],
+    });
+    assert.deepEqual(timelineSegments(tl).map(({ start, end }) => [start, end]), [[0, 3], [3, 8]]);
+    const hit = locateTimelineTime(tl, 4.5);
+    assert.deepEqual([hit.index, hit.offset, hit.sourceTime, hit.total], [1, 1.5, 2.5, 8]);
+    assert.equal(locateTimelineTime(tl, -5).sourceTime, 2);
+    assert.equal(locateTimelineTime(tl, 99).index, 1);
+    assert.equal(locateTimelineTime(timeline({ clips: [] }), 1), null);
+    // Split at the playhead: locate then splitClip at the source second.
+    const parts = splitClip(hit.clip, hit.sourceTime);
+    assert.deepEqual([parts[0].trimStart, parts[0].trimEnd, parts[1].trimStart, parts[1].trimEnd], [1, 2.5, 2.5, 6]);
+});
+
+test('clampTrim keeps dragged edges inside the source with 0.1s minimum', () => {
+    const c = clip({ trimStart: 2, trimEnd: 8 });
+    assert.equal(clampTrim(c, 'start', -1), 0);
+    assert.equal(clampTrim(c, 'start', 99), 7.9);
+    assert.equal(clampTrim(c, 'end', 99), 10);
+    assert.equal(clampTrim(c, 'end', 0), 2.1);
 });
