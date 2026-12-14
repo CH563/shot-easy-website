@@ -81,6 +81,9 @@ test('built homepages expose all three stores and scope SVG colours to their ico
         assert.ok(nav, locale);
         assert.match(nav, /href="https:\/\/addons.mozilla.org\/firefox\/addon\/shoteasy\/"/);
         assert.ok(nav.includes('chromewebstore.google.com') && nav.includes('microsoftedge.microsoft.com'));
+        const labels = [...nav.matchAll(/<span class="store-label"[^>]*>(.*?)<\/span>\s*<\/span>/gs)]
+            .map(([, text]) => text.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+        assert.deepEqual(labels, ['Chrome Web store', 'Firefox Addons', 'Edge Addons'], locale);
         assert.equal((nav.match(/rel="noopener noreferrer"/g) || []).length, 3);
         const ids = [...nav.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id);
         assert.equal(ids.length, new Set(ids).size);
