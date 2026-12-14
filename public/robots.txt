@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shoteasy.fun/sitemap.xml
+Sitemap: https://shoteasy.fun/sitemap-index.xml
