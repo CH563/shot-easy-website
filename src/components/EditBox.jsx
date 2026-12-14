@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import FilerobotImageEditor, {
     TABS,
     TOOLS,
@@ -87,6 +87,15 @@ export default function App({ selectPhoto, pasteImage, locale }) {
     const [photoUrl, setPhotoUrl] = useState(photo.src);
     const [photoName, setPhotoName] = useState('neom-s6g6ZSxM3kQ-unsplash');
     const [copyStatus, setCopyStatus] = useState('');
+    // Filerobot applies `translations` in an effect after first render, and
+    // some toolbar labels (Rotate / Flip X / Flip Y) are memoized from that
+    // first English render. Remount once shortly after mount so every label
+    // picks up the activated translations.
+    const [editorKey, setEditorKey] = useState(0);
+    useEffect(() => {
+        const timer = setTimeout(() => setEditorKey(1), 150);
+        return () => clearTimeout(timer);
+    }, []);
 
     const isRu = locale === 'ru';
     const copyLabel = isRu ? 'Копировать в буфер обмена' : 'Copy to clipboard';
@@ -141,6 +150,7 @@ export default function App({ selectPhoto, pasteImage, locale }) {
             </div>
             <div className="rounded-md shadow-lg" style={{ height: 'var(--editor-height, 600px)' }}>
                 {isReader && <FilerobotImageEditor
+                    key={editorKey}
                     source={photoUrl}
                     defaultSavedImageName={photoName}
                     onSave={(editedImageObject, designState) => {
@@ -187,6 +197,7 @@ export default function App({ selectPhoto, pasteImage, locale }) {
                     defaultTabId={resize ? TABS.RESIZE : TABS.ADJUST}
                     defaultToolId={resize ? TOOLS.RESIZE : TOOLS.CROP}
                     useBackendTranslations={false}
+                    language={isRu ? 'ru' : 'en'}
                     translations={isRu ? filerobotRu : enPresetTranslations}
                     avoidChangesNotSavedAlertOnLeave={true}
                 />}
