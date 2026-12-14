@@ -110,7 +110,7 @@ export default function OcrTool({ lang = 'en' }) {
       return;
     }
     importFiles([file]);
-  }, [busy, zh]);
+  }, file => imageTypes.includes(file.type) || file.type === 'application/pdf');
 
   const getOcr = async () => {
     if (ocrRef.current) return ocrRef.current;

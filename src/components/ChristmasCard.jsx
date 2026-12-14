@@ -1,3 +1,5 @@
+import { UploadAction } from './UploadAction';
+import { useFilePaste } from '@lib/usePaste';
 import React, { useEffect, useRef, useState } from 'react';
 
 // Christmas / New Year card maker, photo-first redesign.
@@ -1008,6 +1010,8 @@ export default function ChristmasCard({ ui }) {
         if (list.length > 1) setLayout('collage');
     };
 
+    useFilePaste(loadPhotos);
+
     const addSticker = (type) => {
         const id = idRef.current;
         idRef.current += 1;
@@ -1127,12 +1131,13 @@ export default function ChristmasCard({ ui }) {
                         role="button"
                         tabIndex={0}
                         onClick={() => fileRef.current?.click()}
-                        onKeyDown={(e) => { if (e.key === 'Enter') fileRef.current?.click(); }}
+                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileRef.current?.click(); } }}
                         onDragOver={(e) => e.preventDefault()}
                         onDrop={(e) => { e.preventDefault(); loadPhotos(e.dataTransfer.files); }}
                         className="cursor-pointer rounded-md border border-dashed border-slate-300 bg-white/70 px-3 py-4 text-center hover:border-blue-400"
                     >
-                        <div className="text-sm font-medium text-slate-700">
+                        <UploadAction kind="image" />
+                        <div className="mt-2 text-sm font-medium text-slate-700">
                             {photos.length ? photos.map((p) => p.name).join(', ') : ui.addPhoto}
                         </div>
                         <div className="mt-1 text-xs text-slate-500">{ui.addPhotoDesc}</div>

@@ -31,9 +31,13 @@ const languagesCode = LANGUAGES_CODE as {[key: string]: string};
 const pathParts = pathname.split('/').filter(Boolean);
 const currentLocaleFromPath = CONFIG.locals.find(item => item.toLowerCase() === pathParts[0]?.toLowerCase());
 const pagePath = currentLocaleFromPath ? pathParts.slice(1) : pathParts;
-// Keep Auto ads off the photo editor while the site-wide experiment runs.
+// Keep Auto ads off the photo editor.
 // After stripping the locale, only the homepage has no remaining path.
 const isPhotoEditor = pagePath.length === 0;
+// Keep pairing fragments, passwords and private drafts out of third-party scripts.
+const privateWorkspace = (pagePath[0] === 'qr-code-generator' && Astro.url.searchParams.get('mode') === 'design') ||
+    pagePath[0] === 'tools' &&
+    ['drop', 'protect-pdf', 'unlock-pdf', 'redact-pdf', 'redact-image', 'notepad'].includes(pagePath[1]);
 const toLocalizedPath = (targetLocale: string) => {
     const segments = targetLocale === 'en' ? pagePath : [targetLocale, ...pagePath];
     return segments.length ? `/${segments.join('/')}/` : '/';
@@ -113,7 +117,7 @@ const resolvedAlternates = languageAlternates === false ? undefined : (languageA
         />
         <!-- <ViewTransitions /> -->
         <!-- Google Tag Manager -->
-        <script>
+        {!privateWorkspace && <script is:inline>
         (function(l,i){
             var w = window;
             var d = document;
@@ -126,17 +130,17 @@ const resolvedAlternates = languageAlternates === false ? undefined : (languageA
             j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
             f.parentNode?.insertBefore(j,f);
         })('dataLayer','GTM-N69NVBDF');
-        </script>
+        </script>}
         <!-- End Google Tag Manager -->
-        {!isPhotoEditor && (
+        {!isPhotoEditor && !privateWorkspace && (
             <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4182383692865291" crossorigin="anonymous"></script>
         )}
     </head>
     <body>
         <!-- Google Tag Manager (noscript) -->
-        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N69NVBDF" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        {!privateWorkspace && <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N69NVBDF" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>}
         <!-- End Google Tag Manager (noscript) -->
         <slot />
-        <Analytics />
+        {!privateWorkspace && <Analytics />}
     </body>
 </html>

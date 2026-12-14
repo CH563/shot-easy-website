@@ -1,3 +1,4 @@
+import usePaste from '@lib/usePaste';
 import React, { useEffect, useRef, useState } from 'react';
 import { Button, Tabs, message } from 'antd';
 import { CameraOutlined, CopyOutlined, DeleteOutlined, FileImageOutlined, LinkOutlined, ScanOutlined } from '@ant-design/icons';
@@ -103,12 +104,14 @@ export default function QrCodeScanner({ ui }) {
     const addImageFile = async (incoming) => {
         if (!incoming?.type?.startsWith('image/')) {
             messageApi.error(ui.errorNotImage);
-            return Promise.reject();
+            return false;
         }
         setImageFile(incoming);
         setResult(null);
-        return Promise.reject();
+        return false;
     };
+
+    usePaste(mode === 'upload' && !uploadScanning ? addImageFile : null);
 
     const scanUploadedImage = async () => {
         if (!imageFile) {
@@ -199,9 +202,7 @@ export default function QrCodeScanner({ ui }) {
             <UploadDragger
                 accept="image/*"
                 beforeUpload={addImageFile}
-                title={ui.addImageTitle}
                 desc={ui.addImageDesc}
-                pasteHint=""
             />
             {imageFile && (
                 <div className="rounded-md bg-white shadow-md px-4 py-3 flex items-center justify-between gap-3">

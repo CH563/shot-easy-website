@@ -1,3 +1,4 @@
+import { useFilePaste } from '@lib/usePaste';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, InputNumber, Select, Tooltip, message } from 'antd';
 import { Icon } from './Icons';
@@ -160,7 +161,6 @@ const LongImageComposer = ({ locale = 'en' }) => {
     });
     const fileInputRef = useRef(null);
     const folderInputRef = useRef(null);
-    const addFilesRef = useRef(null);
     const objectUrlsRef = useRef(new Set());
     const layout = useMemo(() => getLayout(items, option), [items, option]);
 
@@ -202,18 +202,7 @@ const LongImageComposer = ({ locale = 'en' }) => {
         }
     };
 
-    addFilesRef.current = addFiles;
-
-    useEffect(() => {
-        const handlePaste = (event) => {
-            const pastedFiles = Array.from(event.clipboardData?.files || []).filter(isImageFile);
-            if (!pastedFiles.length) return;
-            event.preventDefault();
-            addFilesRef.current?.(pastedFiles);
-        };
-        window.addEventListener('paste', handlePaste);
-        return () => window.removeEventListener('paste', handlePaste);
-    }, []);
+    useFilePaste(addFiles, isImageFile);
 
     const pasteFromClipboard = async () => {
         if (!navigator.clipboard?.read) {

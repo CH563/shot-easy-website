@@ -1,3 +1,4 @@
+import { UploadAction } from './UploadAction';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { sanitizeSvg, isSvgText, frameSvg, svgDimensions, SAMPLE_SVG } from '@lib/svgAnimation';
 import { loadFFmpegWithProgress } from '@lib/ffmpegLoader';
@@ -112,6 +113,7 @@ export default function SvgToMp4({ ui }) {
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => { e.preventDefault(); onFile(e.dataTransfer.files?.[0]); }}
             >
+                <button type="button" className="mb-2"><UploadAction /></button>
                 <div className="font-semibold text-slate-700">{ui.dropTitle}</div>
                 <div className="text-xs text-slate-500">{ui.dropDesc}</div>
                 <input ref={fileRef} type="file" accept=".svg,image/svg+xml" className="hidden"

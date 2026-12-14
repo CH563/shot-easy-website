@@ -96,7 +96,7 @@ export default function Remover({ variant = 'remove' }) {
             const imgbase64 = toDraw(img);
             setPhotoUrl(imgbase64);
         }).catch(error => console.error(error));
-    }, [loading]);
+    });
 
     useKeyboardShortcuts(() => toDownload(), () => toCopy(), [photoData, bgColor, blurRadius, loading]);
 
@@ -281,7 +281,7 @@ export default function Remover({ variant = 'remove' }) {
                             <Button type="text" disabled={!transparentUrl} loading={loading} icon={<Icon name="Eraser" />} onClick={toRefresh}></Button>
                         </div>
                     </div>
-                    <div className="relative min-h-[200px] p-10">
+                    <div className="relative min-h-[200px] p-3 sm:p-10">
                         <div className="flex w-full items-center justify-center relative z-10">
                             {!photoUrl && <UploadDragger beforeUpload={beforeUpload} />}
                             <Spin spinning={loading} delay={500}>

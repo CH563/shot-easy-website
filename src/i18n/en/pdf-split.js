@@ -1,54 +1,50 @@
 export default {
-    title: 'Split PDF Online Free — Extract Pages & Split into Files | ShotEasy',
-    description: 'Split a PDF online: extract selected pages or split every page into separate files. Free, local processing with no upload, no sign-up and no watermark.',
-    keywords: 'split pdf online, extract pages from pdf, split pdf into separate files, pdf splitter online, separate pdf pages free',
-    h1: 'Split PDF Online',
-    tip: 'Not uploaded — split PDFs in your browser',
-    online: 'Split PDF Online',
-    onlineCont1: 'Free online PDF splitter for everyday document work. Extract the pages you need into a new PDF, or split a whole document into one file per page — all in your browser, without sending files to a server.',
-    onlineCont2: 'Processing is purely local: your PDF never leaves your device. Add a file, pick the pages, then download the result. No account, no sign-up, no watermark.',
-    faqTitle: 'Split PDF FAQ',
+    title: 'Split PDF – Extract Pages or Split Every N Pages | ShotEasy',
+    description: 'Extract selected pages into one PDF or split a document every few pages. Download separate PDFs in a ZIP. Free in your browser, with no file upload.',
+    keywords: 'split PDF online, extract pages from PDF, split PDF every N pages, PDF splitter',
+    h1: 'Split PDF and extract pages',
+    tip: 'Save selected pages as one PDF or choose how many pages go in each file and download the ZIP. Your PDF stays in your browser.',
+    extractHeading: 'Save selected pages as one PDF',
+    extractGuide: 'Enter 1-3, 5 to keep the first three pages and page 5 together. Select Extract pages, then download your new PDF.',
+    splitHeading: 'Split a PDF every N pages',
+    splitGuide: 'Choose Pages per file and enter 2 to turn a five-page scan into three PDFs covering pages 1–2, 3–4 and 5. Download them together as a ZIP.',
+    faqTitle: 'PDF splitting FAQ',
     faq: [
         {
-            question: 'Is splitting a PDF free?',
-            answer: 'Yes. Both split modes are free to use in your browser, with no account and no sign-up.'
+            question: 'How do I save each page as a separate PDF?',
+            answer: 'Choose Pages per file and leave the value at 1. The ZIP contains one PDF per page, named by page number.'
         },
         {
-            question: 'Are my PDFs uploaded to a server?',
-            answer: 'No. Splitting runs locally in your browser, so your files stay on your device.'
+            question: 'Can I change the page order?',
+            answer: 'Extraction preserves the original order and removes duplicates. Entering 5, 2, 5 produces pages 2 and 5 once each.'
         },
         {
             question: 'Can I split a password-protected PDF?',
-            answer: 'No. Encrypted or password-protected PDFs cannot be opened here, and this tool cannot remove passwords. Remove the password in a PDF app first, then split the file.'
+            answer: 'Unlock it with the correct password first, then select the unlocked copy here.'
         },
         {
-            question: 'What page numbers can I enter?',
-            answer: 'Page numbers start at 1. Enter single pages and ranges like 1-3, 5, 8-10 — duplicates are removed and pages stay in order. To split every page into its own file instead, use the "Split every page" tab; the files download together as one ZIP.'
-        }
+            question: 'Do I need to upload my file?',
+            answer: 'No. Your browser reads and splits the PDF on this device. Both modes are free and require no account.'
+        },
     ],
-    why: 'Why split a PDF?',
-    whyCont1: 'Splitting pulls the pages you need out of a long document — a single chapter, the signed page of a contract, the receipt among scanned pages — so you can share or archive just that part instead of the whole file.',
-    whyCont2: 'Splitting every page into separate files is handy for scanned batches and bulk uploads: each page becomes its own PDF, named by page number, in one ZIP download.',
     ui: {
         extractTab: 'Extract pages',
-        everyPageTab: 'Split every page',
-        addFileTitle: 'Click or drag a PDF file here',
-        addFileDesc: 'One PDF file at a time. The split files keep the original pages.',
+        everyPageTab: 'Pages per file',
+        addFileDesc: 'Select one PDF to begin.',
         rangesLabel: 'Pages to extract',
-        rangesPlaceholder: 'Example: 1-3, 5, 8-10',
-        rangesHint: 'Page numbers start at 1. Ranges and single pages can be mixed; duplicates are removed and pages stay in order.',
+        rangesPlaceholder: '1-3, 5, 8-10',
+        rangesHint: 'Start at 1. Duplicate numbers are ignored and pages stay in their original order.',
         extractButton: 'Extract pages',
         extracting: 'Extracting…',
-        splitEveryButton: 'Split into separate files',
+        splitEveryButton: 'Split PDF',
         splitting: 'Splitting…',
-        everyPageDesc: 'Every page becomes its own PDF file, named by page number, downloaded together as one ZIP.',
-        downloadSplit: 'Download split PDF',
+        everyPageDesc: 'Each page becomes a separate PDF in one ZIP file.',
+        downloadSplit: 'Download PDF',
         downloadZip: 'Download ZIP',
         clearFile: 'Remove file',
         pages: 'pages',
         splitSize: 'Split file size',
         splitReady: 'Your split PDF is ready.',
-        zipReady: 'Your ZIP with one PDF per page is ready.',
         errorNotPdf: 'Only PDF files are supported. Please add .pdf files.',
         errorEncrypted: 'This PDF is encrypted or password-protected and cannot be opened here.',
         errorLoad: 'This file could not be read as a PDF. Please check the file and try again.',

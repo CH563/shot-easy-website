@@ -8,7 +8,7 @@ import noflake from '@static/apps/noflake.png';
 import sipday from '@static/apps/sipday.png';
 import myCorner from '@static/apps/my-corner.png';
 import oralo from '@static/apps/oralo.png';
-import {getLang, getLocale, getBrowserType} from '@i18n/index';
+import { getLang, getLocale } from '@i18n/index';
 import { getRelativeLocaleUrl } from '@lib/localePaths';
 import { CONFIG, LANGUAGES_CODE } from '@lib/config';
 import { homepageCopy } from '@lib/homepageCopy';
@@ -34,12 +34,11 @@ const related = [
     { href: '/convert', label: l.nav.convert.title },
     { href: '/long-image', label: l.nav.longImage.title }
 ];
-const extLink = {
-    'Edge': 'https://microsoftedge.microsoft.com/addons/detail/kncmnbknmjfaejmkcogljhkehippifho',
-    'Firefox': 'https://addons.mozilla.org/zh-CN/firefox/addon/shoteasy/',
-    'Chrome': 'https://chromewebstore.google.com/detail/nmppkehciohcgcehlnifgeokgioidknh'
-} as {[key: string]: string}
-const browserType = getBrowserType(Astro.request?.headers?.get('User-Agent'));
+const extensions = [
+    { name: 'Chrome', href: 'https://chromewebstore.google.com/detail/nmppkehciohcgcehlnifgeokgioidknh' },
+    { name: 'Firefox', href: 'https://addons.mozilla.org/firefox/addon/shoteasy/' },
+    { name: 'Edge', href: 'https://microsoftedge.microsoft.com/addons/detail/kncmnbknmjfaejmkcogljhkehippifho' }
+];
 ---
 
 <div class="home-glow" aria-hidden="true"></div>
@@ -58,10 +57,21 @@ const browserType = getBrowserType(Astro.request?.headers?.get('User-Agent'));
         <h2 class="text-xl font-extrabold text-center">{t.how}</h2>
         <div class="extension">
             <p>{t.capture}</p>
-            <a href={extLink[browserType] || extLink.Chrome} target="_blank" rel="noopener">
-                <BrowserIcon type={browserType} width={20} height={20} />
-                <span>{t.extension}</span>
-            </a>
+            <div>
+                <h3 id="extension-title">{t.extension}</h3>
+                <nav class="extension-links" aria-labelledby="extension-title">
+                    {extensions.map(({ name, href }) => (
+                        <a href={href} target="_blank" rel="noopener noreferrer" data-google-vignette="false"
+                            aria-label={t.extension + ' · ' + name}>
+                            <span aria-hidden="true"><BrowserIcon type={name} width={24} height={24} /></span>
+                            {name}
+                            <svg class="external" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M4 12 12 4M4.5 4H12v7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+                            </svg>
+                        </a>
+                    ))}
+                </nav>
+            </div>
         </div>
         <div class="grid grid-cols-1 gap-3 md:grid-cols-2 mb-3">
             <div class="rounded-md bg-green-50/50 p-3">
@@ -191,8 +201,20 @@ const browserType = getBrowserType(Astro.request?.headers?.get('User-Agent'));
     .related-tools a { color: #2958c7; padding: 6px 0; font-size: 14px; }
     .related-tools a:hover { text-decoration: underline; }
     .extension { display: grid; justify-items: center; gap: 16px; margin: 10px auto 26px; text-align: center; color: #536078; font-size: 14px; }
-    .extension a { display: inline-flex; align-items: center; gap: 8px; background: #1c2840; padding: 12px 18px; color: white; border-radius: 12px; }
-    .extension a:hover { background: #354158; }
+    .extension > div { width: min(100%, 480px); }
+    .extension-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .extension a {
+        display: flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 6px;
+        background: white; border: 1px solid #dce3ef; border-radius: 12px;
+        color: #19243b; font-weight: 600; box-shadow: 0 2px 5px #203b7309;
+    }
+    .extension a:is(:hover,:focus-visible) { border-color: #94b1f6; color: #2559db; background: #f5f8ff; }
+    .extension .external { color: #74839c; }
+    @media (max-width: 480px) {
+        .extension-links { gap: 8px; }
+        .extension a { flex-direction: column; gap: 5px; padding: 10px 3px; }
+        .extension .external { display: none; }
+    }
     #how-to-take-a-screenshot h3 { font-size: 16px; font-weight: 600; color: #19243b; }
     #how-to-take-a-screenshot .grid p { color: #536078; line-height: 1.65; font-size: 14px; }
     @media (max-width: 719px) {

@@ -1,3 +1,4 @@
+import { UploadAction } from './UploadAction';
 import React, { useMemo, useRef, useState } from 'react';
 import { Icon } from './Icons';
 import { AUDIO_TOOL_MIME, AUDIO_TOOL_OUTPUT_FORMATS, buildAudioArgs } from '@lib/audioTools';
@@ -141,7 +142,7 @@ export default function AudioTools({ copy = {} }) {
       <div className="grid gap-5 lg:grid-cols-[1.05fr_.95fr]">
         <div>
           <button type="button" className="flex min-h-[180px] w-full flex-col items-center justify-center rounded-lg border-2 border-dashed border-blue-200 bg-blue-50/50 px-4 py-8 text-center hover:border-blue-400" onClick={() => fileInputRef.current?.click()} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); onFile(event.dataTransfer.files?.[0]); }}>
-            <span className="text-4xl">🎧</span>
+            <UploadAction />
             <span className="mt-3 font-bold text-slate-800">{t.upload}</span>
             <span className="mt-1 text-sm text-slate-500">{t.uploadHint}</span>
           </button>

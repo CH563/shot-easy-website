@@ -18,7 +18,7 @@ export default observer(({ copy = getScreenshotToolCopy(), primary = false }) =>
             messageApi.error(copy.imageFailed);
         }
     };
-    usePaste(openImage, [copy]);
+    usePaste(openImage);
     const beforeUpload = async (file) => {
         await openImage(file);
         return false;

@@ -10,6 +10,7 @@ interface Props {
     featureList?: string[];
     applicationCategory?: string;
     browserRequirements?: string;
+    parent?: { name: string; href: string };
 }
 
 const {
@@ -17,6 +18,7 @@ const {
     description,
     keywords,
     locale = 'en',
+    parent,
     featureList = [],
     applicationCategory = 'MultimediaApplication',
     browserRequirements = 'Requires a modern browser with HTML5 support'
@@ -54,19 +56,10 @@ const graph = [
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
         itemListElement: [
-            {
-                '@type': 'ListItem',
-                position: 1,
-                name: 'ShotEasy',
-                item: homeUrl
-            },
-            {
-                '@type': 'ListItem',
-                position: 2,
-                name,
-                item: url
-            }
-        ]
+            { name: 'ShotEasy', item: homeUrl },
+            ...(parent ? [{ name: parent.name, item: new URL(parent.href, CONFIG.website).toString() }] : []),
+            { name, item: url }
+        ].map((link, index) => ({ '@type': 'ListItem', position: index + 1, ...link }))
     }
 ];
 

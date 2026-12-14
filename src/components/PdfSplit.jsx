@@ -1,3 +1,4 @@
+import usePaste from '@lib/usePaste';
 import React, { useState } from 'react';
 import { Button, Input, Tabs, message } from 'antd';
 import { DeleteOutlined, DownloadOutlined, FilePdfOutlined } from '@ant-design/icons';
@@ -20,29 +21,35 @@ export default function PdfSplit({ ui }) {
     const [ranges, setRanges] = useState('');
     const [splitting, setSplitting] = useState(false);
     const [extractResult, setExtractResult] = useState(null);
-    const [zipDone, setZipDone] = useState(false);
+    const [pagesPerFile, setPagesPerFile] = useState('1');
+    const [zipResult, setZipResult] = useState(null);
+    const groupSize = Number(pagesPerFile);
+    const validSize = Number.isSafeInteger(groupSize) && groupSize > 0 && groupSize <= file?.pages;
 
     const addFile = async (incoming) => {
         if (!isPdfFile(incoming)) {
             messageApi.error(ui.errorNotPdf);
-            return Promise.reject();
+            return false;
         }
         try {
             const info = await loadPdfInfo(incoming);
             setFile(info);
+            setPagesPerFile('1');
             setExtractResult(null);
-            setZipDone(false);
+            setZipResult(null);
         } catch (error) {
             messageApi.error(describeLoadError(error, ui));
         }
-        return Promise.reject();
+        return false;
     };
+
+    usePaste(splitting ? null : addFile, isPdfFile);
 
     const clearFile = () => {
         setFile(null);
         setRanges('');
         setExtractResult(null);
-        setZipDone(false);
+        setZipResult(null);
     };
 
     const rangeErrorMessage = (error) => {
@@ -82,15 +89,15 @@ export default function PdfSplit({ ui }) {
         }
         setSplitting(true);
         try {
-            const pages = await splitPdfEveryPage(file.bytes);
+            const pages = await splitPdfEveryPage(file.bytes, groupSize);
             const jszip = await import('jszip');
             const zip = new jszip.default();
             pages.forEach((page) => {
-                zip.file(`${baseName(file.name)}-page-${String(page.page).padStart(2, '0')}.pdf`, page.bytes);
+                const suffix = page.end === page.page ? '' : '-' + String(page.end).padStart(2, '0');
+                zip.file(`${baseName(file.name)}-page-${String(page.page).padStart(2, '0')}${suffix}.pdf`, page.bytes);
             });
             const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
-            toDownloadFile(URL.createObjectURL(blob), `${baseName(file.name)}-pages.zip`);
-            setZipDone(true);
+            setZipResult(blob);
         } catch (error) {
             messageApi.error(ui.errorSplit);
         } finally {
@@ -116,9 +123,9 @@ export default function PdfSplit({ ui }) {
             <UploadDragger
                 accept=".pdf,application/pdf"
                 beforeUpload={addFile}
-                title={ui.addFileTitle}
+                disabled={splitting}
+                kind="file"
                 desc={ui.addFileDesc}
-                pasteHint=""
             />
             {fileCard}
             {file && (
@@ -146,18 +153,31 @@ export default function PdfSplit({ ui }) {
             <UploadDragger
                 accept=".pdf,application/pdf"
                 beforeUpload={addFile}
-                title={ui.addFileTitle}
+                disabled={splitting}
+                kind="file"
                 desc={ui.addFileDesc}
-                pasteHint=""
             />
             {fileCard}
-            {file && <p className="text-sm text-slate-600">{ui.everyPageDesc}</p>}
+            <label className="grid max-w-sm gap-2 text-sm font-medium text-slate-700">
+                {ui.pagesPerFile}
+                <input type="number" min="1" max={file?.pages} step="1" value={pagesPerFile}
+                    className="bg-white border rounded-lg px-3 py-2.5 border-slate-300"
+                    disabled={splitting || !file} aria-invalid={!!file && !validSize}
+                    onChange={event => { setPagesPerFile(event.target.value); setZipResult(null); }} />
+            </label>
+            {file && <p className="text-sm text-slate-600" role="status">
+                {validSize ? groupSize === 1 ? ui.everyPageDesc : Math.ceil(file.pages / groupSize) + ' PDF · ZIP' : '1 – ' + file.pages}
+            </p>}
             <div className="flex flex-wrap gap-2">
-                <Button type="primary" size="large" loading={splitting} disabled={!file} onClick={splitEveryPage}>{splitting ? ui.splitting : ui.splitEveryButton}</Button>
+                <Button type="primary" size="large" loading={splitting} disabled={!validSize} onClick={splitEveryPage}>{splitting ? ui.splitting : ui.splitEveryButton}</Button>
             </div>
-            {zipDone && (
+            {zipResult && (
                 <div className="rounded-md bg-green-50 border border-green-200 p-4 text-sm">
-                    <p className="font-semibold">{ui.zipReady}</p>
+                    <Button type="primary" size="large" icon={<DownloadOutlined />} onClick={() => {
+                        const url = URL.createObjectURL(zipResult);
+                        toDownloadFile(url, `${baseName(file.name)}-pages.zip`);
+                        setTimeout(() => URL.revokeObjectURL(url), 10000);
+                    }}>{ui.downloadZip} · {formatSize(zipResult.size)}</Button>
                 </div>
             )}
         </div>

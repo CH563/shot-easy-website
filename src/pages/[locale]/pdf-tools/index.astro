@@ -3,10 +3,8 @@ import Layout from '@layouts/Layout.astro';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import PdfToolsPage from '@components/PdfToolsPage.astro';
-import { getLang } from '@i18n/index';
-const { locale } = Astro.params;
-const t = getLang(locale).pdfTools || getLang('en').pdfTools;
-const { title, description, keywords } = t;
+import { getPdfToolsCopy } from '@i18n/pdfTools';
+const { title, description, keywords } = getPdfToolsCopy(Astro.params.locale);
 ---
 
 <Layout title={title} description={description} keywords={keywords}>

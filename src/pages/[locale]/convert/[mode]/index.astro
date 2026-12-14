@@ -16,13 +16,12 @@ if (!page) {
     return new Response('Not Found', { status: 404 });
 }
 const t = getLang(locale).convert;
-const nav = getLang(locale).nav;
 ---
 
 <Layout title={page.title} description={page.description} keywords={page.keywords}>
     <main class="relative overflow-hidden min-h-screen flex flex-col">
         <Header />
-        <ConvertModePage page={page} mode={mode} toolCopy={t.tool} convertUrl={`/${locale}/convert/`} convertName={nav.convert.title} />
+        <ConvertModePage page={page} mode={mode} toolCopy={t.tool} convertUrl={`/${locale}/convert/`} convertName={t.h1} />
         <Footer />
     </main>
 </Layout>

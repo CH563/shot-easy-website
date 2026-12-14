@@ -1,3 +1,5 @@
+import pdfTools from './pdf-tools';
+import pdfSplit from './pdf-split';
 import nav from './nav';
 import editor from './editor';
 import beautifier from './beautifier';
@@ -21,6 +23,8 @@ export default {
     terms: '条款',
     blog: '博客',
     nav,
+    pdfTools,
+    pdfSplit,
     editor,
     beautifier,
     rounded,

@@ -5,7 +5,7 @@ import { CONFIG } from './config.js';
 // page such as /convert/image-to-webp/ is not mistaken for a path under an
 // unknown locale. New top-level tools must be added here too.
 const NON_LOCALE_PREFIXES = [
-  'api', 'blog',
+  'api', 'blog', 'tools',
   'about', 'archive-viewer', 'background-remover', 'blur-background-online',
   'contact', 'convert', 'csv-viewer', 'doc-viewer', 'excel-viewer',
   'image-compressor', 'long-image', 'ocr-pdf', 'pdf-split', 'pdf-tools',

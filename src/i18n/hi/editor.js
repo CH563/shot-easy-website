@@ -3,7 +3,7 @@ export default {
     noSign: 'Signup की जरूरत नहीं.',
     online: 'Photos online edit करने का तेज तरीका',
     free: 'मुफ्त',
-    extension: 'Get ShotEasy extension for free',
+    extension: 'ShotEasy एक्सटेंशन मुफ़्त में पाएँ',
     coming: 'Coming soon',
     capture: 'Visible screen, selected area, browser tab या full page screenshot कुछ clicks में लें.',
     instantly: 'Screenshots को तुरंत edit और improve करें.',

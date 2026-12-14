@@ -48,3 +48,11 @@ test('splitPdfEveryPage returns one single-page PDF per page', async () => {
     assert.deepEqual(parts.map((part) => part.page), [1, 2, 3, 4]);
     for (const part of parts) assert.equal(await pageCountOf(part.bytes), 1);
 });
+
+test('split by interval retains a short final document and rejects invalid sizes', async () => {
+    const bytes = await makePdf(5);
+    const parts = await splitPdfEveryPage(bytes, 2);
+    assert.deepEqual(parts.map(({ page, end }) => [page, end]), [[1, 2], [3, 4], [5, 5]]);
+    assert.deepEqual(await Promise.all(parts.map(part => pageCountOf(part.bytes))), [2, 2, 1]);
+    for (const size of [0, -1, NaN, 1.5]) await assert.rejects(splitPdfEveryPage(bytes, size), RangeError);
+});

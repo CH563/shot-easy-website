@@ -23,12 +23,7 @@ export function formatSize(num) {
     return result[0] + ' ' + result[1];
 }
 
-export const isAppleDevice = () => {
-    const PLATFORM = typeof navigator === 'object' ? navigator.platform : '';
-    return /Mac|iPod|iPhone|iPad/.test(PLATFORM);
-};
-
-export const modKey = () => (isAppleDevice() ? '⌘' : 'Ctrl');
+export { isAppleDevice, modKey } from './platform';
 
 export const supportImg = [
     'image/jpeg',
@@ -46,6 +41,7 @@ export const fileToDataURL = (file) =>
             img.onload = function () {
                 resolve(img);
             };
+            img.onerror = () => reject(new Error('This image cannot be decoded.'));
             img.src = e.target.result;
         };
         reader.onerror = function (e) {

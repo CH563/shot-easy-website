@@ -1,0 +1,521 @@
+/* Adapted from Fizzdoc workspace styles for ShotEasy. See README.md. */
+.local-tools .workspace {
+  max-width: 760px;
+  margin: 44px auto 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+.local-tools .drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 44px 20px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.local-tools .drop:hover,
+.local-tools .drop:focus-within {
+  border-color: var(--accent);
+}
+.local-tools .drop.dragging {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+.local-tools .drop input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.local-tools .drop strong {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.local-tools .drop > span:last-child {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.local-tools .drop-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, var(--accent), var(--accent-2));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 8px 18px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+  transition: translate 0.2s;
+}
+.local-tools .drop:hover .drop-icon {
+  translate: 0 -2px;
+}
+.local-tools .drop-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.local-tools .drop.compact {
+  flex-direction: row;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.local-tools .drop.compact .drop-icon {
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  border-radius: 9px;
+}
+.local-tools .drop.compact .drop-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.local-tools .drop.compact strong {
+  font-size: 0.95rem;
+}
+.local-tools .drop.compact > span:last-child {
+  display: none;
+}
+.local-tools .file-list {
+  display: grid;
+  /* minmax(0, …) keeps the column as wide as the card, so long file names wrap instead of widening the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.local-tools .file-list:empty {
+  display: none;
+}
+.local-tools .file-list li {
+  /* Name on top, size under it, buttons on the right: long names get the full width. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-columns: auto;
+  align-items: center;
+  gap: 2px 4px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.92rem;
+  transition: border-color 0.15s, opacity 0.15s;
+}
+.local-tools .file-list li[draggable='true'] {
+  cursor: grab;
+}
+.local-tools .file-list li.lifted {
+  opacity: 0.45;
+}
+.local-tools .file-list li.drop-target {
+  border-color: var(--accent);
+}
+.local-tools .file-name {
+  grid-area: 1 / 1;
+  overflow-wrap: anywhere; /* long names wrap onto more lines instead of widening the page */
+  line-height: 1.35;
+  font-weight: 500;
+}
+.local-tools .file-size {
+  grid-area: 2 / 1;
+  color: var(--faint);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.local-tools .file-list li > .icon-button {
+  grid-row: 1 / span 2;
+}
+.local-tools .icon-button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.local-tools .icon-button:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.local-tools .icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.local-tools .hint,
+.local-tools .note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.local-tools .options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.local-tools .options:not(:has(label)) {
+  display: none;
+}
+.local-tools .options label {
+  display: grid;
+  flex: 1 1 200px;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.local-tools .options input,
+.local-tools .options select,
+.local-tools .viewer input:not([type='checkbox']),
+.local-tools dialog input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.local-tools .options label.code {
+  flex-basis: 100%;
+}
+.local-tools .options textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font: 0.88rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  tab-size: 4;
+  white-space: pre; /* Mermaid is line-based: scroll sideways rather than wrap */
+  overflow-x: auto;
+  resize: vertical;
+}
+.local-tools .options textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+/* The diagram before download; the checks show where a transparent background is see-through. */
+.local-tools .transcript-preview {
+  max-height: 260px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: 0.9rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.local-tools .image-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 480px;
+  margin: 0 auto 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: repeating-conic-gradient(#e4e4e7 0 25%, #ffffff 0 50%) 50% / 16px 16px;
+}
+/* Before/after: both images share one grid cell; the result is clipped from the left edge up to --pos. */
+.local-tools .compare {
+  --pos: 50%;
+  position: relative;
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: repeating-conic-gradient(#e4e4e7 0 25%, #ffffff 0 50%) 50% / 16px 16px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.local-tools .compare > * {
+  grid-area: 1 / 1;
+}
+.local-tools .compare img {
+  display: block;
+  max-width: 100%;
+  max-height: 480px;
+}
+.local-tools .compare .compare-after {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  clip-path: inset(0 0 0 var(--pos));
+}
+.local-tools .compare::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+}
+.local-tools .compare::before {
+  content: '‹ ›';
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: var(--pos);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.35);
+  color: #18181b;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.local-tools .compare:focus-within::after {
+  width: 4px;
+  margin-left: -2px;
+  background: var(--accent);
+}
+.local-tools .compare-label {
+  align-self: start;
+  justify-self: start;
+  z-index: 1;
+  margin: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+.local-tools .compare-label-after {
+  justify-self: end;
+}
+.local-tools .compare-range {
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.local-tools .options input:focus,
+.local-tools .options select:focus,
+.local-tools .viewer input:not([type='checkbox']):focus,
+.local-tools dialog input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.local-tools .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.local-tools .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, filter 0.15s, scale 0.1s;
+}
+.local-tools .button:hover:not(:disabled) {
+  border-color: var(--faint);
+}
+.local-tools .button:active:not(:disabled) {
+  scale: 0.98;
+}
+.local-tools .button.primary {
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--ink-text);
+}
+.local-tools [data-format] .button.primary {
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 6px 16px -6px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.local-tools .button.primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.local-tools .workspace .actions .button.primary {
+  min-width: 180px;
+  height: 46px;
+}
+.local-tools .button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.local-tools .progress {
+  position: relative;
+  height: 4px;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+.local-tools .progress span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 35%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  animation: local-tools-slide 1.1s ease-in-out infinite;
+}
+/* A job that reports its progress fills the bar instead of sliding. */
+.local-tools .progress[data-pct] span {
+  width: var(--pct);
+  animation: none;
+  transition: width 0.3s ease;
+}
+@keyframes local-tools-slide {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 300% 0;
+  }
+}
+.local-tools .status {
+  min-height: 1.5em;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.local-tools .status:empty {
+  min-height: 0;
+}
+.local-tools .status[data-tone='error'] {
+  color: var(--danger);
+}
+.local-tools .result {
+  margin-top: 4px;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, #16a34a 30%, var(--line));
+  border-radius: 12px;
+  background: color-mix(in srgb, #16a34a 6%, var(--surface));
+}
+.local-tools .result .button.primary {
+  min-width: 180px;
+}
+.local-tools .warnings {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.local-tools .warnings:not(:empty) {
+  margin-top: 12px;
+}
+.local-tools dialog {
+  width: min(420px, 100% - 32px);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+.local-tools dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(3px);
+}
+.local-tools dialog h2 {
+  font-size: 1.15rem;
+}
+.local-tools dialog p {
+  margin: 8px 0 16px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+/* ---------- Tool extras ---------- */
+.local-tools .workspace.wide {
+  max-width: 1040px;
+}
+.local-tools .viewer:empty {
+  display: none;
+}
+/* This tool has nothing to run or download. */
+.local-tools [data-tool='view'] .actions,
+.local-tools [data-tool='view'] #file-list {
+  display: none;
+}
+.local-tools .viewer {
+  margin-top: 16px;
+}
+.local-tools .options .check {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+.local-tools .options .check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.local-tools .options input[type='range'] {
+  height: auto;
+  padding: 0;
+  border: 0;
+  accent-color: var(--accent);
+  box-shadow: none;
+}
+.local-tools .options output {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+/* The print-to-PDF document lives in an invisible frame; printing lays it out at page size. */
+.print-frame {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border: 0;
+}

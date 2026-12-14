@@ -1,0 +1,42 @@
+---
+interface Props { mode?: string }
+const { mode } = Astro.props;
+const [source, target] = mode?.split('-to-') ?? [];
+const inputTypes: Record<string, string> = { jpg: 'images', excel: 'xlsx', markdown: 'md' };
+
+// The pictogram shows the input. The small format label shows the output.
+const shapes: Record<string, string> = {
+    image: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z M3 17l5-5 4 4 5-6 4 5 M9 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z',
+    images: 'M3 7v12a2 2 0 0 0 2 2h12 M7 3h14v14H7z M7 15l5-5 2 2 3-4 4 5 M11 7h.1',
+    svg: 'M4 17C4 4 20 4 20 17 M2 17h4v4H2z M18 17h4v4h-4z M10 4h4v4h-4z M3 6h7m4 0h7',
+    png: 'M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z M12 6l1.8 4.2L18 12l-4.2 1.8L12 18l-1.8-4.2L6 12l4.2-1.8Z',
+    pdf: 'M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h4',
+    csv: 'M3 5h7m4 0h7 M3 11h5m8 0h5 M12 11v1l-1 2 M3 18h7m4 0h7',
+    xlsx: 'M3 3h18v18H3z M14 3v18 M14 9h7m-7 6h7 M6 8l5 8 M6 16l5-8',
+    json: 'M9 3H7a2 2 0 0 0-2 2v4l-3 3 3 3v4a2 2 0 0 0 2 2h2 M15 3h2a2 2 0 0 1 2 2v4l3 3-3 3v4a2 2 0 0 1-2 2h-2',
+    tsv: 'M3 5h18 M3 19h18 M3 12h13m-4-4 4 4-4 4 M20 9v6',
+    word: 'M2 5l3 14 4-10 4 10 3-14 M19 6h3 M19 12h3 M19 18h3',
+    text: 'M4 4h16v4 M4 8V4 M12 4v16 M8 20h8',
+    md: 'M2 18V6l5 6 5-6v12 M19 6v12m-4-4 4 4 4-4',
+};
+const arrows = 'M17 3l4 4-4 4M3 7h18M7 21l-4-4 4-4m14 4H3';
+const labels: Record<string, string> = {
+    images: 'PNG', webp: 'WebP', word: 'DOCX', powerpoint: 'PPTX', text: 'TXT', markdown: 'MD'
+};
+const format = labels[target] ?? target?.toUpperCase();
+---
+<span class="library-icon" data-format={format} aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d={shapes[inputTypes[source] ?? source] ?? arrows} />
+    </svg>
+</span>
+<style>
+    .library-icon[data-format] { align-content: center; gap: 1px; }
+    .library-icon[data-format] svg { width: 19px; height: 19px; }
+    .library-icon[data-format]::after {
+        content: attr(data-format);
+        font-size: 9px;
+        font-weight: 750;
+        line-height: 1.1;
+    }
+</style>

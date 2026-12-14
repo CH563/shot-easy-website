@@ -91,16 +91,18 @@ export const splitPdfBytes = async (bytes, indices) => {
     return { bytes: outBytes, size: outBytes.length, pages: out.getPageCount() };
 };
 
-export const splitPdfEveryPage = async (bytes) => {
+export const splitPdfEveryPage = async (bytes, pagesPerFile = 1) => {
+    if (!Number.isSafeInteger(pagesPerFile) || pagesPerFile < 1) throw new RangeError('Invalid group size');
     const source = await PDFDocument.load(bytes);
     const results = [];
-    for (const index of source.getPageIndices()) {
+    const indices = source.getPageIndices();
+    for (let index = 0; index < indices.length; index += pagesPerFile) {
         const out = await PDFDocument.create();
-        const [page] = await out.copyPages(source, [index]);
-        out.addPage(page);
+        const pages = await out.copyPages(source, indices.slice(index, index + pagesPerFile));
+        pages.forEach(page => out.addPage(page));
         stripMetadata(out);
         const outBytes = await out.save({ useObjectStreams: true });
-        results.push({ bytes: outBytes, size: outBytes.length, page: index + 1 });
+        results.push({ bytes: outBytes, size: outBytes.length, page: index + 1, end: index + pages.length });
     }
     return results;
 };

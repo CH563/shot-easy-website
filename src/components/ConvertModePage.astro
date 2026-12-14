@@ -1,8 +1,12 @@
 ---
 import ConvertTool from '@components/ConvertTool';
+import ConverterCard from './tools/ConverterCard.astro';
 import Privacy from '@components/Privacy.astro';
 import LocalProcessingBlock from '@components/LocalProcessingBlock.astro';
-import { CONFIG } from '@lib/config';
+import ToolStructuredData from '@components/ToolStructuredData.astro';
+import { serializeJsonLd } from '@lib/siteIdentity';
+import { convertModes } from '@lib/convertModePages';
+import { libraryCopy } from '@lib/toolCatalog';
 
 interface ModeSection {
     title: string;
@@ -15,6 +19,8 @@ interface FaqItem {
 interface Props {
     page: {
         h1: string;
+        description: string;
+        keywords: string;
         eyebrow: string;
         intro: string[];
         sections: ModeSection[];
@@ -22,25 +28,46 @@ interface Props {
         backLink: string;
     };
     mode: string;
-    toolCopy: Record<string, unknown>;
+    toolCopy: { modes: Record<string, string> };
     convertUrl: string;
     convertName: string;
 }
 
 const { page, mode, toolCopy, convertUrl, convertName } = Astro.props;
+const faqTitle = Astro.params.locale === 'ru' ? 'Частые вопросы' : Astro.params.locale === 'uk' ? 'Поширені запитання' : 'FAQ';
+const relatedLabel = libraryCopy(Astro.params.locale || 'en').related;
+// Prefer the reverse conversion, then other outputs for this input and
+// conversions that take the resulting file. Never suggest the current page.
+const formats = (value: string) => value.split('-to-').map(key => key === 'images' ? 'image' : key);
+const [from, to] = formats(mode);
+const related = convertModes
+    .filter(item => item.value !== mode)
+    .map(item => {
+        const [source, target] = formats(item.value);
+        const rank = source === to && target === from ? 4
+            : source === from ? 3 : source === to ? 2 : target === to ? 1 : 0;
+        return { item, rank };
+    })
+    .filter(({ rank }) => rank > 0)
+    .sort((a, b) => b.rank - a.rank)
+    .slice(0, 3);
 ---
 
 <div class="container py-8 relative z-10 flex-1">
     <article class="max-w-4xl mx-auto">
-        <p class="text-center text-sm font-semibold text-blue-600 mb-2">{page.eyebrow}</p>
+        <nav class="library-crumb mb-4 flex-wrap" aria-label={page.backLink}>
+            <a href={convertUrl}>{convertName}</a><span aria-hidden="true">/</span>
+            <span aria-current="page">{toolCopy.modes[convertModes.find(item => item.value === mode)!.labelKey]}</span>
+        </nav>
         <h1 class="text-4xl text-center leading-[42px] font-bold mb-3 bg-gradient-to-r from-gray-600 to-gray-800 bg-clip-text text-transparent">{page.h1}</h1>
         <div class="text-slate-600 text-center text-sm max-w-3xl mx-auto mb-6 [&>p]:mb-2">
-            {page.intro.map(item => <p>{item}</p>)}
+            <p>{page.intro[0]}</p>
         </div>
         <div class="pb-10 min-h-[300px]">
             <ConvertTool client:only="react" copy={toolCopy} defaultMode={mode} />
         </div>
 
+        <p class="text-sm text-slate-600 mb-5 leading-relaxed">{page.intro[1]}</p>
         {page.sections.map((section, index) => (
             <section class={`mb-3 rounded-md p-4 text-xs shadow-sm ring-1 ring-slate-200/70 [&>p]:mb-1 ${index % 2 === 0 ? 'bg-sky-100/40' : 'bg-white/75'}`}>
                 <h2 class="text-lg font-bold mb-2">{section.title}</h2>
@@ -49,8 +76,7 @@ const { page, mode, toolCopy, convertUrl, convertName } = Astro.props;
         ))}
 
         <section class="mb-3 rounded-md p-4 bg-indigo-100/40 text-xs [&>p]:mb-1">
-            <div class="mb-1 text-sm">?</div>
-            <h2 class="text-lg font-bold mb-2">FAQ</h2>
+            <h2 class="text-lg font-bold mb-2">{faqTitle}</h2>
             {page.faq.map(item => (
                 <div class="mb-3 last:mb-0">
                     <h3 class="font-semibold mb-1 text-sm">{item.question}</h3>
@@ -59,18 +85,21 @@ const { page, mode, toolCopy, convertUrl, convertName } = Astro.props;
             ))}
         </section>
 
-        <section class="rounded-md p-4 bg-green-100/40 text-xs mb-3">
-            <h2 class="text-lg font-bold mb-2">{page.backLink}</h2>
-            <p class="mb-3">
-                <a href={convertUrl} class="text-blue-600 underline">{convertName}</a>
-            </p>
+        <section class="tool-group mb-8">
+            <h2>{related.length ? relatedLabel : page.backLink}</h2>
+            <ul class="tool-list">
+                {related.map(({ item }) => (
+                    <ConverterCard mode={item} href={`${convertUrl}${item.value}/`} label={toolCopy.modes[item.labelKey]} />
+                ))}
+                <ConverterCard href={convertUrl} label={related.length ? page.backLink : convertName} />
+            </ul>
         </section>
     </article>
     <LocalProcessingBlock />
     <Privacy />
 </div>
 
-<script type="application/ld+json" set:html={JSON.stringify({
+<script type="application/ld+json" set:html={serializeJsonLd({
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": page.faq.map(item => ({
@@ -82,21 +111,11 @@ const { page, mode, toolCopy, convertUrl, convertName } = Astro.props;
         }
     }))
 })}/>
-<script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-        {
-            "@type": "ListItem",
-            "position": 1,
-            "name": convertName,
-            "item": new URL(convertUrl, CONFIG.website).toString()
-        },
-        {
-            "@type": "ListItem",
-            "position": 2,
-            "name": page.h1,
-            "item": new URL(Astro.url.pathname, CONFIG.website).toString()
-        }
-    ]
-})}/>
+<ToolStructuredData
+    name={page.h1}
+    description={page.description}
+    keywords={page.keywords}
+    locale={Astro.params.locale ?? 'en'}
+    applicationCategory="UtilitiesApplication"
+    parent={{ name: convertName, href: convertUrl }}
+/>

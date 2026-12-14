@@ -3,7 +3,7 @@ export default {
     noSign: 'Keine Anmeldung erforderlich.',
     online: 'Schneller Fotos online bearbeiten',
     free: 'kostenlos',
-    extension: 'Get ShotEasy extension for free',
+    extension: 'Kostenlose ShotEasy-Erweiterung installieren',
     coming: 'Coming soon',
     capture: 'Erfassen Sie sichtbare Bereiche, ausgewählte Ausschnitte oder ganze Seiten mit wenigen Klicks.',
     instantly: 'Bearbeiten und verbessern Sie Screenshots sofort.',

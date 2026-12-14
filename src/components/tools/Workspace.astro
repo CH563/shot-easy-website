@@ -1,0 +1,24 @@
+---
+import { getCatalog } from '@lib/toolCatalog';
+import { getLocale } from '@i18n/index';
+import { uploadCopy } from '@lib/uploadCopy';
+import { LANGUAGES_CODE } from '@lib/config';
+import { serializeJsonLd } from '@lib/siteIdentity';
+import { workspaceHtml } from '../../vendor/fizzdoc/workspace';
+import '../upload.css';
+import '../../vendor/fizzdoc/workspace.css';
+import './workspace.css';
+
+interface Props { slug: string }
+const lang = getLocale(Astro.params.locale) as keyof typeof LANGUAGES_CODE;
+const { entries, t, ui } = getCatalog(lang);
+const tool = entries.find(t => t.slug === Astro.props.slug)!;
+const gesture = uploadCopy(LANGUAGES_CODE[lang]);
+---
+<section class="local-tools" data-tool={tool.op} data-format={tool.format} data-paste={gesture.paste}>
+    <script id="ui-strings" type="application/json" set:html={serializeJsonLd(ui)}></script>
+    <Fragment set:html={workspaceHtml({ t }, tool)} />
+</section>
+<script>
+    import '../../vendor/fizzdoc/app';
+</script>

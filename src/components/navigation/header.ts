@@ -32,6 +32,36 @@ const catalog = groups.map(section => {
 let results: HTMLAnchorElement[] = [];
 let selected = -1;
 
+// Load the extended index on demand. The built-in shortcuts work offline
+// and are never replaced by a second result for the same URL.
+let indexRequested = false;
+async function loadIndex() {
+    if (indexRequested) return;
+    indexRequested = true;
+    try {
+        const response = await fetch('/api/tool-index?lang=' + header.dataset.lang);
+        if (!response.ok) throw new Error('Index unavailable');
+        const known = new Map(catalog.flatMap(group => group.tools.map(tool => [tool.link.href, tool] as const)));
+        const tools = [];
+        for (const item of await response.json()) {
+            const link = document.createElement('a');
+            link.href = item.href;
+            const terms = normalize(item.name + ' ' + item.keywords + ' ' + item.summary);
+            const original = known.get(link.href);
+            if (original) {
+                original.terms += ' ' + terms;
+                continue;
+            }
+            link.textContent = item.name;
+            link.dataset.description = item.summary;
+            link.dataset.tool = 'library-' + item.slug;
+            tools.push({ link, primary: normalize(item.name), terms, quick: false });
+        }
+        catalog.push({ label: header.querySelector('.library-link')!.textContent!.trim(), icon: catalog[2].icon, tools });
+        if (!panel.hidden && input.value) renderResults();
+    } catch { indexRequested = false; }
+}
+
 function select(index: number, scroll = false) {
     results[selected]?.setAttribute('aria-selected', 'false');
     selected = index;
@@ -47,6 +77,7 @@ function select(index: number, scroll = false) {
 
 function renderResults() {
     const query = normalize(input.value);
+    if (query) void loadIndex();
     const words = query.split(/\s+/);
     const fragment = document.createDocumentFragment();
     results = [];
@@ -65,7 +96,7 @@ function renderResults() {
         group.append(title);
         for (const { link } of matches) {
             const option = document.createElement('a');
-            option.href = link.pathname;
+            option.href = link.pathname + link.search + link.hash;
             option.dataset.googleVignette = 'false';
             option.id = 'result-' + link.dataset.tool;
             option.tabIndex = -1;
@@ -137,7 +168,7 @@ function closePanels(restoreFocus = false) {
 }
 
 header.classList.add('enhanced');
-if (main && main.querySelector('astro-island') && !main.querySelector('.photo-workspace')) {
+if (main && main.querySelector('astro-island, .local-tools') && !main.querySelector('.photo-workspace')) {
     protectToolViewport(main);
 }
 const panelSizes = new ResizeObserver(fitPanels);

@@ -5,9 +5,10 @@ import { toCanvas } from 'html-to-image';
 import { Stage, Layer } from 'react-konva';
 import { ShapeLine } from './Shape';
 import { Icon } from './Icons';
-import { Button, Slider, Radio, Select, Switch, Upload, Watermark, Input, ColorPicker, Tooltip, message } from 'antd';
+import { UploadDragger } from './UploadDragger';
+import { Button, Slider, Radio, Select, Switch, Watermark, Input, ColorPicker, Tooltip, message } from 'antd';
 import { Icons } from '../components/Icons';
-import { cn, supportImg, toDownloadFile, copyAsBlob, copyText, getBackground, captureScreen } from '../lib/utils';
+import { cn, toDownloadFile, copyAsBlob, copyText, getBackground, captureScreen } from '../lib/utils';
 import { buildBeautifierEmbedHtml } from '../lib/beautifierEmbed';
 import backgroundConfig from '../lib/backgroundConfig';
 import { MacbookPro } from './MacbookPro';
@@ -22,8 +23,6 @@ import { DrawerSide } from './DrawerSide';
 import { DownBtn } from './DownBtn';
 
 const modelFrame = ['macbookPro', 'iphonePro'];
-
-const { Dragger } = Upload;
 
 export default function Beautifier() {
     const [messageApi, contextHolder] = message.useMessage();
@@ -303,16 +302,7 @@ export default function Beautifier() {
                                     zIndex={waterIndex}
                                 >
                                     <div className="absolute inset-0 flex items-center justify-center z-10">
-                                        {!photoUrl && <Dragger
-                                            accept={supportImg.join(',')}
-                                            name="file"
-                                            showUploadList={false}
-                                            beforeUpload={beforeUpload}
-                                            rootClassName="p-4 rounded-md bg-white"
-                                        >
-                                            <p className="text-2xl"><Icon name="ImagePlus" /></p>
-                                            <p className="text-sm px-4">Click or Drag image to this area<br/>or Paste image</p>
-                                        </Dragger>}
+                                        {!photoUrl && <UploadDragger beforeUpload={beforeUpload} />}
                                         {(photoUrl && frame === 'macbookPro') &&
                                             <MacbookPro
                                                 width={boxWidth - marginValue}

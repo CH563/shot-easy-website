@@ -1,16 +1,17 @@
 ---
 import ConvertTool from '@components/ConvertTool';
+import ConverterCard from './tools/ConverterCard.astro';
 import Privacy from '@components/Privacy.astro';
 import LocalProcessingBlock from '@components/LocalProcessingBlock.astro';
-import SeoContentBlock from '@components/SeoContentBlock.astro';
 import ToolStructuredData from '@components/ToolStructuredData.astro';
 import { getLang, getLocale } from '@i18n/index';
-import { getToolSeoContent } from '@lib/toolSeoContent';
+import { convertModeLocales, getRelativeLocaleUrl } from '@lib/localePaths';
+import { libraryCopy } from '@lib/toolCatalog';
 import { convertModes } from '@lib/convertModePages';
 const { locale } = Astro.params;
 const lang = getLocale(locale);
 const l = getLang(locale);
-const nav = l.nav;
+const pdfTitle = libraryCopy(lang).categories.pdf;
 const t = l.convert;
 // Locales with a stale convert copy (no tool.groups / convertersTitle / new
 // modes) fall back to the English copy field by field, so /<locale>/convert/
@@ -23,33 +24,41 @@ const toolCopy = {
     groups: { ...enConvert.tool.groups, ...(t.tool.groups || {}) },
 };
 const convertersTitle = t.convertersTitle || enConvert.convertersTitle;
-const seoContent = getToolSeoContent(lang, 'convert', t);
+const featureList = convertModes.map(mode => toolCopy.modes[mode.labelKey]);
 const converterGroups = ['images', 'pdf', 'data'];
-// Mode pages exist in en, ru and uk; other locales fall back to the en route.
-const modePageLocales = ['ru', 'uk'];
-const modeHref = (value: string) => modePageLocales.includes(locale ?? '') ? `/${locale}/convert/${value}/` : `/convert/${value}/`;
+const modeLocale = convertModeLocales.includes(lang) ? lang : 'en';
+const modeHref = (value: string) => getRelativeLocaleUrl(modeLocale, 'convert/' + value);
 ---
 
 <div class="container py-8 relative z-10 flex-1">
-    <h1 class="text-4xl text-center leading-[42px] font-bold mb-0.5 bg-gradient-to-r from-gray-600 to-gray-800 bg-clip-text text-transparent">{nav.convert.title}</h1>
+    <h1 class="text-4xl text-center leading-[42px] font-bold mb-0.5 bg-gradient-to-r from-gray-600 to-gray-800 bg-clip-text text-transparent">{t.h1}</h1>
     <p class="text-slate-600 text-center mb-2">{t.tip}</p>
-    <div class="pb-12 min-h-[300px]">
+    <div class="mb-4 text-center">
+        <a class="inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold text-blue-700 hover:underline" href="#all-converters">
+            {convertersTitle} <span aria-hidden="true">↓</span>
+        </a>
+    </div>
+    <div class="pb-10 min-h-[300px]">
         <ConvertTool client:only="react" copy={toolCopy} />
     </div>
-    <section class="mb-3 rounded-md p-4 bg-white/75 text-xs shadow-sm ring-1 ring-slate-200/70">
-        <h2 class="text-lg font-bold mb-3">{convertersTitle}</h2>
-        {converterGroups.map(group => (
-            <div class="mb-3 last:mb-0">
-                <h3 class="font-semibold mb-2 text-sm">{toolCopy.groups[group]}</h3>
-                <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                    {convertModes.filter(item => item.group === group).map(item => (
-                        <li>
-                            <a href={modeHref(item.value)} class="block rounded-md px-3 py-2 bg-slate-50 ring-1 ring-slate-200/70 text-blue-600 hover:bg-sky-100/60 hover:underline">{toolCopy.modes[item.labelKey]}</a>
-                        </li>
+    <section class="tool-library mb-8" id="all-converters" aria-labelledby="converter-heading">
+        <h2 id="converter-heading" class="text-2xl font-bold tracking-tight text-slate-900">{convertersTitle}</h2>
+        {converterGroups.map(group => {
+            const modes = convertModes.filter(item => item.group === group);
+            return <section class="tool-group">
+                <h3 class="flex flex-wrap items-center gap-2.5 mb-3.5 text-lg sm:text-[21px] font-semibold tracking-tight text-slate-900">
+                    {toolCopy.groups[group]} <span class="text-sm font-medium text-slate-500">{modes.length}</span>
+                    {group === 'pdf' && <a href={getRelativeLocaleUrl(lang, 'pdf-tools')} class="ml-auto text-sm font-semibold text-blue-700 hover:underline">
+                        {pdfTitle} <span aria-hidden="true">→</span>
+                    </a>}
+                </h3>
+                <ul class="tool-list">
+                    {modes.map(item => (
+                        <ConverterCard mode={item} href={modeHref(item.value)} label={toolCopy.modes[item.labelKey]} />
                     ))}
                 </ul>
-            </div>
-        ))}
+            </section>
+        })}
     </section>
     <section class="mb-3 rounded-md p-4 bg-sky-100/40 text-xs [&>p]:mb-1">
         <div class="mb-1 text-sm">🔁</div>
@@ -70,14 +79,14 @@ const modeHref = (value: string) => modePageLocales.includes(locale ?? '') ? `/$
         <p>{t.supportCont2}</p>
     </section>
     <LocalProcessingBlock />
-    <SeoContentBlock content={seoContent} />
     <Privacy />
 </div>
 <ToolStructuredData
-    name={t.title}
+    name={t.h1}
     description={t.description}
     keywords={t.keywords}
     locale={lang}
     browserRequirements="Requires HTML5 canvas support"
-    featureList={seoContent.featureList}
+    featureList={featureList}
+    applicationCategory="UtilitiesApplication"
 />

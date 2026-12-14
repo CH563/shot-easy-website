@@ -136,7 +136,7 @@ export default function Rounded() {
                         <Button type="text" disabled={!photoUrl} loading={loading} icon={<Icon name="Eraser" />} onClick={toRefresh}></Button>
                     </div>
                 </div>
-                <div className="relative min-h-[200px] p-10">
+                <div className="relative min-h-[200px] p-3 sm:p-10">
                     <div className="flex w-full items-center justify-center z-10">
                         {!photoUrl && <UploadDragger beforeUpload={beforeUpload} />}
                         {photoUrl && <div className="overflow-hidden max-w-[80%]" style={{

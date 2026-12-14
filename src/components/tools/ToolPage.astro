@@ -1,0 +1,56 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import ToolStructuredData from '@components/ToolStructuredData.astro';
+import { getLocale } from '@i18n/index';
+import { getRelativeLocaleUrl } from '@lib/localePaths';
+import { getCatalog, libraryCopy } from '@lib/toolCatalog';
+import { workspaceMetadata } from '@lib/pdfWorkspaceSeo';
+import { icon } from '../../vendor/fizzdoc/icons';
+import Workspace from './Workspace.astro';
+import './library.css';
+
+const { slug, locale } = Astro.params;
+const lang = getLocale(locale);
+const { entries } = getCatalog(lang);
+const current = entries.find(t => t.slug === slug)!;
+const copy = libraryCopy(lang);
+const hub = getRelativeLocaleUrl(lang, 'tools');
+const category = copy.categories[current.category];
+const page = workspaceMetadata(current, lang, category);
+const isPdf = ['pdf', 'convert'].includes(current.category);
+const parent = isPdf
+    ? { name: copy.categories.pdf, href: getRelativeLocaleUrl(lang, 'pdf-tools') }
+    : { name: category, href: hub + '?category=' + current.category };
+const related: typeof entries = page.relatedSlugs
+    ? page.relatedSlugs.map((id: string) => entries.find(t => t.slug === id)!)
+    : entries.filter(t => t.category === current.category && t.slug !== slug).slice(0, 4);
+---
+<Layout title={page.title} description={page.description} keywords={page.keywords}>
+    <main class="library-page">
+        <Header />
+        <article class="library-body">
+            <nav class="library-crumb" aria-label={copy.title}>
+                <a href={hub}>{copy.title}</a><span aria-hidden="true">/</span>
+                <a href={parent.href}>{parent.name}</a>
+            </nav>
+            <div class="library-heading">
+                <h1>{page.name}</h1>
+                <p>{page.description}</p>
+            </div>
+            <Workspace slug={current.slug} />
+            <section class="tool-group" data-category={current.category}>
+                <h2>{copy.related}</h2>
+                <div class="tool-list">
+                    {related.map(t => <a href={t.href} class="library-card" data-google-vignette="false">
+                        <span class="library-icon" set:html={icon(t.op)}></span><strong>{t.name}</strong>
+                    </a>)}
+                </div>
+            </section>
+        </article>
+        <ToolStructuredData name={page.name} description={page.description} keywords={page.keywords}
+            parent={isPdf ? parent : undefined} applicationCategory={isPdf ? 'BusinessApplication' : undefined} locale={lang} />
+        <Footer />
+    </main>
+</Layout>

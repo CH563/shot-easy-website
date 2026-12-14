@@ -1,19 +1,24 @@
-import { useEffect } from "react"
-import { supportImg } from './utils';
+import { useEffect } from 'react';
+import { clipboardFiles } from './clipboardFiles';
 
-export default function usePaste(toPaste, dependencies = []) {
+const isImage = file => file.type.startsWith('image/');
+
+// Listen only while the tool is active. Ordinary text paste, unsupported
+// files and editable controls retain the browser's default behavior.
+export function useFilePaste(onFiles, accept = isImage) {
     useEffect(() => {
-        const getPaste = async (e) => {
-            const data = e.clipboardData;
-            if (!data || !data.items) return;
-            const items = Array.from(data.items).filter(e => supportImg.includes(e.type));
-            if (!items.length) return;
-            const file = items[0].getAsFile();
-            toPaste && toPaste(file);
-        }
-        document.addEventListener('paste', getPaste, false);
-        return (() => {
-            document.removeEventListener('paste', getPaste);
-        })
-    }, [document, ...dependencies]);
-};
+        if (!onFiles) return;
+        const handle = event => {
+            const files = clipboardFiles(event, accept);
+            if (!files.length) return;
+            event.preventDefault();
+            onFiles(files);
+        };
+        document.addEventListener('paste', handle);
+        return () => document.removeEventListener('paste', handle);
+    }, [onFiles, accept]);
+}
+
+export default function usePaste(onFile, accept = isImage) {
+    useFilePaste(onFile && (files => onFile(files[0])), accept);
+}

@@ -1,78 +1,88 @@
 ---
+import { getCatalog, libraryCopy } from '@lib/toolCatalog';
+import { getRelativeLocaleUrl } from '@lib/localePaths';
+import { serializeJsonLd } from '@lib/siteIdentity';
 import PdfSplit from '@components/PdfSplit';
-import Privacy from '@components/Privacy.astro';
-import LocalProcessingBlock from '@components/LocalProcessingBlock.astro';
-import SeoContentBlock from '@components/SeoContentBlock.astro';
 import ToolStructuredData from '@components/ToolStructuredData.astro';
-import { getLang, getLocale } from '@i18n/index';
-import { getToolSeoContent } from '@lib/toolSeoContent';
-const { locale } = Astro.params;
-const lang = getLocale(locale);
-const l = getLang(locale);
-const nav = l.nav;
-const t = l.pdfSplit || getLang('en').pdfSplit;
-const navTitle = nav.pdfSplit?.title || 'Split PDF Online';
-interface FaqItem {
-    question: string;
-    answer: string;
-}
-const faqItems: FaqItem[] = t.faq || [];
-const seoContent = getToolSeoContent(lang, 'pdfSplit', t);
+import { getLocale } from '@i18n/index';
+import { getPdfSplitCopy } from '@i18n/pdfSplit';
+
+const lang = getLocale(Astro.params.locale);
+const t = getPdfSplitCopy(lang);
+const parent = {
+    name: libraryCopy(lang).categories.pdf,
+    href: getRelativeLocaleUrl(lang, 'pdf-tools'),
+};
+const { t: translate, entries } = getCatalog(lang);
+const ui = {
+    pagesPerFile: translate('ws.everyPages'),
+    rangesLabel: translate('ws.pagesExtract'),
+    rangesPlaceholder: '1-3, 5, 8-10',
+    extractButton: entries.find(item => item.slug === 'split-pdf')!.action,
+    extracting: t.ui.extractTab + '…',
+    splitting: t.ui.splitEveryButton + '…',
+    downloadSplit: translate('app.downloadExt', { ext: 'PDF' }),
+    downloadZip: translate('app.downloadExt', { ext: 'ZIP' }),
+    clearFile: translate('app.remove'),
+    pages: translate('sum.pages'),
+    errorNotPdf: translate('app.wrongType'),
+    errorEncrypted: translate('error.PDF_PASSWORD'),
+    errorLoad: translate('error.INVALID_PDF'),
+    errorNoFile: translate('ws.choosePdf'),
+    errorEmptyRanges: translate('error.BAD_RANGE'),
+    errorInvalidRanges: translate('error.BAD_RANGE'),
+    errorOutOfRange: translate('error.BAD_RANGE'),
+    errorSplit: translate('error.PROCESSING_FAILED'),
+    ...t.ui,
+};
 ---
 
-<div class="container py-8 relative z-10 flex-1">
-    <h1 class="text-4xl text-center leading-[42px] font-bold mb-0.5 bg-gradient-to-r from-gray-600 to-gray-800 bg-clip-text text-transparent">{navTitle}</h1>
-    <p class="text-slate-600 text-center mb-2">{t.tip}</p>
-    <div class="pb-12 min-h-[300px]">
-        <PdfSplit client:only="react" ui={t.ui} />
+<div class="container py-6 relative z-10 flex-1">
+    <a class="inline-flex gap-2 items-center min-h-11 text-sm font-medium text-blue-700 hover:underline"
+        href={parent.href} data-google-vignette="false">
+        <span aria-hidden="true">←</span>{parent.name}
+    </a>
+    <h1 class="text-3xl sm:text-4xl text-center font-bold tracking-tight text-slate-900 text-balance">{t.h1}</h1>
+    <p class="mx-auto mt-2 mb-6 max-w-3xl text-slate-600 text-center text-balance">{t.tip}</p>
+    <div class="min-h-[300px]">
+        <PdfSplit client:only="react" ui={ui} />
     </div>
-    <section class="mb-3 rounded-md p-4 bg-sky-100/40 text-xs [&>p]:mb-1">
-        <div class="mb-1 text-sm">📄</div>
-        <h2 class="text-lg font-bold mb-2">{t.online}</h2>
-        <p>{t.onlineCont1}</p>
-        <p>{t.onlineCont2}</p>
-    </section>
-    <section class="mb-3 rounded-md p-4 bg-pink-100/40 text-xs [&>p]:mb-1">
-        <div class="mb-1 text-sm">🤩</div>
-        <h2 class="text-lg font-bold mb-2">{t.why}</h2>
-        <p>{t.whyCont1}</p>
-        <p>{t.whyCont2}</p>
-    </section>
-    <LocalProcessingBlock />
-    <SeoContentBlock content={seoContent} />
-    {faqItems.length > 0 && (
-        <section class="mb-3 rounded-md p-4 bg-indigo-100/40 text-xs [&>p]:mb-1">
-            <div class="mb-1 text-sm">❔</div>
-            <h2 class="text-lg font-bold mb-2">{t.faqTitle}</h2>
-            {faqItems.map(item => (
-                <div class="mb-3 last:mb-0">
-                    <h3 class="font-semibold mb-1 text-sm">{item.question}</h3>
-                    <p>{item.answer}</p>
-                </div>
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+        {[[t.extractHeading, t.extractGuide], [t.splitHeading, t.splitGuide]].map(([heading, guide]) => (
+            <section class="rounded-2xl border border-slate-200 bg-white p-5">
+                <h2 class="text-lg font-semibold mb-2 text-slate-900">{heading}</h2>
+                <p class="text-slate-600 leading-relaxed">{guide}</p>
+            </section>
+        ))}
+    </div>
+    <section class="my-8">
+        <h2 class="text-xl font-bold mb-3 text-slate-900">{t.faqTitle}</h2>
+        <div class="divide-y divide-slate-200 border-y border-slate-200">
+            {t.faq.map((item: { question: string; answer: string }) => (
+                <details>
+                    <summary class="cursor-pointer py-4 font-semibold text-slate-800 hover:text-blue-700">{item.question}</summary>
+                    <p class="pb-4 text-slate-600 leading-relaxed">{item.answer}</p>
+                </details>
             ))}
-        </section>
-    )}
-    <Privacy />
+        </div>
+    </section>
 </div>
 <ToolStructuredData
-    name={t.title}
+    name={t.h1}
     description={t.description}
     keywords={t.keywords}
     locale={lang}
+    parent={parent}
+    applicationCategory="BusinessApplication"
     browserRequirements="Requires a modern browser with file APIs and PDF support"
-    featureList={seoContent.featureList}
+    featureList={[t.extractHeading, t.splitHeading, ui.downloadZip]}
 />
-{faqItems.length > 0 && (
-    <script type="application/ld+json" set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": faqItems.map(item => ({
-            "@type": "Question",
-            "name": item.question,
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": item.answer
-            }
-        }))
-    })}/>
-)}
+<script type="application/ld+json" is:inline set:html={serializeJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: t.faq.map(({ question, answer }: { question: string; answer: string }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer }
+    }))
+})} />

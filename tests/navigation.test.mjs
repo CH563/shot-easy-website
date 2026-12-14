@@ -4,6 +4,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import vm from 'node:vm';
 import { defineMiddleware } from 'astro/middleware';
 import { CONFIG } from '../src/lib/config.js';
+import { SITE_IDENTITY } from '../src/lib/siteIdentity.js';
 import { getLocaleRedirect, isUnknownLocalePath } from '../src/lib/localeGuard.js';
 import { getLocaleSwitcherPath, getRelativeLocaleUrl } from '../src/lib/localePaths.js';
 
@@ -140,10 +141,13 @@ test('all locale homepages expose root-relative header, tool, and language navig
         }
         const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)[1];
         const headerHrefs = [...header.matchAll(/href="([^"]+)"/g)].map(([, href]) => href);
-        assert.ok(headerHrefs.length);
-        assert.ok(headerHrefs.every(href => /^\/(?!\/)/.test(href)), path);
-        assert.ok(headerHrefs.every(href => href.endsWith('/')), path);
-        for (const href of new Set(headerHrefs)) {
+        assert.equal(headerHrefs.at(-1), SITE_IDENTITY.repository, path);
+        assert.match(header, /class="github-stars"[^>]+target="_blank"[^>]+rel="noopener noreferrer"/);
+        const internal = headerHrefs.slice(0, -1);
+        assert.ok(internal.length);
+        assert.ok(internal.every(href => /^\/(?!\/)/.test(href)), path);
+        assert.ok(internal.every(href => href.endsWith('/')), path);
+        for (const href of new Set(internal)) {
             const navigation = await fetch(new URL(href, baseUrl), {
                 redirect: 'manual',
                 headers: { 'x-forwarded-host': 'shoteasy.fun', 'x-forwarded-proto': 'https' },

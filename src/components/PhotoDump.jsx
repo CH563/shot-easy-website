@@ -1,3 +1,5 @@
+import { UploadAction } from './UploadAction';
+import { useFilePaste } from '@lib/usePaste';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 // Photo Dump / Instagram collage carousel maker.
@@ -291,6 +293,8 @@ export default function PhotoDump({ ui }) {
         }
     };
 
+    useFilePaste(addFiles);
+
     const exportSlide = (idx) => new Promise((resolve) => {
         const canvas = document.createElement('canvas');
         renderTo(canvas, idx, 1);
@@ -371,8 +375,9 @@ export default function PhotoDump({ ui }) {
                         onDragOver={(e) => e.preventDefault()}
                         onDrop={(e) => { e.preventDefault(); addFiles(e.dataTransfer.files); }}
                     >
-                        <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => addFiles(e.target.files)} />
-                        <span className="font-semibold text-slate-700">{t.addPhoto}</span>
+                        <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => addFiles(e.target.files)} />
+                        <UploadAction kind="image" />
+                        <span className="mt-2 block text-sm text-slate-700">{t.addPhoto}</span>
                         <span className="block text-xs text-slate-500">{t.addPhotoDesc}</span>
                     </label>
                     {error && <p className="text-sm text-red-600">{error}</p>}

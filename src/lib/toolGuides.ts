@@ -20,8 +20,14 @@ export const toolGuides: Record<string, [string, string][]> = {
     '/ru/doc-viewer/': [['/ru/kak-otkryt-docx/', 'Как открыть DOCX']],
     '/ru/excel-viewer/': [['/ru/kak-otkryt-excel/', 'Как открыть Excel']],
     '/ru/ppt-viewer/': [['/ru/kak-otkryt-prezentatsiyu/', 'Как открыть презентацию']],
-    '/ru/ocr-pdf/': [['/ru/kak-raspoznat-tekst/', 'Как распознать текст']],
-    '/ru/qr-code-generator/': [['/ru/kak-sdelat-qr-kod/', 'Как создать QR-код']],
+    '/ru/ocr-pdf/': [
+        ['/ru/kak-raspoznat-tekst/', 'Как распознать текст'],
+        ['/ru/kak-raspoznat-tekst-v-pdf/', 'Как распознать текст в PDF'],
+    ],
+    '/ru/qr-code-generator/': [
+        ['/ru/kak-sdelat-qr-kod/', 'Как создать QR-код'],
+        ['/ru/kak-sdelat-qr-kod-dlya-ssylki/', 'Как создать QR-код для ссылки'],
+    ],
     '/ru/qr-scanner/': [['/ru/kak-skanirovat-qr-kod/', 'Как сканировать QR-код']],
     '/ru/long-image/': [['/ru/kak-sdelat-skrinshot-vsey-stranitsy/', 'Как сделать скриншот всей страницы']],
     '/ru/background-remover/': [['/ru/kak-udalit-fon/', 'Как удалить фон с фотографии']],

@@ -1,0 +1,1049 @@
+[
+  {
+    "slug": "merge-pdf",
+    "name": "Merge PDF",
+    "action": "Merge PDFs",
+    "op": "merge",
+    "format": "pdf",
+    "summary": "Combine several PDFs into one, in the order you choose."
+  },
+  {
+    "slug": "split-pdf",
+    "name": "Split PDF",
+    "action": "Extract pages",
+    "op": "split",
+    "format": "pdf",
+    "summary": "Extract the pages you need into a new PDF."
+  },
+  {
+    "slug": "rotate-pdf",
+    "name": "Rotate PDF",
+    "action": "Rotate pages",
+    "op": "rotate",
+    "format": "pdf",
+    "summary": "Turn sideways pages the right way, permanently."
+  },
+  {
+    "slug": "delete-pdf-pages",
+    "name": "Delete PDF Pages",
+    "action": "Delete pages",
+    "op": "delete",
+    "format": "pdf",
+    "summary": "Remove pages you don’t want to share."
+  },
+  {
+    "slug": "unlock-pdf",
+    "name": "Unlock PDF",
+    "action": "Remove password",
+    "op": "unlock",
+    "format": "pdf",
+    "summary": "Save a copy without the password you know."
+  },
+  {
+    "slug": "unlock-aadhaar-pdf",
+    "name": "Unlock Aadhaar PDF",
+    "action": "Remove password",
+    "op": "unlock",
+    "format": "pdf",
+    "summary": "Remove the password from your e-Aadhaar PDF, on your device."
+  },
+  {
+    "slug": "unlock-pan-card-pdf",
+    "name": "Unlock e-PAN PDF",
+    "action": "Remove password",
+    "op": "unlock",
+    "format": "pdf",
+    "summary": "Remove the password from your e-PAN card PDF."
+  },
+  {
+    "slug": "unlock-bank-statement-pdf",
+    "name": "Unlock Bank Statement PDF",
+    "action": "Remove password",
+    "op": "unlock",
+    "format": "pdf",
+    "summary": "Remove the password from a bank or credit card statement PDF."
+  },
+  {
+    "slug": "unlock-itr-pdf",
+    "name": "Unlock ITR PDF",
+    "action": "Remove password",
+    "op": "unlock",
+    "format": "pdf",
+    "summary": "Remove the password from an ITR-V acknowledgement or Form 16 PDF."
+  },
+  {
+    "slug": "protect-pdf",
+    "name": "Protect PDF",
+    "action": "Protect PDF",
+    "op": "protect",
+    "format": "pdf",
+    "summary": "Lock a PDF with a password and AES-256 encryption."
+  },
+  {
+    "slug": "remove-pdf-metadata",
+    "name": "Remove PDF Metadata",
+    "action": "Remove metadata",
+    "op": "clean",
+    "format": "pdf",
+    "summary": "Strip author, title, software and XMP details."
+  },
+  {
+    "slug": "jpg-to-pdf",
+    "name": "JPG to PDF",
+    "action": "Create PDF",
+    "op": "jpg-to-pdf",
+    "format": "pdf",
+    "summary": "Turn photos and scans into one PDF."
+  },
+  {
+    "slug": "pdf-to-jpg",
+    "name": "PDF to JPG",
+    "action": "Convert to JPG",
+    "op": "pdf-to-jpg",
+    "format": "pdf",
+    "summary": "Save every page as a sharp JPG image."
+  },
+  {
+    "slug": "split-audio",
+    "name": "Cut & Split Audio",
+    "action": "Save audio",
+    "op": "audio-split",
+    "format": "audio",
+    "input": {
+      "accept": ".mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a,audio/aac"
+    },
+    "summary": "Trim an MP3 or M4A, or cut it into parts. Listen before you save."
+  },
+  {
+    "slug": "merge-audio",
+    "name": "Merge Audio",
+    "action": "Merge audio",
+    "op": "audio-merge",
+    "format": "audio",
+    "input": {
+      "accept": ".mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a,audio/aac",
+      "multiple": true
+    },
+    "summary": "Join MP3 or M4A files into one, in the order you choose."
+  },
+  {
+    "slug": "audio-to-text",
+    "name": "Audio to Text",
+    "action": "Transcribe",
+    "op": "transcribe",
+    "format": "audio",
+    "input": {
+      "accept": "audio/*,video/*,.mp3,.m4a,.wav,.ogg,.oga,.opus,.flac,.aac,.webm,.mp4,.m4v,.mov"
+    },
+    "summary": "Turn speech in an audio or video file into text or subtitles."
+  },
+  {
+    "slug": "mp3-to-text",
+    "name": "MP3 to Text",
+    "action": "Transcribe MP3",
+    "op": "transcribe",
+    "format": "audio",
+    "input": {
+      "accept": "audio/*,video/*,.mp3,.m4a,.wav,.ogg,.oga,.opus,.flac,.aac,.webm,.mp4,.m4v,.mov"
+    },
+    "summary": "Transcribe an MP3 recording into text."
+  },
+  {
+    "slug": "video-to-text",
+    "name": "Video to Text",
+    "action": "Transcribe video",
+    "op": "transcribe",
+    "format": "audio",
+    "input": {
+      "accept": "audio/*,video/*,.mp3,.m4a,.wav,.ogg,.oga,.opus,.flac,.aac,.webm,.mp4,.m4v,.mov"
+    },
+    "summary": "Transcribe the speech in an MP4 or WebM video into text."
+  },
+  {
+    "slug": "subtitle-generator",
+    "name": "Subtitle Generator",
+    "action": "Create subtitles",
+    "op": "transcribe",
+    "format": "audio",
+    "input": {
+      "accept": "audio/*,video/*,.mp3,.m4a,.wav,.ogg,.oga,.opus,.flac,.aac,.webm,.mp4,.m4v,.mov"
+    },
+    "preset": {
+      "format": "srt"
+    },
+    "summary": "Create SRT or VTT subtitles from a video or audio file."
+  },
+  {
+    "slug": "compress-pdf",
+    "name": "Compress PDF",
+    "action": "Compress PDF",
+    "op": "compress-pdf",
+    "format": "pdf",
+    "summary": "Shrink a PDF by optimizing its images. Text stays sharp."
+  },
+  {
+    "slug": "edit-pdf",
+    "name": "Edit PDF",
+    "action": "Save PDF",
+    "op": "edit-pdf",
+    "format": "pdf",
+    "summary": "Change existing text, add text and white-out, right on the page."
+  },
+  {
+    "slug": "redact-pdf",
+    "name": "Redact PDF",
+    "action": "Save redacted PDF",
+    "op": "redact-pdf",
+    "format": "pdf",
+    "summary": "Black out text, signatures or photos so they’re gone for good."
+  },
+  {
+    "slug": "pdf-to-scanned-pdf",
+    "name": "PDF to Scanned PDF",
+    "action": "Make scanned PDF",
+    "op": "scan-pdf",
+    "format": "pdf",
+    "summary": "Turn every page into an image, like a scanned document."
+  },
+  {
+    "slug": "ocr-pdf",
+    "name": "OCR PDF",
+    "action": "Recognize text",
+    "op": "ocr-pdf",
+    "format": "pdf",
+    "input": {
+      "accept": "application/pdf,.pdf"
+    },
+    "summary": "Make a scanned PDF searchable and copyable."
+  },
+  {
+    "slug": "pdf-to-word",
+    "name": "PDF to Word",
+    "action": "Convert to Word",
+    "op": "pdf-to-word",
+    "format": "pdf",
+    "summary": "Turn PDF text into an editable .docx."
+  },
+  {
+    "slug": "pdf-to-powerpoint",
+    "name": "PDF to PowerPoint",
+    "action": "Convert to PowerPoint",
+    "op": "pdf-to-powerpoint",
+    "format": "pdf",
+    "summary": "Turn each PDF page into a slide."
+  },
+  {
+    "slug": "pdf-to-text",
+    "name": "PDF to Text",
+    "action": "Extract text",
+    "op": "pdf-to-text",
+    "format": "pdf",
+    "preset": {
+      "format": "txt"
+    },
+    "summary": "Extract all text from a PDF as a .txt file."
+  },
+  {
+    "slug": "pdf-to-markdown",
+    "name": "PDF to Markdown",
+    "action": "Convert to Markdown",
+    "op": "pdf-to-text",
+    "format": "pdf",
+    "preset": {
+      "format": "md"
+    },
+    "summary": "Convert a PDF to clean Markdown with headings and lists."
+  },
+  {
+    "slug": "text-to-pdf",
+    "name": "Text to PDF",
+    "action": "Create PDF",
+    "op": "text-to-pdf",
+    "format": "pdf",
+    "input": {
+      "accept": ".txt,text/plain"
+    },
+    "summary": "Turn a .txt file into a clean PDF."
+  },
+  {
+    "slug": "markdown-to-pdf",
+    "name": "Markdown to PDF",
+    "action": "Create PDF",
+    "op": "text-to-pdf",
+    "format": "pdf",
+    "input": {
+      "accept": ".md,.markdown,text/markdown"
+    },
+    "summary": "Render a .md file as a formatted PDF."
+  },
+  {
+    "slug": "view",
+    "name": "Open Any File",
+    "action": "Open",
+    "op": "view",
+    "format": "pdf",
+    "input": {
+      "accept": ".pdf,.docx,.xlsx,.csv,.tsv,.txt,.md,.json,image/*"
+    },
+    "summary": "Look at a PDF, Word, Excel, image or text file right in your browser."
+  },
+  {
+    "slug": "notepad",
+    "name": "Notepad",
+    "action": "Save as PDF",
+    "op": "notepad",
+    "format": "word",
+    "summary": "Write notes in plain text or Markdown with a live preview, saved in your browser."
+  },
+  {
+    "slug": "word-to-pdf",
+    "name": "Word to PDF",
+    "action": "Convert to PDF",
+    "op": "word-to-pdf",
+    "format": "word",
+    "summary": "Convert a .docx to PDF, all languages supported."
+  },
+  {
+    "slug": "word-to-html",
+    "name": "Word to HTML",
+    "action": "Convert to HTML",
+    "op": "word-export",
+    "format": "word",
+    "input": {
+      "accept": ".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    "preset": {
+      "format": "html"
+    },
+    "summary": "Convert a .docx to a standalone HTML file."
+  },
+  {
+    "slug": "word-to-markdown",
+    "name": "Word to Markdown",
+    "action": "Convert to Markdown",
+    "op": "word-export",
+    "format": "word",
+    "input": {
+      "accept": ".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    "preset": {
+      "format": "md"
+    },
+    "summary": "Convert a .docx to Markdown with headings, lists and tables."
+  },
+  {
+    "slug": "excel-to-pdf",
+    "name": "Excel to PDF",
+    "action": "Convert to PDF",
+    "op": "excel-to-pdf",
+    "format": "excel",
+    "input": {
+      "accept": ".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    "summary": "Print every sheet of an Excel workbook to PDF."
+  },
+  {
+    "slug": "excel-to-csv",
+    "name": "Excel to CSV",
+    "action": "Convert to CSV",
+    "op": "excel-to-csv",
+    "format": "excel",
+    "summary": "Export every sheet of an .xlsx to CSV."
+  },
+  {
+    "slug": "csv-to-excel",
+    "name": "CSV to Excel",
+    "action": "Convert to Excel",
+    "op": "csv-to-excel",
+    "format": "excel",
+    "input": {
+      "accept": ".csv,.tsv,text/csv"
+    },
+    "summary": "Turn a .csv into a proper .xlsx workbook."
+  },
+  {
+    "slug": "excel-to-json",
+    "name": "Excel to JSON",
+    "action": "Convert to JSON",
+    "op": "excel-to-json",
+    "format": "excel",
+    "summary": "Turn spreadsheet rows into clean JSON objects."
+  },
+  {
+    "slug": "json-to-excel",
+    "name": "JSON to Excel",
+    "action": "Convert to Excel",
+    "op": "json-to-excel",
+    "format": "excel",
+    "input": {
+      "accept": ".json,application/json"
+    },
+    "summary": "Turn JSON into a spreadsheet with a header row."
+  },
+  {
+    "slug": "mermaid-to-image",
+    "name": "Mermaid to Image",
+    "action": "Create image",
+    "op": "mermaid-image",
+    "format": "image",
+    "input": {
+      "accept": ".mmd,.mermaid,.md,.txt,text/plain"
+    },
+    "summary": "Turn Mermaid diagram code into a PNG or SVG."
+  },
+  {
+    "slug": "mermaid-to-png",
+    "name": "Mermaid to PNG",
+    "action": "Create PNG",
+    "op": "mermaid-image",
+    "format": "image",
+    "input": {
+      "accept": ".mmd,.mermaid,.md,.txt,text/plain"
+    },
+    "preset": {
+      "format": "png"
+    },
+    "summary": "Save a Mermaid diagram as a sharp PNG image."
+  },
+  {
+    "slug": "mermaid-to-svg",
+    "name": "Mermaid to SVG",
+    "action": "Create SVG",
+    "op": "mermaid-image",
+    "format": "image",
+    "input": {
+      "accept": ".mmd,.mermaid,.md,.txt,text/plain"
+    },
+    "preset": {
+      "format": "svg"
+    },
+    "summary": "Save a Mermaid diagram as a scalable SVG."
+  },
+  {
+    "slug": "compress-image",
+    "name": "Compress Image",
+    "action": "Compress images",
+    "op": "image-convert",
+    "format": "image",
+    "input": {
+      "accept": "image/*",
+      "multiple": true
+    },
+    "preset": {
+      "mode": "compress"
+    },
+    "summary": "Make JPG, PNG and WebP images smaller."
+  },
+  {
+    "slug": "compress-image-to-20kb",
+    "name": "Compress Image to 20 KB",
+    "action": "Compress images",
+    "op": "image-convert",
+    "format": "image",
+    "input": {
+      "accept": "image/*",
+      "multiple": true
+    },
+    "preset": {
+      "mode": "compress",
+      "targetKb": "20"
+    },
+    "summary": "Get a photo or signature under 20 KB for an online form."
+  },
+  {
+    "slug": "compress-image-to-50kb",
+    "name": "Compress Image to 50 KB",
+    "action": "Compress images",
+    "op": "image-convert",
+    "format": "image",
+    "input": {
+      "accept": "image/*",
+      "multiple": true
+    },
+    "preset": {
+      "mode": "compress",
+      "targetKb": "50"
+    },
+    "summary": "Get a photo or signature under 50 KB for an online form."
+  },
+  {
+    "slug": "compress-image-to-100kb",
+    "name": "Compress Image to 100 KB",
+    "action": "Compress images",
+    "op": "image-convert",
+    "format": "image",
+    "input": {
+      "accept": "image/*",
+      "multiple": true
+    },
+    "preset": {
+      "mode": "compress",
+      "targetKb": "100"
+    },
+    "summary": "Get a photo or signature under 100 KB for an online form."
+  },
+  {
+    "slug": "resize-image",
+    "name": "Resize Image",
+    "action": "Resize images",
+    "op": "image-convert",
+    "format": "image",
+    "input": {
+      "accept": "image/*",
+      "multiple": true
+    },
+    "preset": {
+      "mode": "resize"
+    },
+    "summary": "Make images larger or smaller, by pixels or percent."
+  },
+  {
+    "slug": "convert-image",
+    "name": "Convert Image",
+    "action": "Convert images",
+    "op": "image-convert",
+    "format": "image",
+    "input": {
+      "accept": "image/*",
+      "multiple": true
+    },
+    "preset": {
+      "mode": "convert"
+    },
+    "summary": "Convert between JPG, PNG and WebP."
+  },
+  {
+    "slug": "image-to-text",
+    "name": "Image to Text (OCR)",
+    "action": "Recognize text",
+    "op": "image-ocr",
+    "format": "image",
+    "input": {
+      "accept": "image/*"
+    },
+    "summary": "Select and copy text from any photo or screenshot."
+  },
+  {
+    "slug": "remove-background",
+    "name": "Remove Background",
+    "action": "Download image",
+    "op": "remove-bg",
+    "format": "image",
+    "input": {
+      "accept": "image/*"
+    },
+    "summary": "Cut out a person, product or pet and put anything behind it."
+  },
+  {
+    "slug": "remove-video-background",
+    "name": "Remove Video Background",
+    "action": "Download video",
+    "op": "remove-bg",
+    "format": "image",
+    "input": {
+      "accept": "video/*"
+    },
+    "summary": "Cut a person out of a video and put a colour, blur or photo behind. Sound included."
+  },
+  {
+    "slug": "remove-gif-background",
+    "name": "Remove GIF Background",
+    "action": "Download GIF",
+    "op": "remove-bg",
+    "format": "image",
+    "input": {
+      "accept": "image/gif,.gif"
+    },
+    "summary": "Make an animated GIF’s background clear or a new colour, frame by frame."
+  },
+  {
+    "slug": "make-background-white",
+    "name": "White Background",
+    "action": "Download image",
+    "op": "remove-bg",
+    "format": "image",
+    "input": {
+      "accept": "image/*"
+    },
+    "preset": {
+      "bg": "white"
+    },
+    "summary": "Put a clean white background behind any photo, in one step."
+  },
+  {
+    "slug": "blur-background",
+    "name": "Blur Background",
+    "action": "Download image",
+    "op": "remove-bg",
+    "format": "image",
+    "input": {
+      "accept": "image/*"
+    },
+    "preset": {
+      "bg": "blur"
+    },
+    "summary": "Keep the subject sharp and soften everything behind it, like portrait mode."
+  },
+  {
+    "slug": "whatsapp-sticker-maker",
+    "name": "WhatsApp Sticker Maker",
+    "action": "Download sticker",
+    "op": "remove-bg",
+    "format": "image",
+    "input": {
+      "accept": "image/*"
+    },
+    "preset": {
+      "format": "sticker"
+    },
+    "summary": "Turn any photo into a sticker: background removed, white outline, ready for WhatsApp."
+  },
+  {
+    "slug": "passport-photo-maker",
+    "name": "Passport & ID Photo Maker",
+    "action": "Download photo",
+    "op": "id-photo",
+    "format": "image",
+    "input": {
+      "accept": "image/*"
+    },
+    "summary": "Make 35×45 mm or 2×2 in passport photos with white background and print sheet."
+  },
+  {
+    "slug": "collage-maker",
+    "name": "Collage Maker",
+    "action": "Download collage",
+    "op": "collage",
+    "format": "image",
+    "input": {
+      "accept": "image/*",
+      "multiple": true
+    },
+    "summary": "Put 2 to 9 photos in one picture, with a gap, round corners and text."
+  },
+  {
+    "slug": "qr-code-generator",
+    "name": "QR Code Generator",
+    "action": "Download QR code",
+    "op": "qr",
+    "format": "image",
+    "summary": "Make a styled QR code for a link, UPI, Wi-Fi, contact or WhatsApp, with your logo."
+  },
+  {
+    "slug": "wifi-qr-code-generator",
+    "name": "Wi-Fi QR Code Generator",
+    "action": "Download QR code",
+    "op": "qr",
+    "format": "image",
+    "preset": {
+      "kind": "wifi"
+    },
+    "summary": "Guests join your Wi-Fi by scanning a code: no typing the password."
+  },
+  {
+    "slug": "upi-qr-code-generator",
+    "name": "UPI QR Code Generator",
+    "action": "Download QR code",
+    "op": "qr",
+    "format": "image",
+    "preset": {
+      "kind": "upi"
+    },
+    "summary": "A payment QR code for your UPI ID that Google Pay, PhonePe, Paytm and BHIM can scan."
+  },
+  {
+    "slug": "whatsapp-qr-code-generator",
+    "name": "WhatsApp QR Code Generator",
+    "action": "Download QR code",
+    "op": "qr",
+    "format": "image",
+    "preset": {
+      "kind": "whatsapp"
+    },
+    "summary": "A QR code that opens a WhatsApp chat with your number, with a message ready to send."
+  },
+  {
+    "slug": "vcard-qr-code-generator",
+    "name": "Contact Card (vCard) QR Code Generator",
+    "action": "Download QR code",
+    "op": "qr",
+    "format": "image",
+    "preset": {
+      "kind": "vcard"
+    },
+    "summary": "A QR code that saves your name, phone, email and company to a phone’s contacts."
+  },
+  {
+    "slug": "drop",
+    "name": "FizzDrop: Send Files to Nearby Devices",
+    "action": "Send",
+    "op": "fizzdrop",
+    "format": "image",
+    "summary": "Send files and text straight to another phone or computer on the same Wi-Fi. No app, no upload."
+  },
+  {
+    "slug": "qr-code-scanner",
+    "name": "QR Code & Barcode Scanner",
+    "action": "Scan",
+    "op": "qr-scan",
+    "format": "image",
+    "summary": "Read a QR code or barcode with your camera or from a photo, even offline."
+  },
+  {
+    "slug": "photo-editor",
+    "name": "Photo Editor",
+    "action": "Download photo",
+    "op": "photo-edit",
+    "format": "image",
+    "input": {
+      "accept": "image/*"
+    },
+    "summary": "Crop, turn, brighten and add words or emoji to a photo, right in your browser."
+  },
+  {
+    "slug": "png-to-jpg",
+    "name": "PNG to JPG",
+    "action": "Convert to JPG",
+    "op": "image-convert",
+    "format": "image",
+    "input": {
+      "accept": "image/png,.png",
+      "multiple": true
+    },
+    "preset": {
+      "mode": "convert",
+      "format": "jpeg"
+    },
+    "summary": "Convert PNG images to JPG in bulk."
+  },
+  {
+    "slug": "jpg-to-png",
+    "name": "JPG to PNG",
+    "action": "Convert to PNG",
+    "op": "image-convert",
+    "format": "image",
+    "input": {
+      "accept": "image/jpeg,.jpg,.jpeg",
+      "multiple": true
+    },
+    "preset": {
+      "mode": "convert",
+      "format": "png"
+    },
+    "summary": "Convert JPG images to PNG in bulk."
+  },
+  {
+    "slug": "webp-to-jpg",
+    "name": "WebP to JPG",
+    "action": "Convert to JPG",
+    "op": "image-convert",
+    "format": "image",
+    "input": {
+      "accept": "image/webp,.webp",
+      "multiple": true
+    },
+    "preset": {
+      "mode": "convert",
+      "format": "jpeg"
+    },
+    "summary": "Convert WebP images to JPG in bulk."
+  },
+  {
+    "slug": "jpg-to-webp",
+    "name": "JPG to WebP",
+    "action": "Convert to WebP",
+    "op": "image-convert",
+    "format": "image",
+    "input": {
+      "accept": "image/jpeg,.jpg,.jpeg",
+      "multiple": true
+    },
+    "preset": {
+      "mode": "convert",
+      "format": "webp"
+    },
+    "summary": "Convert JPG images to WebP in bulk."
+  },
+  {
+    "slug": "add-page-numbers-to-pdf",
+    "name": "Add Page Numbers",
+    "action": "Add page numbers",
+    "op": "page-numbers",
+    "format": "pdf",
+    "summary": "Number every page of a PDF."
+  },
+  {
+    "slug": "watermark-pdf",
+    "name": "Watermark PDF",
+    "action": "Add watermark",
+    "op": "watermark-pdf",
+    "format": "pdf",
+    "summary": "Stamp text like CONFIDENTIAL across every page."
+  },
+  {
+    "slug": "pdf-to-png",
+    "name": "PDF to PNG",
+    "action": "Convert to PNG",
+    "op": "pdf-to-jpg",
+    "format": "pdf",
+    "preset": {
+      "format": "png"
+    },
+    "summary": "Save every page as a lossless PNG image."
+  },
+  {
+    "slug": "extract-pdf-pages",
+    "name": "Extract PDF Pages",
+    "action": "Extract pages",
+    "op": "split",
+    "format": "pdf",
+    "summary": "Save selected pages as a new PDF."
+  },
+  {
+    "slug": "reorder-pdf-pages",
+    "name": "Reorder PDF Pages",
+    "action": "Reorder pages",
+    "op": "split",
+    "format": "pdf",
+    "summary": "Put the pages of a PDF in a new order."
+  },
+  {
+    "slug": "split-pdf-every-n-pages",
+    "name": "Split PDF Every N Pages",
+    "action": "Split PDF",
+    "op": "split",
+    "format": "pdf",
+    "summary": "Cut a PDF into files of 10 pages each, or any number you choose."
+  },
+  {
+    "slug": "png-to-pdf",
+    "name": "PNG to PDF",
+    "action": "Create PDF",
+    "op": "jpg-to-pdf",
+    "format": "pdf",
+    "input": {
+      "accept": "image/png,.png",
+      "multiple": true
+    },
+    "summary": "Turn PNG screenshots and images into one PDF."
+  },
+  {
+    "slug": "exif-viewer-remover",
+    "name": "EXIF Viewer & Remover",
+    "action": "Remove metadata",
+    "op": "exif",
+    "format": "image",
+    "input": {
+      "accept": "image/*",
+      "multiple": true
+    },
+    "summary": "Inspect camera, date and GPS location tags, then strip all metadata."
+  },
+  {
+    "slug": "redact-image",
+    "name": "Redact Image",
+    "action": "Download redacted image",
+    "op": "redact-image",
+    "format": "image",
+    "input": {
+      "accept": "image/*"
+    },
+    "summary": "Black out or blur faces, text and sensitive areas permanently."
+  },
+  {
+    "slug": "document-scanner",
+    "name": "Document Scanner",
+    "action": "Download PDF",
+    "op": "doc-scanner",
+    "format": "pdf",
+    "summary": "Scan paper pages with your camera or photos, flatten corners, apply filters, and save as PDF."
+  },
+  {
+    "slug": "video-editor",
+    "name": "Video Editor",
+    "action": "Export video",
+    "op": "video-quick",
+    "format": "audio",
+    "input": {
+      "accept": "video/*,.mp4,.m4v,.mov,.webm,.mkv"
+    },
+    "preset": {
+      "mode": "trim"
+    },
+    "summary": "Trim, mute, boost volume, rotate, extract audio, or compress MP4 and WebM clips."
+  },
+  {
+    "slug": "compress-video",
+    "name": "Compress Video",
+    "action": "Compress video",
+    "op": "video-quick",
+    "format": "audio",
+    "input": {
+      "accept": "video/*,.mp4,.m4v,.mov,.webm,.mkv"
+    },
+    "preset": {
+      "mode": "compress"
+    },
+    "summary": "Shrink an MP4, MOV, or WebM video to fit 16 MB for WhatsApp or any target size."
+  },
+  {
+    "slug": "extract-audio-from-video",
+    "name": "Extract Audio from Video",
+    "action": "Extract audio",
+    "op": "video-quick",
+    "format": "audio",
+    "input": {
+      "accept": "video/*,.mp4,.m4v,.mov,.webm,.mkv"
+    },
+    "preset": {
+      "mode": "extract-audio"
+    },
+    "summary": "Pull the sound track out of an MP4, MOV, or WebM video as M4A, MP3, or WAV."
+  },
+  {
+    "slug": "merge-videos",
+    "name": "Merge Videos",
+    "action": "Merge & export",
+    "op": "video-merge",
+    "format": "audio",
+    "input": {
+      "accept": "video/*,.mp4,.m4v,.mov,.webm,.mkv",
+      "multiple": true
+    },
+    "preset": {
+      "aspect": "original"
+    },
+    "summary": "Join multiple MP4, MOV, or WebM clips, change speed, reverse playback, or resize to 9:16."
+  },
+  {
+    "slug": "video-for-reels",
+    "name": "Resize Video for Reels",
+    "action": "Export video",
+    "op": "video-merge",
+    "format": "audio",
+    "input": {
+      "accept": "video/*,.mp4,.m4v,.mov,.webm,.mkv",
+      "multiple": true
+    },
+    "preset": {
+      "aspect": "9:16"
+    },
+    "summary": "Reframe MP4, MOV, or WebM clips to 9:16 for Reels and Shorts or 1:1 square with crop or pad."
+  },
+  {
+    "slug": "add-text-to-video",
+    "name": "Add Text to Video",
+    "action": "Export video",
+    "op": "video-timeline",
+    "format": "audio",
+    "input": {
+      "accept": "video/*,.mp4,.m4v,.mov,.webm,.mkv"
+    },
+    "summary": "Add timed captions or titles, fade in and out, and mix background music into MP4 or WebM."
+  },
+  {
+    "slug": "add-music-to-video",
+    "name": "Add Music to Video",
+    "action": "Export video",
+    "op": "video-timeline",
+    "format": "audio",
+    "input": {
+      "accept": "video/*,.mp4,.m4v,.mov,.webm,.mkv"
+    },
+    "summary": "Mix background music into an MP4, MOV, or WebM video with per-track volume sliders and fades."
+  },
+  {
+    "slug": "video-filters-effects",
+    "name": "Video Filters & Effects",
+    "action": "Export video",
+    "op": "video-fx",
+    "format": "audio",
+    "input": {
+      "accept": "video/*,.mp4,.m4v,.mov,.webm,.mkv"
+    },
+    "summary": "Apply colour filters, transitions, stickers, picture-in-picture, voice-over, and voice effects."
+  },
+  {
+    "slug": "video-voiceover",
+    "name": "Video Voice-over & Changer",
+    "action": "Export video",
+    "op": "video-fx",
+    "format": "audio",
+    "input": {
+      "accept": "video/*,.mp4,.m4v,.mov,.webm,.mkv"
+    },
+    "summary": "Record or add a voice-over to MP4/WebM with built-in chipmunk, deep, robot, and echo voice effects."
+  },
+  {
+    "slug": "remove-word-metadata",
+    "name": "Remove Word Metadata",
+    "action": "Remove metadata",
+    "op": "office-clean",
+    "format": "word",
+    "summary": "Erase author, company and editor names from a .docx."
+  },
+  {
+    "slug": "extract-images-from-word",
+    "name": "Extract Images from Word",
+    "action": "Extract images",
+    "op": "office-images",
+    "format": "word",
+    "summary": "Save every picture in a .docx at original quality."
+  },
+  {
+    "slug": "compress-word",
+    "name": "Compress Word",
+    "action": "Compress Word",
+    "op": "office-compress",
+    "format": "word",
+    "summary": "Shrink a .docx by optimizing its pictures."
+  },
+  {
+    "slug": "remove-excel-metadata",
+    "name": "Remove Excel Metadata",
+    "action": "Remove metadata",
+    "op": "office-clean",
+    "format": "excel",
+    "summary": "Erase author, company and editor names from a .xlsx."
+  },
+  {
+    "slug": "extract-images-from-excel",
+    "name": "Extract Images from Excel",
+    "action": "Extract images",
+    "op": "office-images",
+    "format": "excel",
+    "summary": "Save every picture in a .xlsx at original quality."
+  },
+  {
+    "slug": "compress-excel",
+    "name": "Compress Excel",
+    "action": "Compress Excel",
+    "op": "office-compress",
+    "format": "excel",
+    "summary": "Shrink a .xlsx by optimizing its pictures."
+  },
+  {
+    "slug": "remove-powerpoint-metadata",
+    "name": "Remove PowerPoint Metadata",
+    "action": "Remove metadata",
+    "op": "office-clean",
+    "format": "powerpoint",
+    "summary": "Erase author, company and editor names from a .pptx."
+  },
+  {
+    "slug": "extract-images-from-powerpoint",
+    "name": "Extract Images from PowerPoint",
+    "action": "Extract images",
+    "op": "office-images",
+    "format": "powerpoint",
+    "summary": "Save every picture in a .pptx at original quality."
+  },
+  {
+    "slug": "compress-powerpoint",
+    "name": "Compress PowerPoint",
+    "action": "Compress PowerPoint",
+    "op": "office-compress",
+    "format": "powerpoint",
+    "summary": "Shrink a .pptx by optimizing its pictures."
+  }
+]

@@ -1,0 +1,75 @@
+.upload-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    max-width: 100%;
+    padding: 10px 22px;
+    border-radius: 12px;
+    background: #275deb;
+    box-shadow: 0 3px 7px #214fc527, inset 0 1px 0 #ffffff26;
+    color: white;
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 600;
+    text-align: center;
+    transition: background .15s, box-shadow .15s;
+}
+.upload-action svg { flex: none; }
+.upload-action:hover, .ant-upload-drag-hover .upload-action {
+    background: #194bd5;
+    box-shadow: 0 4px 10px #214fc538;
+}
+.upload-action:active { background: #153db0; }
+:focus-visible > .upload-action,
+.ant-upload-btn:focus-visible .upload-action,
+label:has(input:focus-visible) .upload-action {
+    outline: 3px solid #95b7ff;
+    outline-offset: 3px;
+}
+.file-drop.ant-upload-wrapper {
+    /* Dragger renders a span around a block. Give the frame a single box. */
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    padding: 10px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 20px #263e7010, 0 1px 4px #263e7012;
+}
+.file-drop.ant-upload-wrapper .ant-upload-drag {
+    border-radius: 12px;
+    border-color: #b4c6e4;
+    background: #f8faff;
+}
+.file-drop.ant-upload-wrapper .ant-upload-drag:is(:hover, :focus-within, .ant-upload-drag-hover) {
+    border-color: #275deb;
+    background: #f0f5ff;
+}
+.upload-prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 14px clamp(10px, 3vw, 32px);
+}
+.upload-gesture, .upload-keys { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.upload-gesture { flex-wrap: wrap; font-size: 14px; color: #475569; }
+.upload-keys { color: #64748b; font-size: 12px; gap: 4px; }
+.upload-keys kbd {
+    min-width: 22px;
+    padding: 1px 5px;
+    font: 600 12px/18px system-ui, sans-serif;
+    color: #41516c;
+    background: white;
+    border: 1px solid #d7dfeb;
+    box-shadow: 0 1px 0 #d7dfeb;
+    border-radius: 5px;
+}
+.upload-formats { color: #607089; font-size: 13px; line-height: 1.55; max-width: 42em; text-wrap: balance; }
+@media (hover: none) and (pointer: coarse) {
+    .upload-gesture { display: none; }
+}

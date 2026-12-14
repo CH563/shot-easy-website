@@ -54,35 +54,36 @@ const readDataWorkbook = async (file, XLSX) => {
     throw new Error(`Unsupported data file: ${file.name}`);
 };
 
-const firstSheetOf = (workbook, XLSX) => {
-    const sheetName = workbook.SheetNames[0];
-    if (!sheetName) throw new Error('The file has no data sheet.');
-    return workbook.Sheets[sheetName];
+const dataOutput = (name, body, target) => {
+    const blob = new Blob([body], { type: dataMimeByExtension[target] });
+    return { name, blob, type: blob.type, size: blob.size };
 };
 
-export const convertDataFile = async (file, target) => {
+export const convertDataFiles = async (file, target, allSheets = false) => {
     if (!['xlsx', 'csv', 'json'].includes(target)) {
         throw new Error(`Unsupported data target: ${target}`);
     }
     const XLSX = await loadXlsx();
     const workbook = await readDataWorkbook(file, XLSX);
-    const baseName = file.name.replace(/\.[^.]+$/, '') || 'converted';
+    const base = file.name.replace(/\.[^.]+$/, '') || 'converted';
     if (target === 'xlsx') {
         const bytes = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
-        const blob = new Blob([bytes], { type: dataMimeByExtension.xlsx });
-        return { name: `${baseName}.xlsx`, blob, type: dataMimeByExtension.xlsx, size: blob.size };
+        return [dataOutput(`${base}.xlsx`, bytes, target)];
     }
-    if (target === 'csv') {
-        const text = XLSX.write(workbook, { bookType: 'csv', type: 'string' });
-        const blob = new Blob([text], { type: dataMimeByExtension.csv });
-        return { name: `${baseName}.csv`, blob, type: dataMimeByExtension.csv, size: blob.size };
-    }
-    const sheet = firstSheetOf(workbook, XLSX);
-    const rows = XLSX.utils.sheet_to_json(sheet, { defval: null });
-    const text = JSON.stringify(rows, null, 2);
-    const blob = new Blob([text], { type: dataMimeByExtension.json });
-    return { name: `${baseName}.json`, blob, type: dataMimeByExtension.json, size: blob.size };
+
+    const names = allSheets ? workbook.SheetNames : workbook.SheetNames.slice(0, 1);
+    if (!names.length) throw new Error('The file has no data sheet.');
+    return names.map((name, index) => {
+        const sheet = workbook.Sheets[name];
+        const stem = names.length === 1 ? base : `${base}-${index + 1}-${name.replace(/[\\/:*?"<>|]/g, '_')}`;
+        const text = target === 'csv'
+            ? XLSX.utils.sheet_to_csv(sheet)
+            : JSON.stringify(XLSX.utils.sheet_to_json(sheet, { defval: null }), null, 2);
+        return dataOutput(`${stem}.${target}`, text, target);
+    });
 };
+
+export const convertDataFile = async (file, target) => (await convertDataFiles(file, target))[0];
 
 export const convertMarkdownFile = async (file) => {
     const { default: MarkdownIt } = await import('markdown-it');

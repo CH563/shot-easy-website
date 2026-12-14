@@ -1,8 +1,11 @@
 ---
+import { libraryCopy } from '@lib/toolCatalog';
 import { getRelativeLocaleUrl } from '@lib/localePaths';
 import { getLocale, getLang } from '@i18n/index';
 import { navigationCopy } from '@i18n/toolNavigation';
 import Logo from '@components/Logo.astro';
+import GitHubIcon from '@components/GitHubIcon.astro';
+import { SITE_IDENTITY } from '@lib/siteIdentity';
 import './navigation/header.css';
 
 const { locale } = Astro.params;
@@ -10,13 +13,14 @@ const lang = getLocale(locale);
 const l = getLang(locale);
 const nav = { ...getLang('en').nav, ...l.nav };
 const copy = navigationCopy[lang] ?? navigationCopy.en;
+const library = libraryCopy(lang);
 const current = Astro.url.pathname.toLowerCase();
 const item = (path: string, key: string) => {
     const href = getRelativeLocaleUrl(lang, path);
     const label = nav[key] ?? { name: 'OCR', title: 'OCR & Editable PDF' };
     return {
         key, href, active: href.toLowerCase() === current,
-        name: copy.names?.[key] ?? label.name,
+        name: key === 'pdfTools' ? library.categories.pdf : copy.names?.[key] ?? label.name,
         description: copy.descriptions?.[key] ?? label.title,
         keywords: [label.name, label.title, navigationCopy.en.names?.[key], path].join(' ')
     };
@@ -53,7 +57,7 @@ const navGroups = [
 const activeGroup = navGroups.find(group => group.items.some(tool => tool.active))?.id ?? 'images';
 ---
 
-<header class="tool-nav">
+<header class="tool-nav" data-lang={lang}>
     <nav aria-label="ShotEasy">
         <a class="brand" href={editor.href} data-google-vignette="false"><Logo height={36} width={36} />ShotEasy</a>
         <button class="search-trigger mobile" aria-label={copy.search} type="button">
@@ -65,12 +69,15 @@ const activeGroup = navGroups.find(group => group.items.some(tool => tool.active
                     <rect x=".8" y=".8" width="6.1" height="6.1" rx="1.6" /><rect x="11" y=".8" width="6.1" height="6.1" rx="1.6" />
                     <rect x=".8" y="11" width="6.1" height="6.1" rx="1.6" /><rect x="11" y="11" width="6.1" height="6.1" rx="1.6" />
                 </svg>
-                {copy.all}<span class="chevron"></span>
+                <span class="directory-label">{copy.all}</span><span class="chevron"></span>
             </summary>
             <div class="nav-panel tool-menu">
                 <button class="search-trigger mobile" type="button">
                     <span class="lens" aria-hidden="true"></span>{copy.search}
                 </button>
+                <a class="library-link" href={getRelativeLocaleUrl(lang, '/tools')} data-google-vignette="false">
+                    {library.title}<span aria-hidden="true">→</span>
+                </a>
                 {navGroups.map(group => (
                     <section aria-labelledby={'heading-' + group.id}>
                         <h2>
@@ -119,10 +126,19 @@ const activeGroup = navGroups.find(group => group.items.some(tool => tool.active
                 </div>
             </div>
         </div>
+        <a class="github-stars" href={SITE_IDENTITY.repository} target="_blank" rel="noopener noreferrer"
+            aria-label="ShotEasy on GitHub" title="ShotEasy on GitHub" data-google-vignette="false">
+            <GitHubIcon />
+            <span class="star-count" aria-hidden="true"></span>
+        </a>
         <div class="nav-shade" aria-hidden="true"></div>
     </nav>
 </header>
 
 <script>
     import './navigation/header';
+    import { showGitHubStars } from './navigation/githubStars';
+
+    const githubLink = document.querySelector<HTMLAnchorElement>('.tool-nav .github-stars');
+    if (githubLink) showGitHubStars(githubLink);
 </script>

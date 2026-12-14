@@ -1,3 +1,5 @@
+import { UploadAction } from './UploadAction';
+import usePaste from '@lib/usePaste';
 import React, { useEffect, useRef, useState } from 'react';
 
 // Birthday card + invitation card maker (kind: 'birthday' | 'invitation').
@@ -440,6 +442,8 @@ export default function CelebrationCard({ ui, kind }) {
         } catch { setError(t.errorNotImage || 'Only image files are supported.'); }
     };
 
+    usePaste(addFile);
+
     const download = () => {
         const canvas = document.createElement('canvas');
         renderTo(canvas, 1);
@@ -493,8 +497,9 @@ export default function CelebrationCard({ ui, kind }) {
                         onDragOver={(e) => e.preventDefault()}
                         onDrop={(e) => { e.preventDefault(); addFile(e.dataTransfer.files[0]); }}
                     >
-                        <input type="file" accept="image/*" className="hidden" onChange={(e) => addFile(e.target.files[0])} />
-                        <span className="font-semibold text-slate-700">{t.addPhoto}</span>
+                        <input type="file" accept="image/*" className="sr-only" onChange={(e) => addFile(e.target.files[0])} />
+                        <UploadAction kind="image" />
+                        <span className="mt-2 block text-sm text-slate-700">{t.addPhoto}</span>
                         <span className="block text-xs text-slate-500">{t.addPhotoDesc}</span>
                     </label>
                     {error && <p className="text-sm text-red-600">{error}</p>}

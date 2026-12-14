@@ -1,9 +1,10 @@
+import usePaste from '@lib/usePaste';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Radio, Spin, Upload, message } from 'antd';
 import { Icon } from './Icons';
 import { cn, formatSize, toDownloadFile } from '@lib/utils';
 
-const { Dragger } = Upload;
+import { UploadDragger } from './UploadDragger';
 
 const pdfCMapUrls = import.meta.glob('/node_modules/pdfjs-dist/cmaps/*.bcmap', { query: '?url', import: 'default', eager: true });
 const pdfStandardFontUrls = import.meta.glob('/node_modules/pdfjs-dist/standard_fonts/*.{pfb,ttf}', { query: '?url', import: 'default', eager: true });
@@ -906,6 +907,9 @@ export default function ViewerTool({ copy = {} }) {
         return false;
     };
 
+    usePaste(source ? null : addFile, file => file.type.startsWith('image/') ||
+        accept.split(',').some(ext => file.name.toLowerCase().endsWith(ext)));
+
     const clearFile = () => {
         archive?.reader?.close?.();
         setSource(null);
@@ -933,20 +937,13 @@ export default function ViewerTool({ copy = {} }) {
         <div>
             {contextHolder}
             {!source && (
-                <Dragger
+                <UploadDragger
+                    kind="file"
                     accept={accept}
                     beforeUpload={addFile}
-                    showUploadList={false}
                     rootClassName="viewer-drop"
-                >
-                    <div className="flex flex-col items-center px-4 py-6">
-                        <span className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-blue-50 text-blue-600">
-                            <Icon name="FileUp" size={29} aria-hidden="true" />
-                        </span>
-                        <p className="text-base font-semibold text-slate-800 sm:text-lg">{copy.emptyTitle || 'Click or drag a document, PDF, CSV, ZIP, or RAR file here'}</p>
-                        <p className="mt-2 text-sm leading-6 text-slate-500">{copy.emptyHint || 'DOCX / XLSX / PPTX / CSV / PDF / ZIP / RAR'}</p>
-                    </div>
-                </Dragger>
+                    desc={copy.emptyHint || 'DOCX / XLSX / PPTX / CSV / PDF / ZIP / RAR'}
+                />
             )}
             {source && (
                 <div className={cn(

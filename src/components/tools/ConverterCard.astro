@@ -1,0 +1,23 @@
+---
+import './library.css';
+import ConverterIcon from './ConverterIcon.astro';
+
+interface Props {
+    href: string;
+    label: string;
+    mode?: { value: string; group: string };
+}
+
+const { href, label, mode } = Astro.props;
+const category = mode?.group === 'data' ? 'office' : mode?.group ?? 'convert';
+---
+<li class="tool-group" data-category={category}>
+    <a class="library-card" href={href} data-google-vignette="false">
+        <ConverterIcon mode={mode?.value} />
+        <strong>{label}</strong>
+    </a>
+</li>
+<style>
+    li.tool-group { margin: 0; }
+    .library-card { height: 100%; }
+</style>

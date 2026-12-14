@@ -144,7 +144,13 @@ const related = formats.filter(format => format.slug !== alias);
     .viewer-intro h1 { font-size: clamp(28px, 3vw, 38px); line-height: 1.18; letter-spacing: -.03em; font-weight: 750; }
     .viewer-intro p { margin-top: 12px; font-size: 15px; line-height: 1.6; color: #55647c; }
     #file-viewer { min-height: 244px; margin-bottom: 30px; }
+    #file-viewer :global(.viewer-drop.ant-upload-wrapper) {
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+    }
     #file-viewer :global(.viewer-drop .ant-upload-drag) {
+        display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
         min-height: 244px; border-radius: 20px; border-color: #afc4ed; background: linear-gradient(120deg,#f2f7ff,#fff 50%,#f6f3ff);
     }
     #file-viewer :global(.viewer-drop .ant-upload-drag:is(:hover, :focus-within, .ant-upload-drag-hover)) {

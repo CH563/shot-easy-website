@@ -1,0 +1,12 @@
+---
+import ToolPage from '@components/tools/ToolPage.astro';
+import { workspaces, workspaceLocales } from '@lib/toolRegistry';
+
+const { slug, locale } = Astro.params;
+if (!workspaces.some(tool => tool.slug === slug)) {
+    const page = await Astro.rewrite('/404/');
+    return new Response(page.body, { status: 404, headers: page.headers });
+}
+if (!workspaceLocales.includes(locale!)) return Astro.redirect('/tools/' + slug + '/', 302);
+---
+<ToolPage />

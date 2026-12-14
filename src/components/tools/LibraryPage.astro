@@ -1,0 +1,15 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import Library from './Library.astro';
+import { libraryCopy } from '@lib/toolCatalog';
+const copy = libraryCopy(Astro.params.locale || 'en');
+---
+<Layout title={copy.title + ' | ShotEasy'} description={Object.values(copy.categories).join(' · ') + ' | ShotEasy'}>
+    <main class="library-page">
+        <Header />
+        <article class="library-body"><Library /></article>
+        <Footer />
+    </main>
+</Layout>

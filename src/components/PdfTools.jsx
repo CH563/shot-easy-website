@@ -1,3 +1,4 @@
+import { useFilePaste } from '@lib/usePaste';
 import React, { useState } from 'react';
 import { Button, Tabs, message } from 'antd';
 import { UpOutlined, DownOutlined, DeleteOutlined, DownloadOutlined, FilePdfOutlined } from '@ant-design/icons';
@@ -11,20 +12,21 @@ const downloadPdfBytes = (bytes, name) => {
     setTimeout(() => URL.revokeObjectURL(url), 10000);
 };
 
-export default function PdfTools({ ui }) {
+export default function PdfTools({ ui, levels }) {
     const [messageApi, contextHolder] = message.useMessage();
-    const [mode, setMode] = useState('merge');
+    const [mode, setMode] = useState(() => new URLSearchParams(location.search).get('mode') === 'compress' ? 'compress' : 'merge');
     const [mergeFiles, setMergeFiles] = useState([]);
     const [merging, setMerging] = useState(false);
     const [mergedResult, setMergedResult] = useState(null);
     const [compressFile, setCompressFile] = useState(null);
+    const [level, setLevel] = useState('original');
     const [compressing, setCompressing] = useState(false);
     const [compressedResult, setCompressedResult] = useState(null);
 
     const addMergeFiles = async (file) => {
         if (!isPdfFile(file)) {
             messageApi.error(ui.errorNotPdf);
-            return Promise.reject();
+            return false;
         }
         try {
             const info = await loadPdfInfo(file);
@@ -33,13 +35,13 @@ export default function PdfTools({ ui }) {
         } catch (error) {
             messageApi.error(describeLoadError(error, ui));
         }
-        return Promise.reject();
+        return false;
     };
 
     const addCompressFile = async (file) => {
         if (!isPdfFile(file)) {
             messageApi.error(ui.errorNotPdf);
-            return Promise.reject();
+            return false;
         }
         try {
             const info = await loadPdfInfo(file);
@@ -48,8 +50,14 @@ export default function PdfTools({ ui }) {
         } catch (error) {
             messageApi.error(describeLoadError(error, ui));
         }
-        return Promise.reject();
+        return false;
     };
+
+    useFilePaste(merging || compressing ? null : async files => {
+        if (mode === 'merge') {
+            for (const file of files) await addMergeFiles(file);
+        } else await addCompressFile(files[0]);
+    }, isPdfFile);
 
     const moveFile = (index, direction) => {
         setMergeFiles((prev) => {
@@ -90,8 +98,13 @@ export default function PdfTools({ ui }) {
         }
         setCompressing(true);
         try {
-            const result = await compressPdfBytes(compressFile.bytes);
-            setCompressedResult(result);
+            if (level === 'original') {
+                setCompressedResult(await compressPdfBytes(compressFile.bytes));
+            } else {
+                const { compressPdf } = await import('../vendor/fizzdoc/engine/compress');
+                const { blob } = await compressPdf(compressFile.file, { level });
+                setCompressedResult({ bytes: blob, size: blob.size });
+            }
         } catch (error) {
             messageApi.error(ui.errorCompress);
         } finally {
@@ -105,9 +118,9 @@ export default function PdfTools({ ui }) {
                 accept=".pdf,application/pdf"
                 multiple
                 beforeUpload={addMergeFiles}
-                title={ui.addFilesTitle}
+                disabled={merging}
+                kind="files"
                 desc={ui.addFilesDesc}
-                pasteHint=""
             />
             {mergeFiles.length > 0 && (
                 <div className="rounded-md bg-white shadow-md overflow-hidden">
@@ -151,9 +164,9 @@ export default function PdfTools({ ui }) {
             <UploadDragger
                 accept=".pdf,application/pdf"
                 beforeUpload={addCompressFile}
-                title={ui.addOneTitle}
+                disabled={compressing}
+                kind="file"
                 desc={ui.addOneDesc}
-                pasteHint=""
             />
             {compressFile && (
                 <div className="rounded-md bg-white shadow-md px-4 py-3 flex items-center gap-3">
@@ -164,6 +177,15 @@ export default function PdfTools({ ui }) {
                     </div>
                 </div>
             )}
+            <label className="grid gap-2 text-sm font-medium text-slate-700">
+                {levels.label}
+                <select className="min-w-0 w-full max-w-md p-3 bg-white border border-slate-300 rounded-lg"
+                    value={level} disabled={compressing}
+                    onChange={event => { setLevel(event.target.value); setCompressedResult(null); }}>
+                    {['original', 'low', 'medium', 'high', 'extreme'].map(key =>
+                        <option key={key} value={key}>{levels[key]}</option>)}
+                </select>
+            </label>
             <div className="flex flex-wrap gap-2">
                 <Button type="primary" size="large" loading={compressing} disabled={!compressFile} onClick={compressPdf}>{compressing ? ui.compressing : ui.compressButton}</Button>
             </div>
@@ -187,7 +209,13 @@ export default function PdfTools({ ui }) {
             {contextHolder}
             <Tabs
                 activeKey={mode}
-                onChange={(key) => setMode(key)}
+                onChange={key => {
+                    const url = new URL(location.href);
+                    if (key === 'compress') url.searchParams.set('mode', key);
+                    else url.searchParams.delete('mode');
+                    history.replaceState(history.state, '', url);
+                    setMode(key);
+                }}
                 size="large"
                 className="px-4 pt-2"
                 items={[

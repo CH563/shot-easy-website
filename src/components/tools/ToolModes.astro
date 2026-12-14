@@ -1,0 +1,26 @@
+---
+import Workspace from './Workspace.astro';
+import { getLocale } from '@i18n/index';
+import { getCatalog } from '@lib/toolCatalog';
+interface Props { slug: string; mode: string }
+const { slug, mode } = Astro.props;
+const lang = getLocale(Astro.params.locale);
+const advanced = Astro.url.searchParams.get('mode') === mode;
+const { t } = getCatalog(lang);
+const labels: Record<string, string[]> = {
+    target: [lang === 'zh-CN' ? '批量压缩' : t('ws.quality'), '20 / 50 / 100 KB'],
+    design: [lang === 'zh-CN' ? '基础' : 'QR', 'Wi-Fi · UPI · WhatsApp · vCard'],
+    image: [lang === 'zh-CN' ? '可编辑 PDF' : 'PDF · OCR', lang === 'zh-CN' ? '图片取词（英文）' : 'Image → Text (EN)'],
+    barcode: [lang === 'zh-CN' ? '二维码' : 'QR', lang === 'zh-CN' ? '条形码与批量扫描' : 'Barcodes · CSV'],
+};
+---
+<div class="flex flex-wrap items-center justify-center gap-1 mx-auto my-4 p-1 bg-slate-100 w-fit rounded-xl">
+    {labels[mode].map((label, i) => (
+        <a href={Astro.url.pathname + (i ? '?mode=' + mode : '')}
+            data-google-vignette="false" aria-current={advanced === !!i ? 'page' : undefined}
+            class:list={['rounded-lg px-4 py-2.5 text-center text-sm font-semibold', advanced === !!i ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-blue-700']}>
+            {label}
+        </a>
+    ))}
+</div>
+{advanced ? <Workspace slug={slug} /> : <slot />}

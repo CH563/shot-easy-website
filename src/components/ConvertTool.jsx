@@ -1,3 +1,4 @@
+import { useFilePaste } from '@lib/usePaste';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, InputNumber, Select, Tooltip, Upload, message } from 'antd';
 import JSZip from 'jszip';
@@ -6,7 +7,7 @@ import { UploadDragger } from './UploadDragger';
 import { FormatTag } from './FormatTag';
 import { cn, toDownloadFile } from '@lib/utils';
 import { convertImageFile, extensionForMime, formatBytes, imageExtensions, imageInputTypes, loadAnyImageFile, mimeForImageExtension, pngBlobToIcoBlob, replaceExtension } from '@lib/imageConvert';
-import { convertDataFile, convertMarkdownFile, dataInputTypes, getFileExtension } from '@lib/dataConvert';
+import { convertDataFiles, convertMarkdownFile, dataInputTypes, getFileExtension } from '@lib/dataConvert';
 import { createImagesPdfBlob, renderPdfPages } from '@lib/pdfConvert';
 
 const modes = [
@@ -97,7 +98,7 @@ const getAllFilesFromHandle = async (handle) => {
         return [await handle.getFile()];
     }
 
-    if (handle.kind === 'directory') {
+    if (handle?.kind === 'directory') {
         const files = [];
         for await (const item of handle.values()) {
             files.push(...await getAllFilesFromHandle(item));
@@ -205,7 +206,11 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
     const itemsRef = useRef([]);
     const uploadQueueRef = useRef({ files: [], timer: null });
     const [items, setItems] = useState([]);
-    const [mode, setMode] = useState(modes.some((item) => item.value === defaultMode) ? defaultMode : 'image-to-webp');
+    const [mode, setMode] = useState(() => {
+        const requested = new URLSearchParams(location.search).get('mode') || defaultMode;
+        return modes.some(item => item.value === requested) ? requested : defaultMode;
+    });
+    const [allSheets, setAllSheets] = useState(false);
     const [quality, setQuality] = useState(92);
     const [pdfScale, setPdfScale] = useState(2);
     const [icoSize, setIcoSize] = useState(256);
@@ -322,6 +327,8 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
         }
     };
 
+    useFilePaste(loading ? null : addFiles, isAcceptedFile);
+
     const flushUploadQueue = async () => {
         const files = uploadQueueRef.current.files;
         uploadQueueRef.current = { files: [], timer: null };
@@ -366,7 +373,7 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
                 const item = event.dataTransfer.items[i];
                 if (typeof item.getAsFileSystemHandle === 'function') {
                     const handle = await item.getAsFileSystemHandle();
-                    if (handle.kind === 'directory') {
+                    if (handle?.kind === 'directory') {
                         files.push(...await getAllFilesFromHandle(handle));
                     }
                     continue;
@@ -415,8 +422,8 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
         }
 
         if (selectedMode.kind === 'data') {
-            const output = await convertDataFile(item.file, selectedMode.target);
-            return { ...item, status: 'done', outputs: [outputWithUrl(output, output.name)] };
+            const data = await convertDataFiles(item.file, selectedMode.target, allSheets);
+            return { ...item, status: 'done', outputs: data.map(output => outputWithUrl(output, output.name)) };
         }
 
         if (selectedMode.kind === 'text') {
@@ -609,7 +616,7 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
             downloadOutput(item.outputs[0]);
             return;
         }
-        await zipOutputs(item.outputs, `${item.name.replace(/\.[^.]+$/, '') || 'converted'}-pages.zip`);
+        await zipOutputs(item.outputs, `${item.name.replace(/\.[^.]+$/, '') || 'converted'}-${item.type === 'application/pdf' ? 'pages' : 'sheets'}.zip`);
         messageApi.success('Download Success!');
     };
 
@@ -697,6 +704,7 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
     ) : (
         <div className="flex w-full justify-center py-4">
             <UploadDragger
+                kind="files"
                 beforeUpload={beforeUpload}
                 multiple={true}
                 onDrop={onDrop}
@@ -748,6 +756,15 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
                         <label className="shrink-0 font-semibold">{copy.convert || 'Convert'}:</label>
                         <Select className="min-w-0 flex-1 min-[1300px]:w-44 min-[1300px]:flex-none" size="small" value={mode} options={modeOptions} onChange={handleModeChange} disabled={loading} />
                     </div>
+                    {mode.startsWith('xlsx-to-') && (
+                        <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 font-semibold">
+                            <input type="checkbox" checked={allSheets} disabled={loading}
+                                onChange={event => { invalidateOutputs(); setAllSheets(event.target.checked); }} />
+                            {({ zh: '导出全部工作表（含隐藏表）', ru: 'Все листы, включая скрытые',
+                                uk: 'Усі аркуші, включно з прихованими', fr: 'Toutes les feuilles, y compris masquées' })
+                                [document.documentElement.lang.split('-')[0]] || 'All sheets, including hidden sheets'}
+                        </label>
+                    )}
                     {showsQuality && (
                         <div className="flex min-w-0 w-full gap-2 items-center min-[1300px]:w-auto">
                             <label className="shrink-0 font-semibold">{copy.quality || 'Quality'}:</label>

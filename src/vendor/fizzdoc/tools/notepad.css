@@ -1,0 +1,265 @@
+/* Notepad: the note list, a formatting bar, then the text and its preview (side by side on wide screens). */
+.np {
+  display: grid;
+  /* minmax(0, …): a wide table or diagram scrolls in its box instead of widening the page */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.np-top,
+.np-bar,
+.np-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.np-bar {
+  justify-content: space-between;
+}
+.np-notes {
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.np-format,
+.np-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.np-tool,
+.np-view {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.np-tool:nth-child(2) {
+  font-style: italic;
+}
+.np-tool:nth-child(3) {
+  text-decoration: line-through;
+}
+.np-tool svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: auto;
+}
+.np-tool:hover,
+.np-view:hover {
+  border-color: var(--faint);
+}
+.np-view {
+  font-weight: 600;
+}
+.np-view[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.np-panes {
+  position: relative; /* the block menu is placed inside it */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  height: max(360px, 70vh);
+}
+.np[data-view='page'] .np-panes {
+  height: auto;
+  min-height: max(360px, 70vh);
+}
+.np[data-view='split'] .np-panes {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.np:not([data-view='page']) .np-page,
+.np[data-view='page'] .np-text,
+.np:not([data-view='split']) .np-preview {
+  display: none;
+}
+.np-text,
+.np-preview {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+}
+.np-text {
+  padding: 14px 16px;
+  background: var(--surface);
+  color: var(--text);
+  font: 0.95rem/1.6 ui-monospace, Consolas, Menlo, monospace;
+  resize: none;
+}
+.np-text:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+/* The preview is a page as it will print: white, like paper, in both themes. */
+.np-preview {
+  background: #fff;
+}
+.np-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.np-status.np-error {
+  color: var(--danger);
+}
+@media (max-width: 899px) {
+  .np[data-view='split'] .np-panes {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+  }
+}
+
+/* Page view: the note as a flowing document in the site's own colours. */
+.np-page {
+  min-height: inherit;
+  padding: 24px clamp(16px, 5vw, 56px);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.np-page:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.np-page > :first-child {
+  margin-top: 0;
+}
+.np-page.np-empty::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  color: var(--faint);
+  pointer-events: none;
+}
+.np-page h1 {
+  font-size: 1.9rem;
+  line-height: 1.25;
+  margin: 0.6em 0 0.3em;
+}
+.np-page h2 {
+  font-size: 1.45rem;
+  margin: 0.8em 0 0.3em;
+}
+.np-page h3 {
+  font-size: 1.15rem;
+  margin: 0.8em 0 0.3em;
+}
+.np-page p,
+.np-page ul,
+.np-page ol,
+.np-page blockquote,
+.np-page pre,
+.np-page table {
+  margin: 0.5em 0;
+}
+.np-page ul,
+.np-page ol {
+  padding-left: 1.5em;
+}
+.np-page li:has(> input[type='checkbox']) {
+  list-style: none;
+  margin-left: -1.4em;
+}
+.np-page input[type='checkbox'] {
+  margin: 0 0.4em 0 0;
+  accent-color: var(--accent);
+}
+.np-page blockquote {
+  padding: 0.1em 1em;
+  border-left: 3px solid var(--line-strong);
+  color: var(--muted);
+}
+.np-page code {
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: var(--surface-2);
+  font: 0.9em ui-monospace, Consolas, Menlo, monospace;
+}
+.np-page pre {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  white-space: pre-wrap;
+}
+.np-page pre code {
+  padding: 0;
+  background: none;
+}
+.np-page table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.np-page th,
+.np-page td {
+  min-width: 80px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  text-align: left;
+}
+.np-page hr {
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  margin: 1.2em 0;
+}
+.np-page a {
+  color: var(--accent);
+}
+.np-page img {
+  max-width: 100%;
+}
+/* Diagrams are drawn on white, as they print. */
+.np-figure {
+  margin: 0.5em 0;
+  padding: 8px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #fff;
+  user-select: none;
+}
+.np-menu {
+  position: absolute;
+  z-index: 5;
+  min-width: 200px;
+  max-height: 300px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+.np-menu li {
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.np-menu li[aria-selected='true'],
+.np-menu li:hover {
+  background: var(--surface-2);
+}

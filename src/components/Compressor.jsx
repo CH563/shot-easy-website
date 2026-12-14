@@ -1,3 +1,4 @@
+import { useFilePaste } from '@lib/usePaste';
 import React, { useState } from 'react';
 import { Spin, Button, message, Upload, Tooltip } from 'antd';
 import { observer } from 'mobx-react-lite';
@@ -18,6 +19,7 @@ const Compressor = observer(() => {
     const disabled = compressorState.hasTaskRunning();
 
     useWorkerHandler();
+    useFilePaste(files => files.forEach(file => createImage(file)));
 
     const beforeUpload = async (file) => {
         createImage(file);

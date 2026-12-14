@@ -1,0 +1,121 @@
+/* FizzDrop: one centred column, big QR codes, a list of what went each way. */
+.drop-stage {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+.drop-beta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.drop-pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.drop-lede {
+  margin: 0;
+  color: var(--muted);
+}
+.drop-step {
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+.drop-qr {
+  width: min(320px, 80vw);
+  height: auto;
+  image-rendering: pixelated;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.drop-camera {
+  width: min(420px, 90vw);
+  border-radius: 12px;
+  background: #000;
+}
+.drop-code,
+.drop-paste {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+.drop-code-text {
+  flex: 1;
+  overflow: hidden;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--faint);
+  font: 0.75rem/1.4 ui-monospace, monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.drop-paste input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.drop-linked {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.drop-safety {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+}
+.drop-text {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+.drop-list {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.drop-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.drop-name {
+  flex: 1 1 200px;
+  overflow-wrap: anywhere;
+}
+.drop-item progress {
+  flex: 1 1 100%;
+  height: 6px;
+}
+.drop-item.done progress {
+  display: none;
+}

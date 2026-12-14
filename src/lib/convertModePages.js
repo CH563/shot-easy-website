@@ -30,14 +30,14 @@ export const convertModes = [
 export const convertModePages = {
     'image-to-webp': {
         en: {
-            title: 'Convert Images to WebP Online Free | ShotEasy',
-            description: 'Convert JPG, PNG, GIF, BMP, AVIF, SVG, TIFF, HEIC and ICO images to WebP online, free, in your browser. Smaller files, same quality, nothing uploaded.',
-            keywords: 'convert image to webp, jpg to webp, png to webp, gif to webp, heic to webp, image to webp online, webp converter',
-            h1: 'Convert Images to WebP',
-            eyebrow: 'Image to WebP converter',
+            title: 'Image to WebP Converter for JPG, PNG and HEIC | ShotEasy',
+            description: 'Convert JPG, PNG or HEIC files to WebP in your browser. Choose a quality setting, compare file sizes and download the results together. No upload required.',
+            keywords: 'image to WebP, JPG to WebP, PNG to WebP, HEIC to WebP',
+            h1: 'Image to WebP Converter',
+            eyebrow: 'Batch image conversion',
             intro: [
-                'WebP makes images much smaller than JPG or PNG at the same visible quality — often 25–35% smaller — so pages load faster and use less storage.',
-                'Drop in JPG, PNG, GIF, BMP, AVIF, SVG, TIFF, HEIC or ICO files and download WebP versions. Everything runs in your browser; your files are never uploaded.',
+                'Add photos or graphics and choose a quality level.',
+                'Compare file sizes before downloading the WebP files.',
             ],
             sections: [
                 {
@@ -65,11 +65,11 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Is converting to WebP free?',
-                    answer: 'Yes. Conversion is free, unlimited, and runs entirely in your browser — no signup, no upload.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'Will WebP keep my image quality?',
-                    answer: 'At the default 92% quality, the difference from the original is usually invisible. Lower the quality slider for smaller files, or raise it toward 100% when every detail counts.',
+                    answer: 'WebP encoding can lose fine detail. Start at 92% quality, then compare the result with the original before choosing a smaller file.',
                 },
                 {
                     question: 'Can I convert HEIC photos to WebP?',
@@ -79,14 +79,14 @@ export const convertModePages = {
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать изображения в WebP онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте JPG, PNG, GIF, BMP, AVIF, SVG, TIFF, HEIC и ICO в WebP онлайн, бесплатно, в браузере. Меньше размер, то же качество, без загрузки на сервер.',
-            keywords: 'конвертировать изображение в webp, jpg в webp, png в webp, gif в webp, heic в webp, изображение в webp онлайн, конвертер webp',
-            h1: 'Конвертировать изображения в WebP',
-            eyebrow: 'Конвертер изображений в WebP',
+            title: 'Конвертер изображений в WebP онлайн | ShotEasy',
+            description: 'Преобразуйте JPG, PNG и HEIC в WebP прямо в браузере. Выберите качество, сравните размер файлов и скачайте результат одним архивом без отправки на сервер.',
+            keywords: 'конвертер в WebP, JPG в WebP, PNG в WebP, HEIC в WebP',
+            h1: 'Конвертер изображений в WebP',
+            eyebrow: 'Пакетная конвертация',
             intro: [
-                'WebP делает изображения заметно меньше, чем JPG или PNG, при том же видимом качестве — часто на 25–35% меньше, — поэтому страницы грузятся быстрее и занимают меньше места.',
-                'Перетащите JPG, PNG, GIF, BMP, AVIF, SVG, TIFF, HEIC или ICO и скачайте версии в WebP. Всё работает в браузере, файлы никуда не загружаются.',
+                'Добавьте фото или рисунки и выберите качество.',
+                'Сравните размеры файлов перед скачиванием.',
             ],
             sections: [
                 {
@@ -114,11 +114,11 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертация в WebP бесплатна?',
-                    answer: 'Да. Конвертация бесплатна, без ограничений, и выполняется полностью в браузере — без регистрации и загрузки.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Сохранится ли качество изображения в WebP?',
-                    answer: 'При качестве 92% по умолчанию разница с оригиналом обычно незаметна. Уменьшите качество для меньшего файла или поднимите к 100%, когда важна каждая деталь.',
+                    answer: 'При сжатии WebP мелкие детали могут потеряться. Начните с качества 92% и сравните результат с оригиналом.',
                 },
                 {
                     question: 'Можно ли конвертировать фото HEIC в WebP?',
@@ -128,14 +128,14 @@ export const convertModePages = {
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати зображення у WebP онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте JPG, PNG, GIF, BMP, AVIF, SVG, TIFF, HEIC і ICO у WebP онлайн, безкоштовно, у браузері. Менший розмір, та сама якість, без завантаження на сервер.',
-            keywords: 'конвертувати зображення у webp, jpg у webp, png у webp, gif у webp, heic у webp, зображення у webp онлайн, конвертер webp',
-            h1: 'Конвертувати зображення у WebP',
-            eyebrow: 'Конвертер зображень у WebP',
+            title: 'Конвертер зображень у WebP онлайн | ShotEasy',
+            description: 'Перетворюйте JPG, PNG та HEIC на WebP у браузері. Виберіть якість, порівняйте розміри файлів і завантажте їх одним архівом без передавання на сервер.',
+            keywords: 'конвертер у WebP, JPG у WebP, PNG у WebP, HEIC у WebP',
+            h1: 'Конвертер зображень у WebP',
+            eyebrow: 'Пакетна конвертація',
             intro: [
-                'WebP робить зображення значно меншими, ніж JPG або PNG, за тієї самої видимої якості — часто на 25–35% меншими, — тому сторінки завантажуються швидше і займають менше місця.',
-                'Перетягніть JPG, PNG, GIF, BMP, AVIF, SVG, TIFF, HEIC або ICO і завантажте версії у WebP. Усе працює в браузері, файли нікуди не завантажуються.'
+                'Додайте фото чи малюнки й виберіть якість.',
+                'Порівняйте розміри файлів перед завантаженням.',
             ],
             sections: [
                 {
@@ -163,11 +163,11 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертація у WebP безкоштовна?',
-                    answer: 'Так. Конвертація безкоштовна, без обмежень, і виконується повністю в браузері — без реєстрації та завантаження.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Чи збережеться якість зображення у WebP?',
-                    answer: 'За якості 92% за замовчуванням різниця з оригіналом зазвичай непомітна. Зменште якість для меншого файлу або підніміть до 100%, коли важлива кожна деталь.'
+                    answer: 'Стиснення WebP може призвести до втрати дрібних деталей. Почніть із якості 92% і порівняйте результат з оригіналом.'
                 },
                 {
                     question: 'Чи можна конвертувати фото HEIC у WebP?',
@@ -179,14 +179,14 @@ export const convertModePages = {
     },
     'image-to-jpg': {
         en: {
-            title: 'Convert Images to JPG Online Free | ShotEasy',
-            description: 'Convert PNG, WebP, GIF, BMP, AVIF, SVG, TIFF, HEIC and ICO images to JPG online, free, in your browser. Universal format, nothing uploaded.',
-            keywords: 'convert image to jpg, png to jpg, webp to jpg, heic to jpg, image to jpg online, jpg converter',
-            h1: 'Convert Images to JPG',
-            eyebrow: 'Image to JPG converter',
+            title: 'Image to JPG Converter for HEIC, PNG and WebP | ShotEasy',
+            description: 'Convert HEIC photos, PNGs and WebP images to JPG online. Set JPEG quality and save one or more files locally. Transparent areas get a white background.',
+            keywords: 'image to JPG, HEIC to JPG, PNG to JPG, WebP to JPG',
+            h1: 'Image to JPG Converter',
+            eyebrow: 'Batch image conversion',
             intro: [
-                'JPG is the most widely supported image format: every device, app and website opens it. Converting to JPG is the safe choice when a file has to work everywhere.',
-                'Convert PNG, WebP, GIF, BMP, AVIF, SVG, TIFF, HEIC or ICO to JPG in your browser — free, no upload, no signup.',
+                'Choose images and set the JPEG quality.',
+                'Transparent areas appear white in the JPG.',
             ],
             sections: [
                 {
@@ -214,7 +214,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Is converting to JPG free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'Why did my transparent PNG get a white background?',
@@ -228,14 +228,14 @@ export const convertModePages = {
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать изображения в JPG онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте PNG, WebP, GIF, BMP, AVIF, SVG, TIFF, HEIC и ICO в JPG онлайн, бесплатно, в браузере. Универсальный формат, без загрузки на сервер.',
-            keywords: 'конвертировать изображение в jpg, png в jpg, webp в jpg, heic в jpg, изображение в jpg онлайн, конвертер jpg',
-            h1: 'Конвертировать изображения в JPG',
-            eyebrow: 'Конвертер изображений в JPG',
+            title: 'Конвертер изображений в JPG онлайн | ShotEasy',
+            description: 'Конвертируйте фото HEIC, изображения PNG и WebP в JPG без загрузки на сервер. Настройте качество JPEG и сохраните файлы. Прозрачный фон станет белым.',
+            keywords: 'конвертер в JPG, HEIC в JPG, PNG в JPG, WebP в JPG',
+            h1: 'Конвертер изображений в JPG',
+            eyebrow: 'Пакетная конвертация',
             intro: [
-                'JPG — самый распространённый формат изображений: его открывает любое устройство, приложение и сайт. Конвертация в JPG — безопасный выбор, когда файл должен работать везде.',
-                'Конвертируйте PNG, WebP, GIF, BMP, AVIF, SVG, TIFF, HEIC или ICO в JPG в браузере — бесплатно, без загрузки и регистрации.',
+                'Выберите изображения и задайте качество JPEG.',
+                'Прозрачные области станут белыми.',
             ],
             sections: [
                 {
@@ -263,7 +263,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертация в JPG бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Почему у моего прозрачного PNG появился белый фон?',
@@ -277,14 +277,14 @@ export const convertModePages = {
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати зображення у JPG онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте PNG, WebP, GIF, BMP, AVIF, SVG, TIFF, HEIC і ICO у JPG онлайн, безкоштовно, у браузері. Універсальний формат, без завантаження на сервер.',
-            keywords: 'конвертувати зображення у jpg, png у jpg, webp у jpg, heic у jpg, зображення у jpg онлайн, конвертер jpg',
-            h1: 'Конвертувати зображення у JPG',
-            eyebrow: 'Конвертер зображень у JPG',
+            title: 'Конвертер зображень у JPG онлайн | ShotEasy',
+            description: 'Перетворіть фото HEIC, зображення PNG і WebP на JPG без передавання на сервер. Налаштуйте якість JPEG і збережіть файли. Прозоре тло стане білим.',
+            keywords: 'конвертер у JPG, HEIC у JPG, PNG у JPG, WebP у JPG',
+            h1: 'Конвертер зображень у JPG',
+            eyebrow: 'Пакетна конвертація',
             intro: [
-                'JPG — найпоширеніший формат зображень: його відкриває будь-який пристрій, програма та сайт. Конвертація у JPG — безпечний вибір, коли файл має працювати скрізь.',
-                'Конвертуйте PNG, WebP, GIF, BMP, AVIF, SVG, TIFF, HEIC або ICO у JPG у браузері — безкоштовно, без завантаження і реєстрації.'
+                'Виберіть зображення та якість JPEG.',
+                'Прозорі ділянки стануть білими.',
             ],
             sections: [
                 {
@@ -312,7 +312,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертація у JPG безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Чому в мого прозорого PNG з’явився білий фон?',
@@ -328,14 +328,14 @@ export const convertModePages = {
     },
     'image-to-png': {
         en: {
-            title: 'Convert Images to PNG Online Free | ShotEasy',
-            description: 'Convert JPG, WebP, GIF, BMP, AVIF, SVG, TIFF, HEIC and ICO images to PNG online, free, in your browser. Lossless quality with transparency.',
-            keywords: 'convert image to png, jpg to png, webp to png, heic to png, svg to png, image to png online, png converter',
-            h1: 'Convert Images to PNG',
-            eyebrow: 'Image to PNG converter',
+            title: 'Image to PNG Converter for Screenshots and Photos | ShotEasy',
+            description: 'Convert a screenshot, JPG, WebP or HEIC photo to PNG. Paste an image or choose files to convert in your browser. Keep transparent areas where present.',
+            keywords: 'image to PNG converter, screenshot to PNG, JPG to PNG, WebP to PNG',
+            h1: 'Image to PNG Converter',
+            eyebrow: 'Batch image conversion',
             intro: [
-                'PNG stores every pixel exactly, with full transparency — the right format for screenshots, logos, icons and any image with sharp edges or text.',
-                'Convert JPG, WebP, GIF, BMP, AVIF, SVG, TIFF, HEIC or ICO to PNG in your browser, free and without uploading anything.',
+                'Paste a screenshot or select photos to save as PNG.',
+                'Existing transparency stays intact.',
             ],
             sections: [
                 {
@@ -363,7 +363,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Is converting to PNG free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'Will converting a JPG to PNG improve its quality?',
@@ -377,14 +377,14 @@ export const convertModePages = {
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать изображения в PNG онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте JPG, WebP, GIF, BMP, AVIF, SVG, TIFF, HEIC и ICO в PNG онлайн, бесплатно, в браузере. Качество без потерь, с прозрачностью.',
-            keywords: 'конвертировать изображение в png, jpg в png, webp в png, heic в png, svg в png, изображение в png онлайн, конвертер png',
-            h1: 'Конвертировать изображения в PNG',
-            eyebrow: 'Конвертер изображений в PNG',
+            title: 'Конвертер изображений в PNG онлайн | ShotEasy',
+            description: 'Преобразуйте скриншот, JPG, WebP или фото HEIC в PNG в браузере. Вставьте снимок из буфера обмена или выберите файлы. Прозрачный фон сохранится.',
+            keywords: 'конвертер в PNG, скриншот в PNG, JPG в PNG, WebP в PNG',
+            h1: 'Конвертер изображений в PNG',
+            eyebrow: 'Пакетная конвертация',
             intro: [
-                'PNG хранит каждый пиксель точно, с полной прозрачностью, — правильный формат для скриншотов, логотипов, иконок и любых изображений с резкими краями или текстом.',
-                'Конвертируйте JPG, WebP, GIF, BMP, AVIF, SVG, TIFF, HEIC или ICO в PNG в браузере, бесплатно и без загрузки.',
+                'Вставьте скриншот или выберите фотографии.',
+                'Прозрачные области останутся прозрачными.',
             ],
             sections: [
                 {
@@ -412,7 +412,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертация в PNG бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Улучшит ли конвертация JPG в PNG качество?',
@@ -426,14 +426,14 @@ export const convertModePages = {
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати зображення у PNG онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте JPG, WebP, GIF, BMP, AVIF, SVG, TIFF, HEIC і ICO у PNG онлайн, безкоштовно, у браузері. Якість без втрат, із прозорістю.',
-            keywords: 'конвертувати зображення у png, jpg у png, webp у png, heic у png, svg у png, зображення у png онлайн, конвертер png',
-            h1: 'Конвертувати зображення у PNG',
-            eyebrow: 'Конвертер зображень у PNG',
+            title: 'Конвертер зображень у PNG онлайн | ShotEasy',
+            description: 'Перетворіть скриншот, JPG, WebP або фото HEIC на PNG у браузері. Вставте знімок з буфера обміну чи виберіть файли. Прозоре тло збережеться.',
+            keywords: 'конвертер у PNG, скриншот у PNG, JPG у PNG, WebP у PNG',
+            h1: 'Конвертер зображень у PNG',
+            eyebrow: 'Пакетна конвертація',
             intro: [
-                'PNG зберігає кожен піксель точно, з повною прозорістю, — правильний формат для скриншотів, логотипів, іконок та будь-яких зображень із різкими краями або текстом.',
-                'Конвертуйте JPG, WebP, GIF, BMP, AVIF, SVG, TIFF, HEIC або ICO у PNG у браузері, безкоштовно і без завантаження.'
+                'Вставте скриншот або виберіть фотографії.',
+                'Прозорі ділянки залишаться прозорими.',
             ],
             sections: [
                 {
@@ -461,7 +461,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертація у PNG безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Чи покращить конвертація JPG у PNG якість?',
@@ -477,14 +477,14 @@ export const convertModePages = {
     },
     'images-to-pdf': {
         en: {
-            title: 'Convert Images to PDF Online Free | ShotEasy',
-            description: 'Combine JPG, PNG, WebP, GIF, BMP, AVIF, SVG, TIFF, HEIC and ICO images into one PDF online, free, in your browser. One image per page, nothing uploaded.',
-            keywords: 'convert images to pdf, jpg to pdf, png to pdf, images to pdf online, combine images into pdf',
-            h1: 'Convert Images to PDF',
-            eyebrow: 'Images to PDF converter',
+            title: 'Images to PDF Converter – Combine JPG and PNG | ShotEasy',
+            description: 'Combine JPG, PNG and HEIC photos into one PDF with one image per page. Number the filenames to set the page order and create the PDF in your browser.',
+            keywords: 'images to PDF, JPG to PDF, PNG to PDF, combine images into one PDF',
+            h1: 'Combine Images into One PDF',
+            eyebrow: 'One PDF per batch',
             intro: [
-                'Turn a set of images into a single PDF: scanned pages, photos, receipts or screenshots, one image per page, in the order you choose.',
-                'Add images, arrange them, and download one PDF. Everything runs in your browser — nothing is uploaded.',
+                'Each picture becomes a page in the PDF.',
+                'Number your files 01, 02, 03 to set the order.',
             ],
             sections: [
                 {
@@ -505,18 +505,18 @@ export const convertModePages = {
                     title: 'How the conversion works',
                     body: [
                         'Each image is decoded in the browser (HEIC and TIFF included) and placed on its own PDF page at its original size.',
-                        'The PDF is assembled locally with pdf-lib. No file leaves your device, and the original images are not modified.',
+                        'The browser places each image on a white background and encodes it as JPEG inside the PDF. The original images stay unchanged.',
                     ],
                 },
             ],
             faq: [
                 {
                     question: 'Is converting images to PDF free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'Can I change the page order?',
-                    answer: 'Yes. Add the images in the order you want them, or reorder them in the tool before converting.',
+                    answer: 'Files added together are sorted by name. Number them 01, 02, 03 before adding them, or add one file at a time in the order you want.',
                 },
                 {
                     question: 'Will the PDF contain selectable text?',
@@ -526,14 +526,14 @@ export const convertModePages = {
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать изображения в PDF онлайн бесплатно | ShotEasy',
-            description: 'Объединяйте JPG, PNG, WebP, GIF, BMP, AVIF, SVG, TIFF, HEIC и ICO в один PDF онлайн, бесплатно, в браузере. Одно изображение на странице, без загрузки на сервер.',
-            keywords: 'конвертировать изображения в pdf, jpg в pdf, png в pdf, изображения в pdf онлайн, объединить изображения в pdf',
-            h1: 'Конвертировать изображения в PDF',
-            eyebrow: 'Конвертер изображений в PDF',
+            title: 'Изображения в PDF – объединить JPG и PNG | ShotEasy',
+            description: 'Объедините JPG, PNG и HEIC в один PDF в браузере. Каждое фото займёт отдельную страницу. Для нужного порядка пронумеруйте файлы перед добавлением.',
+            keywords: 'изображения в PDF, JPG в PDF, PNG в PDF, объединить фото в PDF',
+            h1: 'Объединить изображения в один PDF',
+            eyebrow: 'Один PDF из нескольких фото',
             intro: [
-                'Превратите набор изображений в один PDF: отсканированные страницы, фото, чеки или скриншоты — одно изображение на странице, в выбранном вами порядке.',
-                'Добавьте изображения, расставьте их и скачайте один PDF. Всё работает в браузере — ничего не загружается.',
+                'Каждое фото займёт отдельную страницу.',
+                'Пронумеруйте файлы 01, 02, 03 в нужном порядке.',
             ],
             sections: [
                 {
@@ -554,18 +554,18 @@ export const convertModePages = {
                     title: 'Как работает конвертация',
                     body: [
                         'Каждое изображение декодируется в браузере (включая HEIC и TIFF) и размещается на отдельной странице PDF в исходном размере.',
-                        'PDF собирается локально с помощью pdf-lib. Файлы не покидают ваше устройство, а исходные изображения не меняются.',
+                        'Браузер помещает изображения на белый фон и сохраняет их в PDF в формате JPEG. Исходные файлы остаются без изменений.',
                     ],
                 },
             ],
             faq: [
                 {
                     question: 'Конвертация изображений в PDF бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Можно ли изменить порядок страниц?',
-                    answer: 'Да. Добавляйте изображения в нужном порядке или меняйте их местами в инструменте перед конвертацией.',
+                    answer: 'Файлы из одной партии сортируются по имени. Пронумеруйте их перед добавлением или добавляйте по одному в нужном порядке.',
                 },
                 {
                     question: 'Будет ли в PDF выделяемый текст?',
@@ -575,14 +575,14 @@ export const convertModePages = {
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати зображення у PDF онлайн безкоштовно | ShotEasy',
-            description: 'Об’єднуйте JPG, PNG, WebP, GIF, BMP, AVIF, SVG, TIFF, HEIC і ICO в один PDF онлайн, безкоштовно, у браузері. Одне зображення на сторінці, без завантаження на сервер.',
-            keywords: 'конвертувати зображення у pdf, jpg у pdf, png у pdf, зображення у pdf онлайн, об’єднати зображення у pdf',
-            h1: 'Конвертувати зображення у PDF',
-            eyebrow: 'Конвертер зображень у PDF',
+            title: 'Зображення в PDF – об’єднати JPG і PNG | ShotEasy',
+            description: 'Зберіть JPG, PNG та HEIC в один PDF у браузері. Кожне фото займе окрему сторінку. Пронумеруйте файли перед додаванням, щоб задати порядок.',
+            keywords: 'зображення в PDF, JPG у PDF, PNG у PDF, об’єднати фото в PDF',
+            h1: 'Об’єднати зображення в один PDF',
+            eyebrow: 'Один PDF із кількох фото',
             intro: [
-                'Перетворіть набір зображень в один PDF: відскановані сторінки, фото, чеки або скриншоти — одне зображення на сторінці, в обраному вами порядку.',
-                'Додайте зображення, розставте їх і завантажте один PDF. Усе працює в браузері — нічого не завантажується.'
+                'Кожне фото займе окрему сторінку.',
+                'Пронумеруйте файли 01, 02, 03 у потрібному порядку.',
             ],
             sections: [
                 {
@@ -603,18 +603,18 @@ export const convertModePages = {
                     title: 'Як працює конвертація',
                     body: [
                         'Кожне зображення декодується в браузері (включно з HEIC і TIFF) і розміщується на окремій сторінці PDF у вихідному розмірі.',
-                        'PDF збирається локально за допомогою pdf-lib. Файли не покидають ваш пристрій, а вихідні зображення не змінюються.'
+                        'Браузер розміщує зображення на білому тлі та зберігає їх у PDF у форматі JPEG. Оригінали залишаються без змін.'
                     ]
                 }
             ],
             faq: [
                 {
                     question: 'Конвертація зображень у PDF безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Чи можна змінити порядок сторінок?',
-                    answer: 'Так. Додавайте зображення в потрібному порядку або міняйте їх місцями в інструменті перед конвертацією.'
+                    answer: 'Файли однієї партії сортуються за назвою. Пронумеруйте їх заздалегідь або додавайте по одному в потрібному порядку.'
                 },
                 {
                     question: 'Чи буде в PDF текст, що виділяється?',
@@ -626,14 +626,14 @@ export const convertModePages = {
     },
     'svg-to-png': {
         en: {
-            title: 'Convert SVG to PNG Online Free | ShotEasy',
-            description: 'Convert SVG vector files to PNG online, free, in your browser. Crisp raster images at the SVG’s own size, nothing uploaded.',
-            keywords: 'svg to png, convert svg to png, svg to png online, svg converter',
-            h1: 'Convert SVG to PNG',
-            eyebrow: 'SVG to PNG converter',
+            title: 'SVG to PNG Converter – Keep Transparency | ShotEasy',
+            description: 'Convert SVG to PNG for icons, logos and illustrations. Keep transparent areas and export at the SVG’s natural size, directly in your browser for free.',
+            keywords: 'SVG to PNG, SVG to PNG converter, transparent PNG, convert SVG logo to PNG',
+            h1: 'SVG to PNG Converter',
+            eyebrow: 'Vector graphics',
             intro: [
-                'SVG files are vectors: they scale to any size without losing sharpness, but many apps and websites need a raster image instead. Converting to PNG gives you a crisp bitmap at the SVG’s own size.',
-                'Drop in an SVG and download a PNG — free, in your browser, with nothing uploaded.',
+                'Choose SVG files to export at their natural size.',
+                'Transparent areas stay transparent in the PNG.',
             ],
             sections: [
                 {
@@ -661,7 +661,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Is converting SVG to PNG free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'What size will the PNG be?',
@@ -675,14 +675,14 @@ export const convertModePages = {
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать SVG в PNG онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте векторные файлы SVG в PNG онлайн, бесплатно, в браузере. Чёткие растровые изображения в исходном размере SVG, без загрузки на сервер.',
-            keywords: 'svg в png, конвертировать svg в png, svg в png онлайн, конвертер svg',
-            h1: 'Конвертировать SVG в PNG',
-            eyebrow: 'Конвертер SVG в PNG',
+            title: 'SVG в PNG онлайн с сохранением прозрачности | ShotEasy',
+            description: 'Преобразуйте SVG в PNG онлайн бесплатно. Сохраните прозрачность логотипов, значков и иллюстраций при экспорте в исходном размере без отправки на сервер.',
+            keywords: 'SVG в PNG, конвертер SVG в PNG, SVG в PNG с прозрачностью',
+            h1: 'Конвертер SVG в PNG',
+            eyebrow: 'Векторная графика',
             intro: [
-                'Файлы SVG — векторные: они масштабируются до любого размера без потери чёткости, но многим приложениям и сайтам нужно растровое изображение. Конвертация в PNG даёт чёткий растр в исходном размере SVG.',
-                'Перетащите SVG и скачайте PNG — бесплатно, в браузере, без загрузки.',
+                'Выберите SVG для экспорта в исходном размере.',
+                'Прозрачность сохранится в PNG.',
             ],
             sections: [
                 {
@@ -710,7 +710,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертация SVG в PNG бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Какого размера будет PNG?',
@@ -724,14 +724,14 @@ export const convertModePages = {
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати SVG у PNG онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте векторні файли SVG у PNG онлайн, безкоштовно, у браузері. Чіткі растрові зображення у вихідному розмірі SVG, без завантаження на сервер.',
-            keywords: 'svg у png, конвертувати svg у png, svg у png онлайн, конвертер svg',
-            h1: 'Конвертувати SVG у PNG',
-            eyebrow: 'Конвертер SVG у PNG',
+            title: 'SVG у PNG онлайн зі збереженням прозорості | ShotEasy',
+            description: 'Перетворіть SVG на PNG онлайн безкоштовно. Збережіть прозорість логотипів, значків та ілюстрацій під час експорту у вихідному розмірі без передавання на сервер.',
+            keywords: 'SVG у PNG, конвертер SVG у PNG, SVG у PNG з прозорістю',
+            h1: 'Конвертер SVG у PNG',
+            eyebrow: 'Векторна графіка',
             intro: [
-                'Файли SVG — векторні: вони масштабуються до будь-якого розміру без втрати чіткості, але багатьом програмам і сайтам потрібне растрове зображення. Конвертація у PNG дає чіткий растр у вихідному розмірі SVG.',
-                'Перетягніть SVG і завантажте PNG — безкоштовно, у браузері, без завантаження.'
+                'Виберіть SVG для експорту у вихідному розмірі.',
+                'Прозорість збережеться у PNG.',
             ],
             sections: [
                 {
@@ -759,7 +759,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертація SVG у PNG безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Якого розміру буде PNG?',
@@ -775,14 +775,14 @@ export const convertModePages = {
     },
     'svg-to-jpg': {
         en: {
-            title: 'Convert SVG to JPG Online Free | ShotEasy',
-            description: 'Convert SVG vector files to JPG online, free, in your browser. Universal format for logos and icons, nothing uploaded.',
-            keywords: 'svg to jpg, convert svg to jpg, svg to jpg online, svg converter',
-            h1: 'Convert SVG to JPG',
-            eyebrow: 'SVG to JPG converter',
+            title: 'SVG to JPG Converter – White Background | ShotEasy',
+            description: 'Turn SVG graphics into JPG images for forms, emails and slides. Choose JPEG quality and save each graphic with a white background in your browser.',
+            keywords: 'SVG to JPG, SVG to JPEG, SVG to JPG converter, SVG white background',
+            h1: 'SVG to JPG Converter',
+            eyebrow: 'Vector graphics',
             intro: [
-                'SVG files are vectors that stay sharp at any size, but many places only accept photos. Converting to JPG gives you a universal image that opens everywhere.',
-                'Drop in an SVG and download a JPG — free, in your browser, with nothing uploaded.',
+                'Choose a quality setting for your JPG files.',
+                'Transparent parts of the SVG turn white.',
             ],
             sections: [
                 {
@@ -810,7 +810,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Is converting SVG to JPG free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'What size will the JPG be?',
@@ -824,14 +824,14 @@ export const convertModePages = {
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать SVG в JPG онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте векторные файлы SVG в JPG онлайн, бесплатно, в браузере. Универсальный формат для логотипов и иконок, без загрузки на сервер.',
-            keywords: 'svg в jpg, конвертировать svg в jpg, svg в jpg онлайн, конвертер svg',
-            h1: 'Конвертировать SVG в JPG',
-            eyebrow: 'Конвертер SVG в JPG',
+            title: 'SVG в JPG онлайн на белом фоне | ShotEasy',
+            description: 'Преобразуйте SVG в JPG для анкет, писем и презентаций. Задайте качество JPEG, и браузер сохранит графику с белым фоном без загрузки на сервер.',
+            keywords: 'SVG в JPG, SVG в JPEG, конвертер SVG в JPG, SVG на белом фоне',
+            h1: 'Конвертер SVG в JPG',
+            eyebrow: 'Векторная графика',
             intro: [
-                'Файлы SVG — векторные и остаются чёткими при любом размере, но многие места принимают только фото. Конвертация в JPG даёт универсальное изображение, которое открывается везде.',
-                'Перетащите SVG и скачайте JPG — бесплатно, в браузере, без загрузки.',
+                'Выберите качество для файлов JPG.',
+                'Вместо прозрачного фона появится белый.',
             ],
             sections: [
                 {
@@ -859,7 +859,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертация SVG в JPG бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Какого размера будет JPG?',
@@ -873,14 +873,14 @@ export const convertModePages = {
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати SVG у JPG онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте векторні файли SVG у JPG онлайн, безкоштовно, у браузері. Універсальний формат для логотипів і іконок, без завантаження на сервер.',
-            keywords: 'svg у jpg, конвертувати svg у jpg, svg у jpg онлайн, конвертер svg',
-            h1: 'Конвертувати SVG у JPG',
-            eyebrow: 'Конвертер SVG у JPG',
+            title: 'SVG у JPG онлайн на білому тлі | ShotEasy',
+            description: 'Перетворіть SVG на JPG для анкет, листів і презентацій. Виберіть якість JPEG та збережіть графіку на білому тлі прямо у браузері.',
+            keywords: 'SVG у JPG, SVG у JPEG, конвертер SVG у JPG, SVG на білому тлі',
+            h1: 'Конвертер SVG у JPG',
+            eyebrow: 'Векторна графіка',
             intro: [
-                'Файли SVG — векторні та залишаються чіткими за будь-якого розміру, але багато місць приймають лише фото. Конвертація у JPG дає універсальне зображення, яке відкривається скрізь.',
-                'Перетягніть SVG і завантажте JPG — безкоштовно, у браузері, без завантаження.'
+                'Виберіть якість файлів JPG.',
+                'Прозоре тло стане білим.',
             ],
             sections: [
                 {
@@ -908,7 +908,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертація SVG у JPG безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Якого розміру буде JPG?',
@@ -924,14 +924,14 @@ export const convertModePages = {
     },
     'svg-to-webp': {
         en: {
-            title: 'Convert SVG to WebP Online Free | ShotEasy',
-            description: 'Convert SVG vector files to WebP online, free, in your browser. Small, sharp images with transparency, nothing uploaded.',
-            keywords: 'svg to webp, convert svg to webp, svg to webp online, svg converter',
-            h1: 'Convert SVG to WebP',
-            eyebrow: 'SVG to WebP converter',
+            title: 'SVG to WebP Converter for Logos and Icons | ShotEasy',
+            description: 'Convert SVG to WebP for websites and apps. Set the image quality and save logos or icons at their natural size with transparency, all in your browser.',
+            keywords: 'SVG to WebP, SVG to WebP converter, convert SVG icons to WebP',
+            h1: 'SVG to WebP Converter',
+            eyebrow: 'Vector graphics',
             intro: [
-                'SVG files are vectors that stay sharp at any size, but many websites want a small raster image instead. Converting to WebP gives you a sharp, compact image with transparency.',
-                'Drop in an SVG and download a WebP — free, in your browser, with nothing uploaded.',
+                'Export logos and icons as WebP images.',
+                'Choose a quality level and keep the transparent background.',
             ],
             sections: [
                 {
@@ -959,7 +959,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Is converting SVG to WebP free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'What size will the WebP be?',
@@ -973,14 +973,14 @@ export const convertModePages = {
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать SVG в WebP онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте векторные файлы SVG в WebP онлайн, бесплатно, в браузере. Небольшие чёткие изображения с прозрачностью, без загрузки на сервер.',
-            keywords: 'svg в webp, конвертировать svg в webp, svg в webp онлайн, конвертер svg',
-            h1: 'Конвертировать SVG в WebP',
-            eyebrow: 'Конвертер SVG в WebP',
+            title: 'SVG в WebP онлайн для логотипов и значков | ShotEasy',
+            description: 'Конвертируйте SVG в WebP для сайтов и приложений. Выберите качество и сохраните логотипы или иконки в исходном размере с прозрачным фоном в браузере.',
+            keywords: 'SVG в WebP, конвертер SVG в WebP, иконка SVG в WebP',
+            h1: 'Конвертер SVG в WebP',
+            eyebrow: 'Векторная графика',
             intro: [
-                'Файлы SVG — векторные и остаются чёткими при любом размере, но многим сайтам нужно небольшое растровое изображение. Конвертация в WebP даёт чёткое компактное изображение с прозрачностью.',
-                'Перетащите SVG и скачайте WebP — бесплатно, в браузере, без загрузки.',
+                'Сохраните логотипы и иконки в формате WebP.',
+                'Выберите качество. Прозрачный фон сохранится.',
             ],
             sections: [
                 {
@@ -1008,7 +1008,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертация SVG в WebP бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Какого размера будет WebP?',
@@ -1022,14 +1022,14 @@ export const convertModePages = {
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати SVG у WebP онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте векторні файли SVG у WebP онлайн, безкоштовно, у браузері. Невеликі чіткі зображення з прозорістю, без завантаження на сервер.',
-            keywords: 'svg у webp, конвертувати svg у webp, svg у webp онлайн, конвертер svg',
-            h1: 'Конвертувати SVG у WebP',
-            eyebrow: 'Конвертер SVG у WebP',
+            title: 'SVG у WebP онлайн для логотипів і значків | ShotEasy',
+            description: 'Конвертуйте SVG у WebP для сайтів і застосунків. Виберіть якість і збережіть логотипи чи значки у вихідному розмірі з прозорим тлом у браузері.',
+            keywords: 'SVG у WebP, конвертер SVG у WebP, значок SVG у WebP',
+            h1: 'Конвертер SVG у WebP',
+            eyebrow: 'Векторна графіка',
             intro: [
-                'Файли SVG — векторні та залишаються чіткими за будь-якого розміру, але багатьом сайтам потрібне невелике растрове зображення. Конвертація у WebP дає чітке компактне зображення з прозорістю.',
-                'Перетягніть SVG і завантажте WebP — безкоштовно, у браузері, без завантаження.'
+                'Збережіть логотипи та значки у форматі WebP.',
+                'Виберіть якість. Прозоре тло збережеться.',
             ],
             sections: [
                 {
@@ -1057,7 +1057,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертація SVG у WebP безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Якого розміру буде WebP?',
@@ -1073,14 +1073,14 @@ export const convertModePages = {
     },
     'png-to-ico': {
         en: {
-            title: 'Convert PNG to ICO Online Free | ShotEasy',
-            description: 'Convert PNG images to ICO icon files online, free, in your browser. Choose 16–256 px — perfect for favicons and app icons.',
-            keywords: 'png to ico, convert png to ico, png to ico online, favicon converter, ico converter',
-            h1: 'Convert PNG to ICO',
-            eyebrow: 'PNG to ICO converter',
+            title: 'PNG to ICO Converter – Create a Favicon Online | ShotEasy',
+            description: 'Turn a PNG into an ICO favicon or Windows icon. Choose a square size from 16 to 256 pixels, keep transparency and download the icon without uploading files.',
+            keywords: 'PNG to ICO, PNG to favicon, ICO converter, Windows icon',
+            h1: 'PNG to ICO Converter',
+            eyebrow: 'Favicons and app icons',
             intro: [
-                'ICO is the icon format Windows and browsers use for favicons and app icons. Converting a PNG to ICO gives you a real icon file in the size you need.',
-                'Pick a size from 16 to 256 pixels and download the .ico file — free, in your browser, with nothing uploaded.',
+                'Choose a square PNG and an icon size from 16 to 256 px.',
+                'Try 32 × 32 px for a website favicon.',
             ],
             sections: [
                 {
@@ -1100,7 +1100,7 @@ export const convertModePages = {
                 {
                     title: 'How the conversion works',
                     body: [
-                        'Your PNG is resized in the browser to the size you pick, then its PNG bytes are wrapped in the ICO container — the standard format every browser accepts.',
+                        'Each ICO contains one square image at the selected size. Use a square PNG to avoid stretching the design.',
                         'Transparency is preserved, so the icon has no white box around it. Nothing is uploaded.',
                     ],
                 },
@@ -1108,7 +1108,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Is converting PNG to ICO free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'What size should I choose for a favicon?',
@@ -1122,14 +1122,14 @@ export const convertModePages = {
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать PNG в ICO онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте изображения PNG в файлы иконок ICO онлайн, бесплатно, в браузере. Выберите 16–256 пкс — идеально для фавиконок и иконок приложений.',
-            keywords: 'png в ico, конвертировать png в ico, png в ico онлайн, конвертер фавиконок, конвертер ico',
-            h1: 'Конвертировать PNG в ICO',
-            eyebrow: 'Конвертер PNG в ICO',
+            title: 'PNG в ICO онлайн – создать фавикон для сайта | ShotEasy',
+            description: 'Создайте фавикон или значок Windows из PNG. Выберите размер от 16 до 256 пикселей и скачайте файл ICO с прозрачным фоном без отправки исходника на сервер.',
+            keywords: 'PNG в ICO, создать фавикон из PNG, конвертер ICO, значок Windows',
+            h1: 'Конвертер PNG в ICO',
+            eyebrow: 'Фавиконы и иконки приложений',
             intro: [
-                'ICO — формат иконок, который Windows и браузеры используют для фавиконок и иконок приложений. Конвертация PNG в ICO даёт настоящий файл иконки нужного размера.',
-                'Выберите размер от 16 до 256 пикселей и скачайте файл .ico — бесплатно, в браузере, без загрузки.',
+                'Выберите квадратный PNG и размер от 16 до 256 пикселей.',
+                'Для фавикона попробуйте 32 × 32 пикселя.',
             ],
             sections: [
                 {
@@ -1149,7 +1149,7 @@ export const convertModePages = {
                 {
                     title: 'Как работает конвертация',
                     body: [
-                        'Ваш PNG изменяется в браузере до выбранного размера, затем его байты PNG оборачиваются в контейнер ICO — стандартный формат, который принимают все браузеры.',
+                        'Каждый ICO содержит одно квадратное изображение выбранного размера. Используйте квадратный PNG, чтобы избежать искажений.',
                         'Прозрачность сохраняется, поэтому у иконки нет белой рамки. Ничего не загружается.',
                     ],
                 },
@@ -1157,7 +1157,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертация PNG в ICO бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Какой размер выбрать для фавиконки?',
@@ -1171,14 +1171,14 @@ export const convertModePages = {
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати PNG у ICO онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте зображення PNG у файли іконок ICO онлайн, безкоштовно, у браузері. Виберіть 16–256 пкс — ідеально для фавіконок та іконок програм.',
-            keywords: 'png у ico, конвертувати png у ico, png у ico онлайн, конвертер фавіконок, конвертер ico',
-            h1: 'Конвертувати PNG у ICO',
-            eyebrow: 'Конвертер PNG у ICO',
+            title: 'PNG в ICO онлайн – створити фавікон для сайту | ShotEasy',
+            description: 'Створіть фавікон або значок Windows з PNG. Виберіть розмір від 16 до 256 пікселів і збережіть файл ICO з прозорим тлом без передавання оригіналу на сервер.',
+            keywords: 'PNG в ICO, створити фавікон з PNG, конвертер ICO, значок Windows',
+            h1: 'Конвертер PNG в ICO',
+            eyebrow: 'Фавікони та значки застосунків',
             intro: [
-                'ICO — формат іконок, який Windows і браузери використовують для фавіконок та іконок програм. Конвертація PNG у ICO дає справжній файл іконки потрібного розміру.',
-                'Виберіть розмір від 16 до 256 пікселів і завантажте файл .ico — безкоштовно, у браузері, без завантаження.'
+                'Виберіть квадратний PNG і розмір від 16 до 256 пікселів.',
+                'Для фавікона спробуйте 32 × 32 пікселі.',
             ],
             sections: [
                 {
@@ -1198,7 +1198,7 @@ export const convertModePages = {
                 {
                     title: 'Як працює конвертація',
                     body: [
-                        'Ваш PNG змінюється в браузері до обраного розміру, потім його байти PNG обгортаються в контейнер ICO — стандартний формат, який приймають усі браузери.',
+                        'Кожен ICO містить одне квадратне зображення вибраного розміру. Використовуйте квадратний PNG, щоб уникнути спотворень.',
                         'Прозорість зберігається, тому в іконки немає білої рамки. Нічого не завантажується.'
                     ]
                 }
@@ -1206,7 +1206,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертація PNG у ICO безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Який розмір вибрати для фавіконки?',
@@ -1222,14 +1222,14 @@ export const convertModePages = {
     },
     'pdf-to-images': {
         en: {
-            title: 'Convert PDF to Images Online Free | ShotEasy',
-            description: 'Convert every PDF page to a PNG image online, free, in your browser. Scanned PDFs, slides and documents as images, nothing uploaded.',
-            keywords: 'pdf to images, convert pdf to png, pdf pages to images, pdf to image online, pdf to png converter',
-            h1: 'Convert PDF to Images',
-            eyebrow: 'PDF to Images converter',
+            title: 'PDF to PNG Converter – Save PDF Pages as Images | ShotEasy',
+            description: 'Convert PDF to PNG online. Set the scale from 0.5× to 4×, save one image per page and download multiple pages as a ZIP. Your PDF stays in your browser.',
+            keywords: 'PDF to PNG, PDF to images, save PDF pages as PNG, PDF to PNG converter',
+            h1: 'Convert PDF Pages to PNG Images',
+            eyebrow: 'PDF pages to images',
             intro: [
-                'Turn each page of a PDF into its own image: slides, scanned documents, forms or book pages, saved as PNG files you can share anywhere.',
-                'Add a PDF and download one image per page. Everything runs in your browser — nothing is uploaded.',
+                'Each PDF page becomes a separate PNG.',
+                'Choose a scale and download multiple pages as a ZIP.',
             ],
             sections: [
                 {
@@ -1257,7 +1257,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Is converting PDF to images free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'What image quality will I get?',
@@ -1271,14 +1271,14 @@ export const convertModePages = {
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать PDF в изображения онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте каждую страницу PDF в изображение PNG онлайн, бесплатно, в браузере. Отсканированные PDF, слайды и документы как картинки, без загрузки на сервер.',
-            keywords: 'pdf в изображения, конвертировать pdf в png, страницы pdf в изображения, pdf в изображение онлайн, конвертер pdf в png',
-            h1: 'Конвертировать PDF в изображения',
-            eyebrow: 'Конвертер PDF в изображения',
+            title: 'PDF в PNG онлайн – страницы в картинки | ShotEasy',
+            description: 'Преобразуйте PDF в PNG в масштабе от 0,5× до 4×. Сохраните каждую страницу как изображение и скачайте все страницы в ZIP без отправки PDF на сервер.',
+            keywords: 'PDF в PNG, PDF в картинки, сохранить страницы PDF в PNG',
+            h1: 'Конвертер PDF в PNG',
+            eyebrow: 'Страницы PDF в изображения',
             intro: [
-                'Превратите каждую страницу PDF в отдельное изображение: слайды, отсканированные документы, формы или страницы книг, сохранённые как PNG, которыми можно поделиться где угодно.',
-                'Добавьте PDF и скачайте по одному изображению на страницу. Всё работает в браузере — ничего не загружается.',
+                'Каждая страница PDF станет отдельным файлом PNG.',
+                'Выберите масштаб и скачайте страницы в ZIP.',
             ],
             sections: [
                 {
@@ -1306,7 +1306,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертация PDF в изображения бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Какое качество изображений я получу?',
@@ -1320,14 +1320,14 @@ export const convertModePages = {
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати PDF у зображення онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте кожну сторінку PDF у зображення PNG онлайн, безкоштовно, у браузері. Відскановані PDF, слайди та документи як картинки, без завантаження на сервер.',
-            keywords: 'pdf у зображення, конвертувати pdf у png, сторінки pdf у зображення, pdf у зображення онлайн, конвертер pdf у png',
-            h1: 'Конвертувати PDF у зображення',
-            eyebrow: 'Конвертер PDF у зображення',
+            title: 'PDF у PNG онлайн – сторінки як зображення | ShotEasy',
+            description: 'Перетворіть PDF на PNG у масштабі від 0,5× до 4×. Збережіть кожну сторінку як зображення та завантажте всі сторінки у ZIP без передавання PDF на сервер.',
+            keywords: 'PDF у PNG, PDF у зображення, зберегти сторінки PDF у PNG',
+            h1: 'Конвертер PDF у PNG',
+            eyebrow: 'Сторінки PDF у зображення',
             intro: [
-                'Перетворіть кожну сторінку PDF на окреме зображення: слайди, відскановані документи, форми або сторінки книг, збережені як PNG, якими можна поділитися де завгодно.',
-                'Додайте PDF і завантажте по одному зображенню на сторінку. Усе працює в браузері — нічого не завантажується.'
+                'Кожна сторінка PDF стане окремим файлом PNG.',
+                'Виберіть масштаб і завантажте сторінки в ZIP.',
             ],
             sections: [
                 {
@@ -1355,7 +1355,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертація PDF у зображення безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Яку якість зображень я отримаю?',
@@ -1371,14 +1371,14 @@ export const convertModePages = {
     },
     'pdf-to-jpg': {
         en: {
-            title: 'Convert PDF to JPG Online Free | ShotEasy',
-            description: 'Convert every PDF page to a JPG image online, free, in your browser. Smaller files than PNG, perfect for sharing pages anywhere.',
-            keywords: 'pdf to jpg, convert pdf to jpg, pdf pages to jpg, pdf to jpg online, pdf to jpg converter',
-            h1: 'Convert PDF to JPG',
-            eyebrow: 'PDF to JPG converter',
+            title: 'PDF to JPG Converter – Save Each Page as a JPEG | ShotEasy',
+            description: 'Convert PDF to JPG online for free. Adjust scale and JPEG quality, then download your pages as images or a ZIP for sharing by email. No file upload required.',
+            keywords: 'PDF to JPG, PDF to JPEG, PDF to JPG converter, save PDF as JPG',
+            h1: 'PDF to JPG Converter',
+            eyebrow: 'PDF pages to images',
             intro: [
-                'Turn each page of a PDF into a JPG image: smaller than PNG, and openable everywhere — in chats, documents, emails and on any device.',
-                'Add a PDF and download one JPG per page. Everything runs in your browser — nothing is uploaded.',
+                'Save each PDF page as a JPG for email or sharing.',
+                'Adjust the scale for detail and JPEG quality for file size.',
             ],
             sections: [
                 {
@@ -1406,7 +1406,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Is converting PDF to JPG free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'Will the JPG be sharp enough to read?',
@@ -1420,14 +1420,14 @@ export const convertModePages = {
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать PDF в JPG онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте каждую страницу PDF в изображение JPG онлайн, бесплатно, в браузере. Файлы меньше, чем PNG, — идеально для обмена страницами где угодно.',
-            keywords: 'pdf в jpg, конвертировать pdf в jpg, страницы pdf в jpg, pdf в jpg онлайн, конвертер pdf в jpg',
-            h1: 'Конвертировать PDF в JPG',
-            eyebrow: 'Конвертер PDF в JPG',
+            title: 'PDF в JPG онлайн – конвертер страниц в JPEG | ShotEasy',
+            description: 'Преобразуйте PDF в JPG бесплатно в браузере. Настройте масштаб и качество JPEG и скачайте страницы в виде изображений или архива ZIP без отправки на сервер.',
+            keywords: 'PDF в JPG, PDF в JPEG, конвертер PDF в JPG, сохранить PDF как фото',
+            h1: 'Конвертер PDF в JPG',
+            eyebrow: 'Страницы PDF в изображения',
             intro: [
-                'Превратите каждую страницу PDF в изображение JPG: меньше, чем PNG, и открывается везде — в чатах, документах, письмах и на любом устройстве.',
-                'Добавьте PDF и скачайте по одному JPG на страницу. Всё работает в браузере — ничего не загружается.',
+                'Сохраните каждую страницу PDF как отдельный JPG.',
+                'Настройте масштаб и качество JPEG.',
             ],
             sections: [
                 {
@@ -1455,7 +1455,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертация PDF в JPG бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Будет ли JPG достаточно резким для чтения?',
@@ -1469,14 +1469,14 @@ export const convertModePages = {
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати PDF у JPG онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте кожну сторінку PDF у зображення JPG онлайн, безкоштовно, у браузері. Файли менші, ніж PNG, — ідеально для обміну сторінками де завгодно.',
-            keywords: 'pdf у jpg, конвертувати pdf у jpg, сторінки pdf у jpg, pdf у jpg онлайн, конвертер pdf у jpg',
-            h1: 'Конвертувати PDF у JPG',
-            eyebrow: 'Конвертер PDF у JPG',
+            title: 'PDF у JPG онлайн – конвертер сторінок у JPEG | ShotEasy',
+            description: 'Безкоштовно перетворіть PDF на JPG у браузері. Налаштуйте масштаб і якість JPEG та збережіть сторінки як зображення або ZIP без передавання на сервер.',
+            keywords: 'PDF у JPG, PDF у JPEG, конвертер PDF у JPG, зберегти PDF як фото',
+            h1: 'Конвертер PDF у JPG',
+            eyebrow: 'Сторінки PDF у зображення',
             intro: [
-                'Перетворіть кожну сторінку PDF у зображення JPG: менше, ніж PNG, і відкривається скрізь — у чатах, документах, листах і на будь-якому пристрої.',
-                'Додайте PDF і завантажте по одному JPG на сторінку. Усе працює в браузері — нічого не завантажується.'
+                'Збережіть кожну сторінку PDF як окремий JPG.',
+                'Налаштуйте масштаб і якість JPEG.',
             ],
             sections: [
                 {
@@ -1504,7 +1504,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертація PDF у JPG безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Чи буде JPG достатньо різким для читання?',
@@ -1520,28 +1520,28 @@ export const convertModePages = {
     },
     'pdf-to-webp': {
         en: {
-            title: 'Convert PDF to WebP Online Free | ShotEasy',
-            description: 'Convert every PDF page to a WebP image online, free, in your browser. The smallest files for web pages, nothing uploaded.',
-            keywords: 'pdf to webp, convert pdf to webp, pdf pages to webp, pdf to webp online',
-            h1: 'Convert PDF to WebP',
-            eyebrow: 'PDF to WebP converter',
+            title: 'PDF to WebP Converter – Export Each Page Online | ShotEasy',
+            description: 'Convert PDF to WebP images for websites and previews. Adjust scale and quality, then download a WebP per page or a ZIP of all pages. No uploads or signup.',
+            keywords: 'PDF to WebP, PDF to WebP converter, convert PDF pages to WebP',
+            h1: 'PDF to WebP Converter',
+            eyebrow: 'PDF pages to images',
             intro: [
-                'Turn each page of a PDF into a WebP image: smaller than PNG or JPG at the same visible quality, and ready for the web.',
-                'Add a PDF and download one WebP per page. Everything runs in your browser — nothing is uploaded.',
+                'Turn each PDF page into a WebP image for the web.',
+                'Choose the scale and quality before exporting.',
             ],
             sections: [
                 {
                     title: 'What does PDF to WebP mean?',
                     body: [
                         'Each page of the PDF becomes a separate WebP file, rendered exactly as the page looks — text, photos, tables and all.',
-                        'WebP is the smallest of the three image formats, so it is the best choice when pages are headed for a website or a chat.',
+                        'WebP can reduce the size of a photo-heavy page. For small text or diagrams, compare a PNG export at the same scale.',
                     ],
                 },
                 {
                     title: 'When to convert PDF pages to WebP',
                     body: [
                         'Use it to publish document pages on a website, to share pages in chats where file size matters, or to build a fast image gallery from a PDF.',
-                        'WebP keeps transparency too, so pages with transparent elements stay correct — unlike JPG.',
+                        'The page is rendered on a white background. To check small text, open a sample page at the size visitors will see.',
                     ],
                 },
                 {
@@ -1555,11 +1555,11 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Is converting PDF to WebP free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'Is WebP smaller than JPG for PDF pages?',
-                    answer: 'Usually yes. At the same visible quality, WebP files are often 25–35% smaller than JPG, which is why they load faster on the web.',
+                    answer: 'It depends on the page and quality setting. Export the same page as WebP and JPG at the same scale and compare file sizes and legibility.',
                 },
                 {
                     question: 'Can I convert a password-protected PDF?',
@@ -1569,28 +1569,28 @@ export const convertModePages = {
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать PDF в WebP онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте каждую страницу PDF в изображение WebP онлайн, бесплатно, в браузере. Самые маленькие файлы для веб-страниц, без загрузки на сервер.',
-            keywords: 'pdf в webp, конвертировать pdf в webp, страницы pdf в webp, pdf в webp онлайн',
-            h1: 'Конвертировать PDF в WebP',
-            eyebrow: 'Конвертер PDF в WebP',
+            title: 'PDF в WebP онлайн – конвертер страниц для сайта | ShotEasy',
+            description: 'Преобразуйте PDF в WebP для сайта. Задайте масштаб и качество, получите по изображению на страницу и скачайте всё в ZIP без загрузки на сервер.',
+            keywords: 'PDF в WebP, конвертер PDF в WebP, страницы PDF в WebP',
+            h1: 'Конвертер PDF в WebP',
+            eyebrow: 'Страницы PDF в изображения',
             intro: [
-                'Превратите каждую страницу PDF в изображение WebP: меньше, чем PNG или JPG, при том же видимом качестве, и готово для веба.',
-                'Добавьте PDF и скачайте по одному WebP на страницу. Всё работает в браузере — ничего не загружается.',
+                'Создайте превью каждой страницы PDF в формате WebP.',
+                'Выберите масштаб и качество перед экспортом.',
             ],
             sections: [
                 {
                     title: 'Что значит «PDF в WebP»?',
                     body: [
                         'Каждая страница PDF становится отдельным файлом WebP, отрисованным точно так, как выглядит страница, — с текстом, фото, таблицами и всем остальным.',
-                        'WebP — самый маленький из трёх форматов изображений, поэтому это лучший выбор, когда страницы предназначены для сайта или чата.',
+                        'WebP помогает уменьшить размер страниц с фотографиями. Для мелкого текста или схем сравните результат с PNG в том же масштабе.',
                     ],
                 },
                 {
                     title: 'Когда конвертировать страницы PDF в WebP',
                     body: [
                         'Используйте это, чтобы публиковать страницы документов на сайте, делиться страницами в чатах, где важен размер файла, или собрать быструю галерею изображений из PDF.',
-                        'WebP также сохраняет прозрачность, поэтому страницы с прозрачными элементами остаются корректными — в отличие от JPG.',
+                        'Страница сохраняется на белом фоне. Проверьте мелкий текст в том размере, в котором его увидят посетители.',
                     ],
                 },
                 {
@@ -1604,11 +1604,11 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертация PDF в WebP бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'WebP меньше JPG для страниц PDF?',
-                    answer: 'Обычно да. При том же видимом качестве файлы WebP часто на 25–35% меньше JPG, поэтому они быстрее грузятся в вебе.',
+                    answer: 'Это зависит от страницы и качества. Экспортируйте страницу в WebP и JPG в одинаковом масштабе и сравните размер файлов и читаемость текста.',
                 },
                 {
                     question: 'Можно ли конвертировать PDF с паролем?',
@@ -1618,28 +1618,28 @@ export const convertModePages = {
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати PDF у WebP онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте кожну сторінку PDF у зображення WebP онлайн, безкоштовно, у браузері. Найменші файли для вебсторінок, без завантаження на сервер.',
-            keywords: 'pdf у webp, конвертувати pdf у webp, сторінки pdf у webp, pdf у webp онлайн',
-            h1: 'Конвертувати PDF у WebP',
-            eyebrow: 'Конвертер PDF у WebP',
+            title: 'PDF у WebP онлайн – конвертер сторінок для сайту | ShotEasy',
+            description: 'Перетворіть PDF на WebP для сайту або попереднього перегляду. Виберіть масштаб і якість та збережіть зображення сторінок у ZIP без передавання на сервер.',
+            keywords: 'PDF у WebP, конвертер PDF у WebP, сторінки PDF у WebP',
+            h1: 'Конвертер PDF у WebP',
+            eyebrow: 'Сторінки PDF у зображення',
             intro: [
-                'Перетворіть кожну сторінку PDF у зображення WebP: менше, ніж PNG або JPG, за тієї самої видимої якості, і готово для вебу.',
-                'Додайте PDF і завантажте по одному WebP на сторінку. Усе працює в браузері — нічого не завантажується.'
+                'Зробіть зображення кожної сторінки PDF у форматі WebP.',
+                'Виберіть масштаб і якість перед експортом.',
             ],
             sections: [
                 {
                     title: 'Що означає «PDF у WebP»?',
                     body: [
                         'Кожна сторінка PDF стає окремим файлом WebP, відмальованим точно так, як виглядає сторінка, — з текстом, фото, таблицями та всім іншим.',
-                        'WebP — найменший із трьох форматів зображень, тому це найкращий вибір, коли сторінки призначені для сайту або чату.'
+                        'WebP допомагає зменшити розмір сторінок із фото. Для дрібного тексту чи схем порівняйте результат з PNG в тому самому масштабі.'
                     ]
                 },
                 {
                     title: 'Коли конвертувати сторінки PDF у WebP',
                     body: [
                         'Використовуйте це, щоб публікувати сторінки документів на сайті, ділитися сторінками в чатах, де важливий розмір файлу, або зібрати швидку галерею зображень із PDF.',
-                        'WebP також зберігає прозорість, тому сторінки з прозорими елементами залишаються коректними — на відміну від JPG.'
+                        'Сторінка зберігається на білому тлі. Перевірте дрібний текст у розмірі, в якому його побачать відвідувачі.'
                     ]
                 },
                 {
@@ -1653,11 +1653,11 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертація PDF у WebP безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'WebP менший за JPG для сторінок PDF?',
-                    answer: 'Зазвичай так. За тієї самої видимої якості файли WebP часто на 25–35% менші за JPG, тому вони швидше завантажуються у вебі.'
+                    answer: 'Це залежить від сторінки й налаштувань якості. Збережіть її у WebP і JPG в однаковому масштабі й порівняйте розміри файлів та читабельність тексту.'
                 },
                 {
                     question: 'Чи можна конвертувати PDF із паролем?',
@@ -1669,14 +1669,14 @@ export const convertModePages = {
     },
     'csv-to-xlsx': {
         en: {
-            title: 'Convert CSV to XLSX Online Free | ShotEasy',
-            description: 'Convert CSV files to Excel XLSX spreadsheets online, free, in your browser. Open data exports in Excel, nothing uploaded.',
-            keywords: 'csv to xlsx, convert csv to xlsx, csv to excel, csv to xlsx online',
-            h1: 'Convert CSV to XLSX',
-            eyebrow: 'CSV to XLSX converter',
+            title: 'CSV to XLSX Converter – Open CSV Files in Excel | ShotEasy',
+            description: 'Convert CSV to Excel online without installing Excel. Save comma-separated data as an XLSX workbook with rows and columns ready to edit in a spreadsheet app.',
+            keywords: 'CSV to XLSX converter, CSV to Excel, convert CSV to XLSX',
+            h1: 'CSV to XLSX Converter',
+            eyebrow: 'Spreadsheets',
             intro: [
-                'CSV files are plain text, and Excel opens them awkwardly: columns can split wrong and numbers can change. Converting to XLSX gives you a real spreadsheet that opens correctly.',
-                'Drop in a CSV and download an .xlsx file — free, in your browser, with nothing uploaded.',
+                'Choose a CSV file to create an Excel workbook.',
+                'Check dates and leading zeros after opening the XLSX.',
             ],
             sections: [
                 {
@@ -1704,7 +1704,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Is converting CSV to XLSX free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'Will my numbers and dates stay correct?',
@@ -1718,14 +1718,14 @@ export const convertModePages = {
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать CSV в XLSX онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте файлы CSV в таблицы Excel XLSX онлайн, бесплатно, в браузере. Открывайте выгрузки данных в Excel, без загрузки на сервер.',
-            keywords: 'csv в xlsx, конвертировать csv в xlsx, csv в excel, csv в xlsx онлайн',
-            h1: 'Конвертировать CSV в XLSX',
-            eyebrow: 'Конвертер CSV в XLSX',
+            title: 'CSV в Excel онлайн – конвертер CSV в XLSX | ShotEasy',
+            description: 'Преобразуйте CSV в Excel прямо в браузере. Сохраните данные с разделителями-запятыми в виде строк и столбцов в файле XLSX без установки Excel.',
+            keywords: 'CSV в Excel, конвертер CSV в XLSX, преобразовать CSV в таблицу',
+            h1: 'Конвертер CSV в Excel (XLSX)',
+            eyebrow: 'Электронные таблицы',
             intro: [
-                'Файлы CSV — это обычный текст, и Excel открывает их неуклюже: столбцы могут разбиться неверно, а числа — измениться. Конвертация в XLSX даёт настоящую таблицу, которая открывается корректно.',
-                'Перетащите CSV и скачайте файл .xlsx — бесплатно, в браузере, без загрузки.',
+                'Выберите файл CSV, чтобы создать таблицу Excel.',
+                'Проверьте даты и нули в начале кодов в готовом XLSX.',
             ],
             sections: [
                 {
@@ -1753,7 +1753,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертация CSV в XLSX бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Сохранятся ли числа и даты корректно?',
@@ -1767,14 +1767,14 @@ export const convertModePages = {
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати CSV у XLSX онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте файли CSV у таблиці Excel XLSX онлайн, безкоштовно, у браузері. Відкривайте вивантаження даних в Excel, без завантаження на сервер.',
-            keywords: 'csv у xlsx, конвертувати csv у xlsx, csv у excel, csv у xlsx онлайн',
-            h1: 'Конвертувати CSV у XLSX',
-            eyebrow: 'Конвертер CSV у XLSX',
+            title: 'CSV в Excel онлайн – конвертер CSV у XLSX | ShotEasy',
+            description: 'Перетворіть CSV на таблицю Excel у браузері. Збережіть розділені комами дані в рядках і стовпцях файлу XLSX без встановлення Excel.',
+            keywords: 'CSV в Excel, конвертер CSV у XLSX, перетворити CSV на таблицю',
+            h1: 'Конвертер CSV в Excel (XLSX)',
+            eyebrow: 'Електронні таблиці',
             intro: [
-                'Файли CSV — це звичайний текст, і Excel відкриває їх незграбно: стовпці можуть розбитися невірно, а числа — змінитися. Конвертація у XLSX дає справжню таблицю, яка відкривається коректно.',
-                'Перетягніть CSV і завантажте файл .xlsx — безкоштовно, у браузері, без завантаження.'
+                'Виберіть файл CSV, щоб створити таблицю Excel.',
+                'Перевірте дати й початкові нулі в кодах у файлі XLSX.',
             ],
             sections: [
                 {
@@ -1802,7 +1802,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертація CSV у XLSX безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Чи збережуться числа та дати коректно?',
@@ -1818,14 +1818,14 @@ export const convertModePages = {
     },
     'xlsx-to-csv': {
         en: {
-            title: 'Convert XLSX to CSV Online Free | ShotEasy',
-            description: 'Convert Excel XLSX spreadsheets to CSV files online, free, in your browser. Plain-text data for any app, nothing uploaded.',
-            keywords: 'xlsx to csv, convert xlsx to csv, excel to csv, xlsx to csv online',
-            h1: 'Convert XLSX to CSV',
-            eyebrow: 'XLSX to CSV converter',
+            title: 'Excel to CSV Converter – Export One or All Sheets | ShotEasy',
+            description: 'Convert XLSX to CSV in your browser. Export the first worksheet or select all sheets, including hidden ones, and download separate CSV files in a ZIP.',
+            keywords: 'Excel to CSV, XLSX to CSV converter, export all Excel sheets to CSV',
+            h1: 'Excel to CSV Converter',
+            eyebrow: 'Spreadsheets',
             intro: [
-                'CSV is the plain-text table format almost every app can read. Converting a spreadsheet to CSV makes its data portable: import it anywhere, or process it with a script.',
-                'Drop in an .xlsx file and download a .csv — free, in your browser, with nothing uploaded.',
+                'Export the first worksheet by default.',
+                'Choose all sheets to include hidden sheets too.',
             ],
             sections: [
                 {
@@ -1845,36 +1845,36 @@ export const convertModePages = {
                 {
                     title: 'How the conversion works',
                     body: [
-                        'The workbook is parsed in the browser with SheetJS and the first sheet is written out as CSV: one row per line, values separated by commas.',
-                        'Only the first sheet is converted, and only cell values transfer — formulas are replaced by their results, and formatting is dropped. Nothing is uploaded.',
+                        'Each worksheet is saved as a separate CSV file. Text with commas is quoted so the columns stay aligned.',
+                        'For more than one sheet, download the ZIP and check its contents before sharing. The all-sheets option includes hidden sheets.',
                     ],
                 },
             ],
             faq: [
                 {
                     question: 'Is converting XLSX to CSV free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'Which sheet is converted?',
-                    answer: 'The first sheet of the workbook. If your data is on another sheet, move it to the first position in Excel before converting.',
+                    answer: 'The first sheet is selected by default. Enable all sheets to export one CSV file per sheet, including hidden ones.',
                 },
                 {
                     question: 'Will formulas survive?',
-                    answer: 'No — formulas are replaced by their calculated values. CSV stores data only, so any formula becomes the number or text it produced.',
+                    answer: 'The converter does not recalculate formulas. Recalculate the workbook in Excel and save it before exporting so the latest values are available.',
                 },
             ],
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать XLSX в CSV онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте таблицы Excel XLSX в файлы CSV онлайн, бесплатно, в браузере. Простой текст данных для любого приложения, без загрузки на сервер.',
-            keywords: 'xlsx в csv, конвертировать xlsx в csv, excel в csv, xlsx в csv онлайн',
-            h1: 'Конвертировать XLSX в CSV',
-            eyebrow: 'Конвертер XLSX в CSV',
+            title: 'Excel в CSV онлайн – конвертер листов XLSX | ShotEasy',
+            description: 'Конвертируйте XLSX в CSV в браузере. Сохраните первый лист Excel или выберите все листы, включая скрытые, и скачайте ZIP с отдельным CSV для каждого листа.',
+            keywords: 'Excel в CSV, XLSX в CSV, экспорт всех листов Excel в CSV',
+            h1: 'Конвертер Excel в CSV',
+            eyebrow: 'Электронные таблицы',
             intro: [
-                'CSV — формат таблиц в виде простого текста, который читает почти любое приложение. Конвертация таблицы в CSV делает её данные переносимыми: импортируйте их куда угодно или обрабатывайте скриптом.',
-                'Перетащите файл .xlsx и скачайте .csv — бесплатно, в браузере, без загрузки.',
+                'По умолчанию сохраняется первый лист XLSX.',
+                'При экспорте всех листов в архив попадут и скрытые.',
             ],
             sections: [
                 {
@@ -1894,36 +1894,36 @@ export const convertModePages = {
                 {
                     title: 'Как работает конвертация',
                     body: [
-                        'Книга разбирается в браузере с помощью SheetJS, а первый лист записывается как CSV: одна строка на строку, значения разделены запятыми.',
-                        'Конвертируется только первый лист, и переносятся только значения ячеек: формулы заменяются их результатами, а форматирование отбрасывается. Ничего не загружается.',
+                        'Каждый лист сохраняется в отдельном CSV. Текст с запятыми заключается в кавычки, чтобы столбцы не смещались.',
+                        'Если листов несколько, скачайте ZIP и проверьте его содержимое перед отправкой. При экспорте всех листов учитываются и скрытые.',
                     ],
                 },
             ],
             faq: [
                 {
                     question: 'Конвертация XLSX в CSV бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Какой лист конвертируется?',
-                    answer: 'Первый лист книги. Если ваши данные на другом листе, переместите его на первую позицию в Excel перед конвертацией.',
+                    answer: 'По умолчанию сохраняется первый лист. Включите экспорт всех листов, чтобы получить отдельный файл CSV для каждого листа, включая скрытые.',
                 },
                 {
                     question: 'Сохранятся ли формулы?',
-                    answer: 'Нет — формулы заменяются их вычисленными значениями. CSV хранит только данные, поэтому любая формула становится числом или текстом, который она выдала.',
+                    answer: 'Конвертер не пересчитывает формулы. Перед экспортом пересчитайте книгу в Excel и сохраните её, чтобы в файле были актуальные значения.',
                 },
             ],
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати XLSX у CSV онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте таблиці Excel XLSX у файли CSV онлайн, безкоштовно, у браузері. Простий текст даних для будь-якої програми, без завантаження на сервер.',
-            keywords: 'xlsx у csv, конвертувати xlsx у csv, excel у csv, xlsx у csv онлайн',
-            h1: 'Конвертувати XLSX у CSV',
-            eyebrow: 'Конвертер XLSX у CSV',
+            title: 'Excel у CSV онлайн – конвертер аркушів XLSX | ShotEasy',
+            description: 'Перетворіть XLSX на CSV у браузері. Збережіть перший аркуш Excel або виберіть усі, включно з прихованими, і завантажте ZIP з окремим CSV для кожного аркуша.',
+            keywords: 'Excel у CSV, XLSX у CSV, експортувати всі аркуші Excel у CSV',
+            h1: 'Конвертер Excel у CSV',
+            eyebrow: 'Електронні таблиці',
             intro: [
-                'CSV — формат таблиць у вигляді простого тексту, який читає майже будь-яка програма. Конвертація таблиці у CSV робить її дані переносними: імпортуйте їх куди завгодно або обробляйте скриптом.',
-                'Перетягніть файл .xlsx і завантажте .csv — безкоштовно, у браузері, без завантаження.'
+                'Типово експортується перший аркуш XLSX.',
+                'Якщо вибрати всі аркуші, архів міститиме й приховані.',
             ],
             sections: [
                 {
@@ -1943,23 +1943,23 @@ export const convertModePages = {
                 {
                     title: 'Як працює конвертація',
                     body: [
-                        'Книга розбирається в браузері за допомогою SheetJS, а перший аркуш записується як CSV: один рядок на рядок, значення розділені комами.',
-                        'Конвертується лише перший аркуш, і переносяться лише значення клітинок: формули замінюються їхніми результатами, а форматування відкидається. Нічого не завантажується.'
+                        'Кожен аркуш зберігається в окремому CSV. Текст із комами береться в лапки, щоб стовпці не зміщувалися.',
+                        'Якщо аркушів кілька, завантажте ZIP і перевірте його вміст перед надсиланням. Експорт усіх аркушів охоплює й приховані.'
                     ]
                 }
             ],
             faq: [
                 {
                     question: 'Конвертація XLSX у CSV безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Який аркуш конвертується?',
-                    answer: 'Перший аркуш книги. Якщо ваші дані на іншому аркуші, перемістіть його на першу позицію в Excel перед конвертацією.'
+                    answer: 'Типово зберігається перший аркуш. Виберіть усі аркуші, щоб отримати окремий файл CSV для кожного, зокрема прихованого.'
                 },
                 {
                     question: 'Чи збережуться формули?',
-                    answer: 'Ні — формули замінюються їхніми обчисленими значеннями. CSV зберігає лише дані, тому будь-яка формула стає числом або текстом, який вона видала.'
+                    answer: 'Конвертер не переобчислює формули. Перед експортом переобчисліть книгу в Excel та збережіть її, щоб у файлі були актуальні значення.'
                 }
             ],
             backLink: 'Усі конвертери'
@@ -1967,14 +1967,14 @@ export const convertModePages = {
     },
     'json-to-csv': {
         en: {
-            title: 'Convert JSON to CSV Online Free | ShotEasy',
-            description: 'Convert JSON data to CSV spreadsheets online, free, in your browser. Turn API responses into tables, nothing uploaded.',
-            keywords: 'json to csv, convert json to csv, json to excel, json to csv online',
-            h1: 'Convert JSON to CSV',
-            eyebrow: 'JSON to CSV converter',
+            title: 'JSON to CSV Converter – Turn Objects into Rows | ShotEasy',
+            description: 'Convert a JSON file to CSV for Excel or Google Sheets. Each flat object becomes a row and its keys become column names. The file stays on your device.',
+            keywords: 'JSON to CSV, JSON to CSV converter, JSON array to CSV',
+            h1: 'JSON to CSV Converter',
+            eyebrow: 'Tables and JSON',
             intro: [
-                'APIs and apps export data as JSON — great for code, awkward for humans. Converting to CSV turns a list of objects into a table you can open in Excel or Google Sheets.',
-                'Drop in a .json file and download a .csv — free, in your browser, with nothing uploaded.',
+                'Choose a JSON object or an array of flat objects.',
+                'Move nested values into separate fields before converting.',
             ],
             sections: [
                 {
@@ -1995,14 +1995,14 @@ export const convertModePages = {
                     title: 'How the conversion works',
                     body: [
                         'The JSON is parsed in the browser with SheetJS: object keys become column headers, and each object becomes one CSV row.',
-                        'Nested objects and arrays are flattened into text. Only the first sheet of data is written; nothing is uploaded.',
+                        'Use strings, numbers and booleans for cell values. Nested objects and arrays can produce blank cells.',
                     ],
                 },
             ],
             faq: [
                 {
                     question: 'Is converting JSON to CSV free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'What JSON shape does it expect?',
@@ -2010,20 +2010,20 @@ export const convertModePages = {
                 },
                 {
                     question: 'What happens to nested data?',
-                    answer: 'Nested objects and arrays are flattened into text in their cell. Deeply nested JSON is better explored in code than in a spreadsheet.',
+                    answer: 'Move each nested value into a top-level field before converting. For example, put the city from an address object in a field named address_city.',
                 },
             ],
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать JSON в CSV онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте данные JSON в таблицы CSV онлайн, бесплатно, в браузере. Превращайте ответы API в таблицы, без загрузки на сервер.',
-            keywords: 'json в csv, конвертировать json в csv, json в excel, json в csv онлайн',
-            h1: 'Конвертировать JSON в CSV',
-            eyebrow: 'Конвертер JSON в CSV',
+            title: 'JSON в CSV онлайн – конвертер данных в таблицу | ShotEasy',
+            description: 'Преобразуйте JSON в CSV для Excel или Google Таблиц. Каждый объект станет строкой, а ключи зададут названия столбцов. Данные останутся на устройстве.',
+            keywords: 'JSON в CSV, конвертер JSON в CSV, массив JSON в таблицу',
+            h1: 'Конвертер JSON в CSV',
+            eyebrow: 'Таблицы и JSON',
             intro: [
-                'API и приложения выгружают данные как JSON — удобно для кода, неудобно для людей. Конвертация в CSV превращает список объектов в таблицу, которую можно открыть в Excel или Google Таблицах.',
-                'Перетащите файл .json и скачайте .csv — бесплатно, в браузере, без загрузки.',
+                'Выберите файл с объектом JSON или массивом объектов.',
+                'Вложенные значения заранее вынесите в отдельные поля.',
             ],
             sections: [
                 {
@@ -2044,14 +2044,14 @@ export const convertModePages = {
                     title: 'Как работает конвертация',
                     body: [
                         'JSON разбирается в браузере с помощью SheetJS: ключи объектов становятся заголовками столбцов, а каждый объект — одной строкой CSV.',
-                        'Вложенные объекты и массивы разворачиваются в текст. Записывается только первый набор данных; ничего не загружается.',
+                        'Используйте строки, числа и логические значения. На месте вложенных объектов и массивов могут появиться пустые ячейки.',
                     ],
                 },
             ],
             faq: [
                 {
                     question: 'Конвертация JSON в CSV бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Какой вид JSON ожидается?',
@@ -2059,20 +2059,20 @@ export const convertModePages = {
                 },
                 {
                     question: 'Что происходит с вложенными данными?',
-                    answer: 'Вложенные объекты и массивы разворачиваются в текст в своей ячейке. Глубоко вложенный JSON лучше изучать в коде, чем в таблице.',
+                    answer: 'Перенесите вложенные значения в поля верхнего уровня. Например, запишите город из объекта с адресом в поле address_city.',
                 },
             ],
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати JSON у CSV онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте дані JSON у таблиці CSV онлайн, безкоштовно, у браузері. Перетворюйте відповіді API на таблиці, без завантаження на сервер.',
-            keywords: 'json у csv, конвертувати json у csv, json у excel, json у csv онлайн',
-            h1: 'Конвертувати JSON у CSV',
-            eyebrow: 'Конвертер JSON у CSV',
+            title: 'JSON у CSV онлайн – конвертер даних у таблицю | ShotEasy',
+            description: 'Перетворіть JSON на CSV для Excel або Google Таблиць. Кожен об’єкт стане рядком, а ключі зададуть назви стовпців. Дані залишаться на пристрої.',
+            keywords: 'JSON у CSV, конвертер JSON у CSV, масив JSON у таблицю',
+            h1: 'Конвертер JSON у CSV',
+            eyebrow: 'Таблиці та JSON',
             intro: [
-                'API та програми вивантажують дані як JSON — зручно для коду, незручно для людей. Конвертація у CSV перетворює список об’єктів на таблицю, яку можна відкрити в Excel або Google Таблицях.',
-                'Перетягніть файл .json і завантажте .csv — безкоштовно, у браузері, без завантаження.'
+                'Виберіть файл з об’єктом JSON або масивом об’єктів.',
+                'Вкладені значення заздалегідь винесіть в окремі поля.',
             ],
             sections: [
                 {
@@ -2093,14 +2093,14 @@ export const convertModePages = {
                     title: 'Як працює конвертація',
                     body: [
                         'JSON розбирається в браузері за допомогою SheetJS: ключі об’єктів стають заголовками стовпців, а кожен об’єкт — одним рядком CSV.',
-                        'Вкладені об’єкти та масиви розгортаються в текст. Записується лише перший набір даних; нічого не завантажується.'
+                        'Використовуйте рядки, числа та логічні значення. На місці вкладених об’єктів і масивів можуть з’явитися порожні клітинки.'
                     ]
                 }
             ],
             faq: [
                 {
                     question: 'Конвертація JSON у CSV безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Який вигляд JSON очікується?',
@@ -2108,7 +2108,7 @@ export const convertModePages = {
                 },
                 {
                     question: 'Що відбувається з вкладеними даними?',
-                    answer: 'Вкладені об’єкти та масиви розгортаються в текст у своїй клітинці. Глибоко вкладений JSON краще вивчати в коді, ніж у таблиці.'
+                    answer: 'Перенесіть вкладені значення в поля верхнього рівня. Наприклад, запишіть місто з об’єкта з адресою в поле address_city.'
                 }
             ],
             backLink: 'Усі конвертери'
@@ -2116,14 +2116,14 @@ export const convertModePages = {
     },
     'csv-to-json': {
         en: {
-            title: 'Convert CSV to JSON Online Free | ShotEasy',
-            description: 'Convert CSV files to JSON data online, free, in your browser. Turn spreadsheets into API-ready data, nothing uploaded.',
-            keywords: 'csv to json, convert csv to json, csv to json online, csv to json converter',
-            h1: 'Convert CSV to JSON',
-            eyebrow: 'CSV to JSON converter',
+            title: 'CSV to JSON Converter – Rows to Objects | ShotEasy',
+            description: 'Convert CSV rows to a JSON array in your browser. The first row supplies the field names. Save the resulting JSON file for an API, script or data import.',
+            keywords: 'CSV to JSON, CSV to JSON converter, CSV to JSON array',
+            h1: 'CSV to JSON Converter',
+            eyebrow: 'Tables and JSON',
             intro: [
-                'CSV is the table format humans use; JSON is the data format code uses. Converting a CSV to JSON turns a spreadsheet into structured data an app or API can consume directly.',
-                'Drop in a .csv file and download a .json — free, in your browser, with nothing uploaded.',
+                'Use the first CSV row for field names.',
+                'Each following data row becomes a JSON object.',
             ],
             sections: [
                 {
@@ -2151,7 +2151,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Is converting CSV to JSON free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'How are the JSON field names chosen?',
@@ -2165,14 +2165,14 @@ export const convertModePages = {
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать CSV в JSON онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте файлы CSV в данные JSON онлайн, бесплатно, в браузере. Превращайте таблицы в данные, готовые для API, без загрузки на сервер.',
-            keywords: 'csv в json, конвертировать csv в json, csv в json онлайн, конвертер csv в json',
-            h1: 'Конвертировать CSV в JSON',
-            eyebrow: 'Конвертер CSV в JSON',
+            title: 'CSV в JSON онлайн – конвертер строк в объекты | ShotEasy',
+            description: 'Преобразуйте строки CSV в массив объектов JSON в браузере. Первая строка задаёт имена полей. Скачайте JSON для API, скрипта или импорта данных.',
+            keywords: 'CSV в JSON, конвертер CSV в JSON, CSV в массив JSON',
+            h1: 'Конвертер CSV в JSON',
+            eyebrow: 'Таблицы и JSON',
             intro: [
-                'CSV — формат таблиц для людей; JSON — формат данных для кода. Конвертация CSV в JSON превращает таблицу в структурированные данные, которые приложение или API могут использовать напрямую.',
-                'Перетащите файл .csv и скачайте .json — бесплатно, в браузере, без загрузки.',
+                'Укажите имена полей в первой строке CSV.',
+                'Каждая следующая строка данных станет объектом JSON.',
             ],
             sections: [
                 {
@@ -2200,7 +2200,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертация CSV в JSON бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Как выбираются имена полей JSON?',
@@ -2214,14 +2214,14 @@ export const convertModePages = {
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати CSV у JSON онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте файли CSV у дані JSON онлайн, безкоштовно, у браузері. Перетворюйте таблиці на дані, готові для API, без завантаження на сервер.',
-            keywords: 'csv у json, конвертувати csv у json, csv у json онлайн, конвертер csv у json',
-            h1: 'Конвертувати CSV у JSON',
-            eyebrow: 'Конвертер CSV у JSON',
+            title: 'CSV у JSON онлайн – конвертер рядків в об’єкти | ShotEasy',
+            description: 'Перетворіть рядки CSV на масив об’єктів JSON у браузері. Перший рядок задає назви полів. Збережіть JSON для API, скрипту чи імпорту даних.',
+            keywords: 'CSV у JSON, конвертер CSV у JSON, CSV у масив JSON',
+            h1: 'Конвертер CSV у JSON',
+            eyebrow: 'Таблиці та JSON',
             intro: [
-                'CSV — формат таблиць для людей; JSON — формат даних для коду. Конвертація CSV у JSON перетворює таблицю на структуровані дані, які програма або API можуть використовувати напряму.',
-                'Перетягніть файл .csv і завантажте .json — безкоштовно, у браузері, без завантаження.'
+                'Вкажіть назви полів у першому рядку CSV.',
+                'Кожен наступний рядок даних стане об’єктом JSON.',
             ],
             sections: [
                 {
@@ -2249,7 +2249,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертація CSV у JSON безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Як вибираються імена полів JSON?',
@@ -2265,14 +2265,14 @@ export const convertModePages = {
     },
     'json-to-xlsx': {
         en: {
-            title: 'Convert JSON to XLSX Online Free | ShotEasy',
-            description: 'Convert JSON data to Excel XLSX spreadsheets online, free, in your browser. Turn API responses into workbooks, nothing uploaded.',
-            keywords: 'json to xlsx, convert json to xlsx, json to excel, json to xlsx online',
-            h1: 'Convert JSON to XLSX',
-            eyebrow: 'JSON to XLSX converter',
+            title: 'JSON to Excel Converter – Create an XLSX Workbook | ShotEasy',
+            description: 'Convert JSON to Excel online. Turn a flat JSON object or an array of records into rows and columns in an editable XLSX workbook, directly in your browser.',
+            keywords: 'JSON to Excel, JSON to XLSX, JSON array to spreadsheet',
+            h1: 'JSON to Excel Converter',
+            eyebrow: 'Tables and JSON',
             intro: [
-                'APIs and apps export data as JSON — great for code, awkward for humans. Converting to XLSX turns a list of objects into a real spreadsheet you can sort, filter and chart.',
-                'Drop in a .json file and download an .xlsx — free, in your browser, with nothing uploaded.',
+                'Choose JSON records to create an XLSX workbook.',
+                'Use flat objects so every value has its own column.',
             ],
             sections: [
                 {
@@ -2293,14 +2293,14 @@ export const convertModePages = {
                     title: 'How the conversion works',
                     body: [
                         'The JSON is parsed in the browser with SheetJS: object keys become column headers, each object becomes one spreadsheet row, and the workbook is built locally.',
-                        'Nested objects and arrays are flattened into text. Cell values transfer; formatting is added in Excel afterwards. Nothing is uploaded.',
+                        'Use strings, numbers and booleans for cell values. Nested objects and arrays can produce blank cells.',
                     ],
                 },
             ],
             faq: [
                 {
                     question: 'Is converting JSON to XLSX free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'What JSON shape does it expect?',
@@ -2308,20 +2308,20 @@ export const convertModePages = {
                 },
                 {
                     question: 'What happens to nested data?',
-                    answer: 'Nested objects and arrays are flattened into text in their cell. Deeply nested JSON is better explored in code than in a spreadsheet.',
+                    answer: 'Move each nested value into a top-level field before converting. For example, put the city from an address object in a field named address_city.',
                 },
             ],
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать JSON в XLSX онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте данные JSON в таблицы Excel XLSX онлайн, бесплатно, в браузере. Превращайте ответы API в книги, без загрузки на сервер.',
-            keywords: 'json в xlsx, конвертировать json в xlsx, json в excel, json в xlsx онлайн',
-            h1: 'Конвертировать JSON в XLSX',
-            eyebrow: 'Конвертер JSON в XLSX',
+            title: 'JSON в Excel онлайн – конвертер JSON в XLSX | ShotEasy',
+            description: 'Создайте файл Excel из JSON прямо в браузере. Преобразуйте объект или массив записей без вложенных значений в строки и столбцы таблицы XLSX.',
+            keywords: 'JSON в Excel, JSON в XLSX, массив JSON в таблицу Excel',
+            h1: 'Конвертер JSON в Excel',
+            eyebrow: 'Таблицы и JSON',
             intro: [
-                'API и приложения выгружают данные как JSON — удобно для кода, неудобно для людей. Конвертация в XLSX превращает список объектов в настоящую таблицу, которую можно сортировать, фильтровать и строить по ней диаграммы.',
-                'Перетащите файл .json и скачайте .xlsx — бесплатно, в браузере, без загрузки.',
+                'Выберите файл JSON для создания книги XLSX.',
+                'Вынесите вложенные значения в отдельные поля.',
             ],
             sections: [
                 {
@@ -2342,14 +2342,14 @@ export const convertModePages = {
                     title: 'Как работает конвертация',
                     body: [
                         'JSON разбирается в браузере с помощью SheetJS: ключи объектов становятся заголовками столбцов, каждый объект — одной строкой таблицы, а книга строится локально.',
-                        'Вложенные объекты и массивы разворачиваются в текст. Значения ячеек переносятся; форматирование добавляется в Excel после. Ничего не загружается.',
+                        'Используйте строки, числа и логические значения. На месте вложенных объектов и массивов могут появиться пустые ячейки.',
                     ],
                 },
             ],
             faq: [
                 {
                     question: 'Конвертация JSON в XLSX бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Какой вид JSON ожидается?',
@@ -2357,20 +2357,20 @@ export const convertModePages = {
                 },
                 {
                     question: 'Что происходит с вложенными данными?',
-                    answer: 'Вложенные объекты и массивы разворачиваются в текст в своей ячейке. Глубоко вложенный JSON лучше изучать в коде, чем в таблице.',
+                    answer: 'Перенесите вложенные значения в поля верхнего уровня. Например, запишите город из объекта с адресом в поле address_city.',
                 },
             ],
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати JSON у XLSX онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте дані JSON у таблиці Excel XLSX онлайн, безкоштовно, у браузері. Перетворюйте відповіді API на книги, без завантаження на сервер.',
-            keywords: 'json у xlsx, конвертувати json у xlsx, json у excel, json у xlsx онлайн',
-            h1: 'Конвертувати JSON у XLSX',
-            eyebrow: 'Конвертер JSON у XLSX',
+            title: 'JSON в Excel онлайн – конвертер JSON у XLSX | ShotEasy',
+            description: 'Створіть файл Excel із JSON прямо у браузері. Перетворіть об’єкт чи масив записів без вкладених значень на рядки й стовпці таблиці XLSX.',
+            keywords: 'JSON в Excel, JSON у XLSX, масив JSON у таблицю Excel',
+            h1: 'Конвертер JSON в Excel',
+            eyebrow: 'Таблиці та JSON',
             intro: [
-                'API та програми вивантажують дані як JSON — зручно для коду, незручно для людей. Конвертація у XLSX перетворює список об’єктів на справжню таблицю, яку можна сортувати, фільтрувати та будувати за нею діаграми.',
-                'Перетягніть файл .json і завантажте .xlsx — безкоштовно, у браузері, без завантаження.'
+                'Виберіть файл JSON для створення книги XLSX.',
+                'Винесіть вкладені значення в окремі поля.',
             ],
             sections: [
                 {
@@ -2391,14 +2391,14 @@ export const convertModePages = {
                     title: 'Як працює конвертація',
                     body: [
                         'JSON розбирається в браузері за допомогою SheetJS: ключі об’єктів стають заголовками стовпців, кожен об’єкт — одним рядком таблиці, а книга будується локально.',
-                        'Вкладені об’єкти та масиви розгортаються в текст. Значення клітинок переносяться; форматування додається в Excel після. Нічого не завантажується.'
+                        'Використовуйте рядки, числа та логічні значення. На місці вкладених об’єктів і масивів можуть з’явитися порожні клітинки.'
                     ]
                 }
             ],
             faq: [
                 {
                     question: 'Конвертація JSON у XLSX безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Який вигляд JSON очікується?',
@@ -2406,7 +2406,7 @@ export const convertModePages = {
                 },
                 {
                     question: 'Що відбувається з вкладеними даними?',
-                    answer: 'Вкладені об’єкти та масиви розгортаються в текст у своїй клітинці. Глибоко вкладений JSON краще вивчати в коді, ніж у таблиці.'
+                    answer: 'Перенесіть вкладені значення в поля верхнього рівня. Наприклад, запишіть місто з об’єкта з адресою в поле address_city.'
                 }
             ],
             backLink: 'Усі конвертери'
@@ -2414,14 +2414,14 @@ export const convertModePages = {
     },
     'xlsx-to-json': {
         en: {
-            title: 'Convert XLSX to JSON Online Free | ShotEasy',
-            description: 'Convert Excel XLSX spreadsheets to JSON data online, free, in your browser. Turn tables into API-ready data, nothing uploaded.',
-            keywords: 'xlsx to json, convert xlsx to json, excel to json, xlsx to json online',
-            h1: 'Convert XLSX to JSON',
-            eyebrow: 'XLSX to JSON converter',
+            title: 'Excel to JSON Converter – Export XLSX Worksheets | ShotEasy',
+            description: 'Convert Excel to JSON using column headers as keys. Save the first XLSX worksheet or export all sheets, including hidden ones, as separate JSON files.',
+            keywords: 'Excel to JSON, XLSX to JSON converter, Excel rows to JSON array',
+            h1: 'Excel to JSON Converter',
+            eyebrow: 'Tables and JSON',
             intro: [
-                'Spreadsheets hold data humans can read; JSON holds data code can read. Converting an XLSX to JSON turns a table into structured data an app, API or script can consume directly.',
-                'Drop in an .xlsx file and download a .json — free, in your browser, with nothing uploaded.',
+                'Turn the first worksheet into JSON using its headers as keys.',
+                'Exporting all sheets includes hidden sheets.',
             ],
             sections: [
                 {
@@ -2441,36 +2441,36 @@ export const convertModePages = {
                 {
                     title: 'How the conversion works',
                     body: [
-                        'The workbook is parsed in the browser with SheetJS: the first sheet’s first row becomes the field names, and each following row becomes one JSON object.',
-                        'Only the first sheet is converted, and formulas are replaced by their calculated values. Nothing is uploaded.',
+                        'The first row on each worksheet supplies the field names. Each subsequent data row becomes one object in the JSON array.',
+                        'For more than one sheet, download the ZIP and check its contents before sharing. The all-sheets option includes hidden sheets.',
                     ],
                 },
             ],
             faq: [
                 {
                     question: 'Is converting XLSX to JSON free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'Which sheet is converted?',
-                    answer: 'The first sheet of the workbook. If your data is on another sheet, move it to the first position in Excel before converting.',
+                    answer: 'The first sheet is selected by default. Enable all sheets to export one JSON file per sheet, including hidden ones.',
                 },
                 {
                     question: 'Will formulas survive?',
-                    answer: 'No — formulas are replaced by their calculated values. JSON stores data only, so any formula becomes the number or text it produced.',
+                    answer: 'The converter does not recalculate formulas. Recalculate the workbook in Excel and save it before exporting so the latest values are available.',
                 },
             ],
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать XLSX в JSON онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте таблицы Excel XLSX в данные JSON онлайн, бесплатно, в браузере. Превращайте таблицы в данные, готовые для API, без загрузки на сервер.',
-            keywords: 'xlsx в json, конвертировать xlsx в json, excel в json, xlsx в json онлайн',
-            h1: 'Конвертировать XLSX в JSON',
-            eyebrow: 'Конвертер XLSX в JSON',
+            title: 'Excel в JSON онлайн – конвертер таблиц XLSX | ShotEasy',
+            description: 'Преобразуйте строки Excel в объекты JSON с ключами из заголовков столбцов. Экспортируйте первый лист XLSX или все листы, включая скрытые, в отдельные файлы.',
+            keywords: 'Excel в JSON, XLSX в JSON, таблица Excel в массив JSON',
+            h1: 'Конвертер Excel в JSON',
+            eyebrow: 'Таблицы и JSON',
             intro: [
-                'Таблицы хранят данные, которые читают люди; JSON хранит данные, которые читает код. Конвертация XLSX в JSON превращает таблицу в структурированные данные, которые приложение, API или скрипт могут использовать напрямую.',
-                'Перетащите файл .xlsx и скачайте .json — бесплатно, в браузере, без загрузки.',
+                'Заголовки столбцов первого листа станут ключами JSON.',
+                'При экспорте всех листов учитываются и скрытые.',
             ],
             sections: [
                 {
@@ -2490,36 +2490,36 @@ export const convertModePages = {
                 {
                     title: 'Как работает конвертация',
                     body: [
-                        'Книга разбирается в браузере с помощью SheetJS: первая строка первого листа становится именами полей, а каждая следующая строка — одним объектом JSON.',
-                        'Конвертируется только первый лист, а формулы заменяются их вычисленными значениями. Ничего не загружается.',
+                        'Первая строка каждого листа задаёт имена полей. Каждая следующая строка данных становится объектом в массиве JSON.',
+                        'Если листов несколько, скачайте ZIP и проверьте его содержимое перед отправкой. При экспорте всех листов учитываются и скрытые.',
                     ],
                 },
             ],
             faq: [
                 {
                     question: 'Конвертация XLSX в JSON бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Какой лист конвертируется?',
-                    answer: 'Первый лист книги. Если ваши данные на другом листе, переместите его на первую позицию в Excel перед конвертацией.',
+                    answer: 'По умолчанию сохраняется первый лист. Включите экспорт всех листов, чтобы получить отдельный файл JSON для каждого листа, включая скрытые.',
                 },
                 {
                     question: 'Сохранятся ли формулы?',
-                    answer: 'Нет — формулы заменяются их вычисленными значениями. JSON хранит только данные, поэтому любая формула становится числом или текстом, который она выдала.',
+                    answer: 'Конвертер не пересчитывает формулы. Перед экспортом пересчитайте книгу в Excel и сохраните её, чтобы в файле были актуальные значения.',
                 },
             ],
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати XLSX у JSON онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте таблиці Excel XLSX у дані JSON онлайн, безкоштовно, у браузері. Перетворюйте таблиці на дані, готові для API, без завантаження на сервер.',
-            keywords: 'xlsx у json, конвертувати xlsx у json, excel у json, xlsx у json онлайн',
-            h1: 'Конвертувати XLSX у JSON',
-            eyebrow: 'Конвертер XLSX у JSON',
+            title: 'Excel у JSON онлайн – конвертер таблиць XLSX | ShotEasy',
+            description: 'Перетворіть рядки Excel на об’єкти JSON з ключами із заголовків стовпців. Збережіть перший аркуш XLSX або всі, включно з прихованими, в окремі файли.',
+            keywords: 'Excel у JSON, XLSX у JSON, таблиця Excel у масив JSON',
+            h1: 'Конвертер Excel у JSON',
+            eyebrow: 'Таблиці та JSON',
             intro: [
-                'Таблиці зберігають дані, які читають люди; JSON зберігає дані, які читає код. Конвертація XLSX у JSON перетворює таблицю на структуровані дані, які програма, API або скрипт можуть використовувати напряму.',
-                'Перетягніть файл .xlsx і завантажте .json — безкоштовно, у браузері, без завантаження.'
+                'Заголовки стовпців першого аркуша стануть ключами JSON.',
+                'Експорт усіх аркушів охоплює й приховані.',
             ],
             sections: [
                 {
@@ -2539,23 +2539,23 @@ export const convertModePages = {
                 {
                     title: 'Як працює конвертація',
                     body: [
-                        'Книга розбирається в браузері за допомогою SheetJS: перший рядок першого аркуша стає іменами полів, а кожен наступний рядок — одним об’єктом JSON.',
-                        'Конвертується лише перший аркуш, а формули замінюються їхніми обчисленими значеннями. Нічого не завантажується.'
+                        'Перший рядок кожного аркуша задає назви полів. Кожен наступний рядок даних стає об’єктом у масиві JSON.',
+                        'Якщо аркушів кілька, завантажте ZIP і перевірте його вміст перед надсиланням. Експорт усіх аркушів охоплює й приховані.'
                     ]
                 }
             ],
             faq: [
                 {
                     question: 'Конвертація XLSX у JSON безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Який аркуш конвертується?',
-                    answer: 'Перший аркуш книги. Якщо ваші дані на іншому аркуші, перемістіть його на першу позицію в Excel перед конвертацією.'
+                    answer: 'Типово зберігається перший аркуш. Виберіть усі аркуші, щоб отримати окремий файл JSON для кожного, зокрема прихованого.'
                 },
                 {
                     question: 'Чи збережуться формули?',
-                    answer: 'Ні — формули замінюються їхніми обчисленими значеннями. JSON зберігає лише дані, тому будь-яка формула стає числом або текстом, який вона видала.'
+                    answer: 'Конвертер не переобчислює формули. Перед експортом переобчисліть книгу в Excel та збережіть її, щоб у файлі були актуальні значення.'
                 }
             ],
             backLink: 'Усі конвертери'
@@ -2563,14 +2563,14 @@ export const convertModePages = {
     },
     'tsv-to-csv': {
         en: {
-            title: 'Convert TSV to CSV Online Free | ShotEasy',
-            description: 'Convert TSV (tab-separated) files to CSV online, free, in your browser. One separator swap for any spreadsheet app, nothing uploaded.',
-            keywords: 'tsv to csv, convert tsv to csv, tab separated to csv, tsv to csv online',
-            h1: 'Convert TSV to CSV',
-            eyebrow: 'TSV to CSV converter',
+            title: 'TSV to CSV Converter – Change Tabs to Commas | ShotEasy',
+            description: 'Convert a tab-separated TSV file to comma-separated CSV online. Values with commas are quoted to keep them in one column. All processing runs in your browser.',
+            keywords: 'TSV to CSV, TSV to CSV converter, tab separated to comma separated',
+            h1: 'TSV to CSV Converter',
+            eyebrow: 'Spreadsheets',
             intro: [
-                'TSV and CSV hold the same table — only the separator differs: tabs in TSV, commas in CSV. Many apps export TSV, but most tools expect CSV.',
-                'Drop in a .tsv file and download a .csv — free, in your browser, with nothing uploaded.',
+                'Choose a tab-separated file to save as CSV.',
+                'Fields containing commas stay in one column.',
             ],
             sections: [
                 {
@@ -2598,7 +2598,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Is converting TSV to CSV free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'Will my data change?',
@@ -2612,14 +2612,14 @@ export const convertModePages = {
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать TSV в CSV онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте файлы TSV (с разделителем-табуляцией) в CSV онлайн, бесплатно, в браузере. Одна замена разделителя для любого табличного приложения, без загрузки на сервер.',
-            keywords: 'tsv в csv, конвертировать tsv в csv, tab separated в csv, tsv в csv онлайн',
-            h1: 'Конвертировать TSV в CSV',
-            eyebrow: 'Конвертер TSV в CSV',
+            title: 'TSV в CSV онлайн – заменить табуляцию запятыми | ShotEasy',
+            description: 'Преобразуйте TSV в CSV в браузере. Табуляцию заменят запятые, а значения с запятыми будут заключены в кавычки, чтобы остаться в одном столбце.',
+            keywords: 'TSV в CSV, конвертер TSV в CSV, заменить табуляцию запятыми',
+            h1: 'Конвертер TSV в CSV',
+            eyebrow: 'Электронные таблицы',
             intro: [
-                'TSV и CSV хранят одну и ту же таблицу — отличается только разделитель: табуляция в TSV, запятые в CSV. Многие приложения выгружают TSV, но большинство инструментов ждут CSV.',
-                'Перетащите файл .tsv и скачайте .csv — бесплатно, в браузере, без загрузки.',
+                'Выберите файл с разделителями табуляции.',
+                'Значения с запятыми останутся в одном столбце.',
             ],
             sections: [
                 {
@@ -2647,7 +2647,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертация TSV в CSV бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Изменятся ли мои данные?',
@@ -2661,14 +2661,14 @@ export const convertModePages = {
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати TSV у CSV онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте файли TSV (з роздільником-табуляцією) у CSV онлайн, безкоштовно, у браузері. Одна заміна роздільника для будь-якої табличної програми, без завантаження на сервер.',
-            keywords: 'tsv у csv, конвертувати tsv у csv, tab separated у csv, tsv у csv онлайн',
-            h1: 'Конвертувати TSV у CSV',
-            eyebrow: 'Конвертер TSV у CSV',
+            title: 'TSV у CSV онлайн – замінити табуляцію комами | ShotEasy',
+            description: 'Перетворіть TSV на CSV у браузері. Замість табуляції будуть коми, а значення з комами потраплять у лапки, щоб залишитися в одному стовпці.',
+            keywords: 'TSV у CSV, конвертер TSV у CSV, замінити табуляцію комами',
+            h1: 'Конвертер TSV у CSV',
+            eyebrow: 'Електронні таблиці',
             intro: [
-                'TSV і CSV зберігають одну й ту саму таблицю — відрізняється лише роздільник: табуляція в TSV, коми в CSV. Багато програм вивантажують TSV, але більшість інструментів чекають CSV.',
-                'Перетягніть файл .tsv і завантажте .csv — безкоштовно, у браузері, без завантаження.'
+                'Виберіть файл із роздільниками табуляції.',
+                'Значення з комами залишаться в одному стовпці.',
             ],
             sections: [
                 {
@@ -2696,7 +2696,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертація TSV у CSV безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Чи зміняться мої дані?',
@@ -2712,14 +2712,14 @@ export const convertModePages = {
     },
     'tsv-to-xlsx': {
         en: {
-            title: 'Convert TSV to XLSX Online Free | ShotEasy',
-            description: 'Convert TSV (tab-separated) files to Excel XLSX spreadsheets online, free, in your browser. Open data exports in Excel, nothing uploaded.',
-            keywords: 'tsv to xlsx, convert tsv to xlsx, tsv to excel, tsv to xlsx online',
-            h1: 'Convert TSV to XLSX',
-            eyebrow: 'TSV to XLSX converter',
+            title: 'TSV to Excel Converter – Save as XLSX | ShotEasy',
+            description: 'Convert TSV to Excel online for free. Turn tab-separated data into XLSX columns without adjusting import settings or installing Excel.',
+            keywords: 'TSV to Excel, convert TSV to Excel, TSV to XLSX converter',
+            h1: 'TSV to Excel Converter',
+            eyebrow: 'Spreadsheets',
             intro: [
-                'TSV files are plain text, and Excel opens them awkwardly. Converting to XLSX gives you a real spreadsheet that opens correctly, with numbers and dates intact.',
-                'Drop in a .tsv file and download an .xlsx — free, in your browser, with nothing uploaded.',
+                'Choose a TSV file to create an Excel workbook.',
+                'Tabs separate the values into columns automatically.',
             ],
             sections: [
                 {
@@ -2747,7 +2747,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Is converting TSV to XLSX free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'Will my numbers and dates stay correct?',
@@ -2761,14 +2761,14 @@ export const convertModePages = {
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать TSV в XLSX онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте файлы TSV (с разделителем-табуляцией) в таблицы Excel XLSX онлайн, бесплатно, в браузере. Открывайте выгрузки данных в Excel, без загрузки на сервер.',
-            keywords: 'tsv в xlsx, конвертировать tsv в xlsx, tsv в excel, tsv в xlsx онлайн',
-            h1: 'Конвертировать TSV в XLSX',
-            eyebrow: 'Конвертер TSV в XLSX',
+            title: 'TSV в Excel онлайн – конвертер TSV в XLSX | ShotEasy',
+            description: 'Преобразуйте TSV в Excel бесплатно. Сохраните текст с табуляцией как таблицу XLSX с отдельными столбцами без настройки импорта и установки Excel.',
+            keywords: 'TSV в Excel, TSV в XLSX, конвертер TSV в Excel',
+            h1: 'Конвертер TSV в Excel',
+            eyebrow: 'Электронные таблицы',
             intro: [
-                'Файлы TSV — это обычный текст, и Excel открывает их неуклюже. Конвертация в XLSX даёт настоящую таблицу, которая открывается корректно, с сохранёнными числами и датами.',
-                'Перетащите файл .tsv и скачайте .xlsx — бесплатно, в браузере, без загрузки.',
+                'Выберите файл TSV для создания таблицы XLSX.',
+                'Табуляция разделит значения по столбцам.',
             ],
             sections: [
                 {
@@ -2796,7 +2796,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертация TSV в XLSX бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Сохранятся ли числа и даты корректно?',
@@ -2810,14 +2810,14 @@ export const convertModePages = {
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати TSV у XLSX онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте файли TSV (з роздільником-табуляцією) у таблиці Excel XLSX онлайн, безкоштовно, у браузері. Відкривайте вивантаження даних в Excel, без завантаження на сервер.',
-            keywords: 'tsv у xlsx, конвертувати tsv у xlsx, tsv у excel, tsv у xlsx онлайн',
-            h1: 'Конвертувати TSV у XLSX',
-            eyebrow: 'Конвертер TSV у XLSX',
+            title: 'TSV в Excel онлайн – конвертер TSV у XLSX | ShotEasy',
+            description: 'Перетворіть TSV на таблицю Excel безкоштовно. Збережіть текст із роздільниками табуляції у стовпцях XLSX без налаштування імпорту та встановлення Excel.',
+            keywords: 'TSV в Excel, TSV у XLSX, конвертер TSV в Excel',
+            h1: 'Конвертер TSV в Excel',
+            eyebrow: 'Електронні таблиці',
             intro: [
-                'Файли TSV — це звичайний текст, і Excel відкриває їх незграбно. Конвертація у XLSX дає справжню таблицю, яка відкривається коректно, зі збереженими числами та датами.',
-                'Перетягніть файл .tsv і завантажте .xlsx — безкоштовно, у браузері, без завантаження.'
+                'Виберіть файл TSV для створення таблиці XLSX.',
+                'Табуляція розділить значення на стовпці.',
             ],
             sections: [
                 {
@@ -2845,7 +2845,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертація TSV у XLSX безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Чи збережуться числа та дати коректно?',
@@ -2861,14 +2861,14 @@ export const convertModePages = {
     },
     'md-to-html': {
         en: {
-            title: 'Convert Markdown to HTML Online Free | ShotEasy',
-            description: 'Convert Markdown files to HTML pages online, free, in your browser. Headings, lists, tables and code blocks rendered with markdown-it.',
-            keywords: 'markdown to html, convert md to html, markdown to html online, md converter, markdown converter',
-            h1: 'Convert Markdown to HTML',
-            eyebrow: 'Markdown to HTML converter',
+            title: 'Markdown to HTML Converter – Export a Web Page | ShotEasy',
+            description: 'Convert a Markdown file to a complete HTML page. Keep headings, tables, links and code blocks, then open the HTML in your browser. No upload required.',
+            keywords: 'Markdown to HTML, MD to HTML, Markdown file converter',
+            h1: 'Markdown to HTML Converter',
+            eyebrow: 'Documents for the web',
             intro: [
-                'Markdown is how READMEs, blog posts and docs are written — plain text with simple marks for headings, lists and links. Converting to HTML turns it into a page a browser can display.',
-                'Drop in a .md file and download a standalone .html page — free, in your browser, with nothing uploaded.',
+                'Choose a .md file and download a complete HTML page.',
+                'Keep linked images alongside the HTML file.',
             ],
             sections: [
                 {
@@ -2896,7 +2896,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Is converting Markdown to HTML free?',
-                    answer: 'Yes. Free, unlimited, and processed locally in your browser.',
+                    answer: 'Yes. You can convert files locally in your browser without an account. Large batches may require more memory than your device has.',
                 },
                 {
                     question: 'Do links and images survive?',
@@ -2904,20 +2904,20 @@ export const convertModePages = {
                 },
                 {
                     question: 'Can I put raw HTML in my Markdown?',
-                    answer: 'Yes. markdown-it passes raw HTML through, so mixed Markdown and HTML renders as you wrote it.',
+                    answer: 'Raw HTML tags appear as text. Use Markdown syntax for headings, links, lists and images that should render on the page.',
                 },
             ],
             backLink: 'All converters',
         },
         ru: {
-            title: 'Конвертировать Markdown в HTML онлайн бесплатно | ShotEasy',
-            description: 'Конвертируйте файлы Markdown в HTML-страницы онлайн, бесплатно, в браузере. Заголовки, списки, таблицы и блоки кода — с помощью markdown-it.',
-            keywords: 'markdown в html, конвертировать markdown в html, markdown в html онлайн, md конвертер, конвертер markdown',
-            h1: 'Конвертировать Markdown в HTML',
-            eyebrow: 'Конвертер Markdown в HTML',
+            title: 'Markdown в HTML онлайн – конвертер файлов MD | ShotEasy',
+            description: 'Преобразуйте Markdown в HTML в браузере. Сохраните заголовки, таблицы, ссылки и блоки кода из файла MD на готовой HTML-странице без отправки на сервер.',
+            keywords: 'Markdown в HTML, MD в HTML, конвертер Markdown',
+            h1: 'Конвертер Markdown в HTML',
+            eyebrow: 'Документы для веба',
             intro: [
-                'Markdown — это то, как пишутся README, посты в блогах и документы: простой текст с лёгкими пометками для заголовков, списков и ссылок. Конвертация в HTML превращает его в страницу, которую может показать браузер.',
-                'Перетащите файл .md и скачайте отдельную страницу .html — бесплатно, в браузере, без загрузки.',
+                'Выберите файл .md и скачайте готовую HTML-страницу.',
+                'Сохраните относительные пути к изображениям.',
             ],
             sections: [
                 {
@@ -2945,7 +2945,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертация Markdown в HTML бесплатна?',
-                    answer: 'Да. Бесплатно, без ограничений, обработка локально в браузере.',
+                    answer: 'Да. Файлы обрабатываются в браузере без регистрации. Объём одной партии зависит от доступной памяти устройства.',
                 },
                 {
                     question: 'Сохранятся ли ссылки и изображения?',
@@ -2953,20 +2953,20 @@ export const convertModePages = {
                 },
                 {
                     question: 'Можно ли вставлять сырой HTML в Markdown?',
-                    answer: 'Да. markdown-it пропускает сырой HTML, поэтому смешанный Markdown и HTML рендерится так, как вы написали.',
+                    answer: 'HTML-теги отобразятся как текст. Для заголовков, ссылок, списков и изображений используйте разметку Markdown.',
                 },
             ],
             backLink: 'Все конвертеры',
         },
         uk: {
-            title: 'Конвертувати Markdown у HTML онлайн безкоштовно | ShotEasy',
-            description: 'Конвертуйте файли Markdown у HTML-сторінки онлайн, безкоштовно, у браузері. Заголовки, списки, таблиці та блоки коду — за допомогою markdown-it.',
-            keywords: 'markdown у html, конвертувати markdown у html, markdown у html онлайн, md конвертер, конвертер markdown',
-            h1: 'Конвертувати Markdown у HTML',
-            eyebrow: 'Конвертер Markdown у HTML',
+            title: 'Markdown у HTML онлайн – конвертер файлів MD | ShotEasy',
+            description: 'Перетворіть Markdown на HTML у браузері. Збережіть заголовки, таблиці, посилання та блоки коду з файлу MD на готовій HTML-сторінці без передавання на сервер.',
+            keywords: 'Markdown у HTML, MD у HTML, конвертер Markdown',
+            h1: 'Конвертер Markdown у HTML',
+            eyebrow: 'Документи для вебу',
             intro: [
-                'Markdown — це те, як пишуться README, дописи в блогах і документи: простий текст із легкими позначками для заголовків, списків і посилань. Конвертація у HTML перетворює його на сторінку, яку може показати браузер.',
-                'Перетягніть файл .md і завантажте окрему сторінку .html — безкоштовно, у браузері, без завантаження.'
+                'Виберіть файл .md і завантажте готову HTML-сторінку.',
+                'Збережіть відносні шляхи до зображень.',
             ],
             sections: [
                 {
@@ -2994,7 +2994,7 @@ export const convertModePages = {
             faq: [
                 {
                     question: 'Конвертація Markdown у HTML безкоштовна?',
-                    answer: 'Так. Безкоштовно, без обмежень, обробка локально в браузері.'
+                    answer: 'Так. Файли обробляються у браузері без реєстрації. Розмір однієї партії залежить від доступної пам’яті пристрою.'
                 },
                 {
                     question: 'Чи збережуться посилання та зображення?',
@@ -3002,7 +3002,7 @@ export const convertModePages = {
                 },
                 {
                     question: 'Чи можна вставляти сирий HTML у Markdown?',
-                    answer: 'Так. markdown-it пропускає сирий HTML, тому змішаний Markdown і HTML рендериться так, як ви написали.'
+                    answer: 'HTML-теги відобразяться як текст. Для заголовків, посилань, списків і зображень використовуйте розмітку Markdown.'
                 }
             ],
             backLink: 'Усі конвертери'

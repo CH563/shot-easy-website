@@ -1,3 +1,4 @@
+import { UploadAction } from './UploadAction';
 import React, { useMemo, useRef, useState } from 'react';
 import { Icon } from './Icons';
 import { audioCodecArgs, isAudioExtension } from '@lib/audioConvert';
@@ -380,7 +381,10 @@ export default function VideoConvert({ copy = {} }) {
     const [file, setFile] = useState(null);
     const [inputUrl, setInputUrl] = useState('');
     const [meta, setMeta] = useState({ duration: 0, width: 0, height: 0 });
-    const [operation, setOperation] = useState('convert');
+    const [operation, setOperation] = useState(() => {
+        const requested = new URLSearchParams(location.search).get('mode');
+        return OPERATIONS.find(item => item.id === requested)?.id || 'convert';
+    });
     const [status, setStatus] = useState('idle');
     const [ffmpegLoaded, setFfmpegLoaded] = useState(false);
     const [progress, setProgress] = useState(0);
@@ -950,7 +954,7 @@ export default function VideoConvert({ copy = {} }) {
                             </div>
                         ) : (
                             <div className="flex min-h-[320px] flex-col items-center justify-center">
-                                <Icon name="UploadCloud" size={34} className="mb-2 inline-flex text-blue-600" />
+                                <button type="button" className="mb-3"><UploadAction /></button>
                                 <p className="text-sm font-bold text-slate-700">{t.upload}</p>
                                 <p className="mt-1 text-xs text-slate-400">{t.uploadHint}</p>
                             </div>

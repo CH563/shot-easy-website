@@ -3,7 +3,7 @@ export default {
     noSign: 'No sign up required.',
     online: 'A faster way to edit photos online',
     free: 'for free',
-    extension: 'Get ShotEasy extension for free',
+    extension: 'Get the free ShotEasy extension',
     coming: 'Coming soon',
     capture: 'Capture a visible screen, selected area, browser tab, or full page in a few clicks.',
     instantly: 'Edit and improve your screenshots instantly.',

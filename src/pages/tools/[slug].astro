@@ -1,0 +1,10 @@
+---
+import ToolPage from '@components/tools/ToolPage.astro';
+import { workspaces } from '@lib/toolRegistry';
+
+if (!workspaces.some(tool => tool.slug === Astro.params.slug)) {
+    const page = await Astro.rewrite('/404/');
+    return new Response(page.body, { status: 404, headers: page.headers });
+}
+---
+<ToolPage />

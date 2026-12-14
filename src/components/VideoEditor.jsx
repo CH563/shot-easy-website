@@ -1,3 +1,4 @@
+import { UploadAction } from './UploadAction';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from './Icons';
 import { loadFFmpegWithProgress } from '@lib/ffmpegLoader';
@@ -480,7 +481,7 @@ export default function VideoEditor({ copy }) {
                                 event.target.value = '';
                             }}
                         />
-                        <Icon name="Clapperboard" size={34} className="mb-2 inline-flex text-blue-600" />
+                        <button type="button" className="mb-3"><UploadAction kind="files" /></button>
                         <p className="text-sm font-bold text-slate-700">{timeline.clips.length ? t.addMore : t.upload}</p>
                         <p className="mt-1 text-xs text-slate-400">{t.uploadHint}</p>
                     </div>

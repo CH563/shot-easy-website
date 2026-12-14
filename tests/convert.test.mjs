@@ -140,3 +140,18 @@ test('decodeTiffRgba reads a minimal uncompressed TIFF', async () => {
         255, 255, 255, 255,
     ]);
 });
+
+test('multi-sheet exports keep separate CSV and JSON outputs and default to one sheet', async () => {
+    const { convertDataFiles } = await import('../src/lib/dataConvert.js');
+    const book = XLSX.utils.book_new();
+    for (const value of ['First', 'Second']) {
+        XLSX.utils.book_append_sheet(book, XLSX.utils.json_to_sheet([{ name: value }]), value);
+    }
+    const file = new File([XLSX.write(book, { bookType: 'xlsx', type: 'array' })], 'Report.xlsx');
+    assert.equal((await convertDataFiles(file, 'csv')).length, 1);
+    const csv = await convertDataFiles(file, 'csv', true);
+    assert.deepEqual(csv.map(part => part.name), ['Report-1-First.csv', 'Report-2-Second.csv']);
+    assert.equal(await csv[1].blob.text(), 'name\nSecond');
+    const data = await convertDataFiles(file, 'json', true);
+    assert.deepEqual(JSON.parse(await data[1].blob.text()), [{ name: 'Second' }]);
+});

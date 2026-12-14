@@ -1,26 +1,27 @@
-import React, { useState, useRef } from 'react';
+import React from 'react';
 import { Upload } from 'antd';
-import { Icon } from './Icons'
-import { supportImg, modKey } from '../lib/utils';
+import { modKey, supportImg } from '../lib/utils';
+import { uploadCopy } from '@lib/uploadCopy';
+import { UploadAction } from './UploadAction';
 
-const { Dragger } = Upload;
-
-export const UploadDragger = ({beforeUpload, accept, desc, title, pasteHint, ...props}) => {
-    const key = modKey();
+export function UploadDragger({ accept, desc, kind = 'image', rootClassName = '', ...props }) {
+    const copy = uploadCopy(document.documentElement.lang);
     return (
-        <Dragger
+        <Upload.Dragger
             accept={accept || supportImg.join(',')}
             name="file"
             showUploadList={false}
-            beforeUpload={beforeUpload}
             {...props}
-            rootClassName="p-4 rounded-md bg-white shadow-md"
+            rootClassName={'file-drop ' + rootClassName}
         >
-            <div className="p-4">
-                <p className="text-2xl"><Icon name="ImagePlus" size={32} className="opacity-60" /></p>
-                <p className="text-sm px-4">{title || 'Click or Drag image to this area'}<br />{pasteHint === '' ? null : pasteHint || <>or <span className="bg-slate-200 inline-block rounded-md px-1">{key}</span> <span className="bg-slate-200 inline-block rounded-md px-1">C</span> Paste here</>}</p>
-                {desc && <p className="text-sm p-4 pb-0 opacity-70">{desc}</p>}
+            <div className="upload-prompt">
+                <UploadAction kind={kind} />
+                <div className="upload-gesture">
+                    <span>{copy.drop} {copy.paste}</span>
+                    <span className="upload-keys"><kbd>{modKey()}</kbd> + <kbd>V</kbd></span>
+                </div>
+                {desc && <div className="upload-formats">{desc}</div>}
             </div>
-        </Dragger>
-    )
-};
+        </Upload.Dragger>
+    );
+}
