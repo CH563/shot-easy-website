@@ -156,7 +156,22 @@ export function estimateMergeMemoryRisk(input: {
   return { ok: true };
 }
 
-/** Reverses a mono Float32Array PCM buffer cleanly. */
+// WebCodecs can reject stereo AAC at 128 kbps for low-rate sources such as
+// 16 kHz speech. Probe the exact settings that both video editors will encode.
+export const VIDEO_AUDIO_RATE = 48_000;
+export const VIDEO_AUDIO_BITRATE = 128_000;
+
+export async function videoEncoders(width: number, height: number, audio: boolean) {
+  const options = { sampleRate: VIDEO_AUDIO_RATE, numberOfChannels: 2, bitrate: VIDEO_AUDIO_BITRATE };
+  if (await canEncodeVideo('avc', { width, height }) && (!audio || await canEncodeAudio('aac', options))) {
+    return { mp4: true, audioCodec: audio ? 'aac' as const : null };
+  }
+  if (await canEncodeVideo('vp9', { width, height }) && (!audio || await canEncodeAudio('opus', options))) {
+    return { mp4: false, audioCodec: audio ? 'opus' as const : null };
+  }
+  throw new LocalError('NO_VIDEO_ENCODER');
+}
+
 /** Linearly resamples mono PCM from one sample rate to another (e.g. 44.1 kHz -> 48 kHz). */
 export function resamplePcmRate(samples: Float32Array, fromRate: number, toRate: number): Float32Array {
   if (!samples.length || fromRate <= 0 || toRate <= 0 || fromRate === toRate) return samples.slice();
@@ -173,6 +188,7 @@ export function resamplePcmRate(samples: Float32Array, fromRate: number, toRate:
   return out;
 }
 
+/** Reverses a mono Float32Array PCM buffer cleanly. */
 export function reversePcmChannel(samples: Float32Array): Float32Array {
   const out = new Float32Array(samples.length);
   for (let i = 0; i < samples.length; i++) out[i] = samples[samples.length - 1 - i];
@@ -233,13 +249,8 @@ export async function mergeAndTransformVideos(files: File[], job: VideoMergeJob)
   const speed = clampSpeed(job.speed ?? 1);
   const { width, height } = resolveCanvasSize(metas[0].width, metas[0].height, job.aspect, job.maxHeight);
 
-  const mp4 = await canEncodeVideo('avc', { width, height });
-  if (!mp4 && !(await canEncodeVideo('vp9', { width, height }))) {
-    throw new LocalError('NO_VIDEO_ENCODER');
-  }
-
   const anyAudio = !job.mute && metas.some((m) => m.hasAudio);
-  const audioCodec = anyAudio && (await canEncodeAudio(mp4 ? 'aac' : 'opus')) ? (mp4 ? 'aac' : 'opus') : null;
+  const { mp4, audioCodec } = await videoEncoders(width, height, anyAudio);
 
   const target = new BufferTarget();
   const output = new Output({
@@ -257,7 +268,7 @@ export async function mergeAndTransformVideos(files: File[], job: VideoMergeJob)
 
   let audioSource: AudioSampleSource | null = null;
   if (audioCodec) {
-    audioSource = new AudioSampleSource({ codec: audioCodec, bitrate: 128_000 });
+    audioSource = new AudioSampleSource({ codec: audioCodec, bitrate: VIDEO_AUDIO_BITRATE });
     output.addAudioTrack(audioSource);
   }
 
@@ -372,7 +383,7 @@ export async function mergeAndTransformVideos(files: File[], job: VideoMergeJob)
     }
 
     if (audioSource && audioChunks.some((c) => c.sampleRate)) {
-      const sr = audioChunks.find((c) => c.sampleRate)!.sampleRate;
+      const sr = VIDEO_AUDIO_RATE;
       // Same rate for every clip, and exactly as long as the clip's video (silence where there was none).
       const normalized = audioChunks.map((c) => {
         const length = Math.round(c.seconds * sr);
@@ -411,8 +422,11 @@ export async function mergeAndTransformVideos(files: File[], job: VideoMergeJob)
           sampleRate: sr,
           timestamp: pos / sr,
         });
-        await audioSource.add(sample);
-        sample.close();
+        try {
+          await audioSource.add(sample);
+        } finally {
+          sample.close();
+        }
       }
     }
 

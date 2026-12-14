@@ -1,10 +1,20 @@
-// Only model weights are fetched from the pinned public release. Verify the
-// assembled file against our local manifest before saving it for inference.
-const release = 'https://raw.githubusercontent.com/kingrishabdugar/fizzdoc/64d88072ad870606c243999a5003064c64fbb37e/public';
+import { modelSource } from './modelSource';
 
-export function modelPart(url: string) {
-  const { pathname } = new URL(url);
-  return pathname.includes('/ort/') ? url : release + pathname;
+export type Wanted = { url: string; size: number; parts: string[]; sha256?: string };
+interface Manifest {
+  mirrored?: boolean;
+  files: { path: string; size: number; parts: string[]; sha256: string }[];
+}
+
+export async function listing(base: string): Promise<Wanted[]> {
+  const manifest: Manifest = await (await fetch(base + 'manifest.json')).json();
+  const source = manifest.mirrored ? base : modelSource + new URL(base).pathname.slice(1);
+  return manifest.files.map(file => ({
+    url: base + file.path,
+    size: file.size,
+    sha256: file.sha256,
+    parts: file.parts.map(part => source + part),
+  }));
 }
 
 export async function cacheModel(cache: Cache, file: { url: string; sha256?: string }, chunks: Uint8Array[]) {

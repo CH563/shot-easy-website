@@ -549,7 +549,7 @@ export function paragraphsFromLines(lines: Line[]): DocParagraph[] {
 }
 
 // Control characters are legal in PDF text but not in XML 1.0; Word refuses files that contain them.
-const XML_ESCAPE = (s: string) => escapeHtml(s.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, '')).replace(/\n/g, '</w:t></w:r><w:r><w:br/><w:r><w:t xml:space="preserve">');
+const XML_ESCAPE = (s: string) => escapeHtml(s.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, '')).replace(/\r\n?|\n/g, '</w:t><w:br/><w:t xml:space="preserve">');
 
 type Style = 'Title' | 'Heading1' | 'Heading2' | 'Heading3';
 
@@ -592,6 +592,11 @@ const RELS_ROOT_DOCX = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
 <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>
 <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>
+</Relationships>`;
+
+const RELS_DOCUMENT_DOCX = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
 </Relationships>`;
 
 const coreXmlFor = (title: string) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -646,6 +651,7 @@ export function buildDocxPackage(pages: DocParagraph[][], pageSize: { widthPt: n
     '[Content_Types].xml': strToU8(CONTENT_TYPES_DOCX),
     '_rels/.rels': strToU8(RELS_ROOT_DOCX),
     'word/document.xml': strToU8(documentXml),
+    'word/_rels/document.xml.rels': strToU8(RELS_DOCUMENT_DOCX),
     'word/styles.xml': strToU8(DOCX_STYLES_XML),
     'docProps/core.xml': strToU8(coreXmlFor(title)),
     'docProps/app.xml': strToU8(appXml(words, pageCount)),

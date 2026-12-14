@@ -20,6 +20,6 @@ The metadata JSON files contain only the fields used in this integration.
 
 PDF operations use browser workers. Conversions that use the browser print dialog require the user to choose Save as PDF. The separate image text selection mode uses English Tesseract data. The original OCR editor remains available.
 
-Speech recognition and background removal download model parts from a pinned upstream revision on first use. The expected hashes live in `public/whisper` and `public/bg`. Change the revision, manifests and worker cache names together when upgrading. The local WASM runtime and OCR assets are emitted by [the Vite plugin](../../../integrations/tool-assets.mjs).
+Speech recognition and background removal download model parts on first use. Vercel builds [mirror](../../../integrations/tool-models.mjs) Whisper Tiny and U²-Net small on the site after checking each file's SHA-256 digest. Set `SHOTEASY_MIRROR_MODELS=1` to enable this for local builds or `0` to skip it on Vercel. If the mirror is unavailable at build time, the browser uses the pinned upstream revision. The browser checks the assembled files in both cases. Change the revision, manifests in `public/whisper` and `public/bg`, and worker cache names together when upgrading. The local WASM, OCR and FFmpeg assets are emitted by [the Vite plugin](../../../integrations/tool-assets.mjs).
 
 Device transfer uses a WebRTC connection after pairing. Files go to the selected peer. The camera and audio recorder require user permission and a secure context.

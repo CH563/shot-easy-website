@@ -76,7 +76,8 @@ export function liteDevice(): boolean {
   return (
     nav.userAgentData?.mobile === true ||
     /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
-    (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 820) // iPads that say "Mac"
+    // Some mobile browsers expose a desktop UA and only one touch point.
+    (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 820)
   );
 }
 

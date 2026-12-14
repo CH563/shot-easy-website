@@ -1,6 +1,7 @@
 /* FizzDrop: one centred column, big QR codes, a list of what went each way. */
 .drop-stage {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 14px;
   max-width: 560px;
@@ -12,15 +13,10 @@
   font-size: 0.9rem;
   color: var(--muted);
 }
-.drop-pill {
-  display: inline-block;
-  padding: 1px 8px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.drop-stage > * {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .drop-lede {
   margin: 0;
@@ -92,6 +88,7 @@
 }
 .drop-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   width: 100%;
   margin: 0;

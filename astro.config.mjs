@@ -6,6 +6,7 @@ import react from "@astrojs/react";
 import wasm from "vite-plugin-wasm";
 
 import { speechRuntime, toolAssets, webgpu } from "./integrations/tool-assets.mjs";
+import { toolModels } from "./integrations/tool-models.mjs";
 import { workspaces, workspaceLocales } from "./src/lib/toolRegistry.js";
 import sitemap from "@astrojs/sitemap";
 import { CONFIG, LANGUAGES_CODE } from "./src/lib/config";
@@ -224,7 +225,7 @@ export default defineConfig({
       defaultLocale: "en",
       locales: LANGUAGES_CODE
     }
-  }), directSitemap],
+  }), directSitemap, toolModels],
   output: "server",
   vite: {
     plugins: [wasm(), toolAssets(), speechRuntime()],

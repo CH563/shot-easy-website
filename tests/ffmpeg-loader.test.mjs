@@ -1,7 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { progressForBytes } from '../src/lib/ffmpegLoader.js';
+import { progressForBytes, FFMPEG_CORE_BASE } from '../src/lib/ffmpegLoader.js';
+import { toolAssets } from '../integrations/tool-assets.mjs';
+
+test('the loader uses the packaged ESM core and matching WASM at same-origin URLs', () => {
+  const { dependencies } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.equal(FFMPEG_CORE_BASE, '/ffmpeg/' + dependencies['@ffmpeg/core']);
+  const files = new Map();
+  toolAssets().generateBundle.call({
+    emitFile({ fileName, source }) {
+      if (fileName.startsWith('ffmpeg/')) files.set('/' + fileName, source);
+    },
+  });
+  for (const ext of ['js', 'wasm']) {
+    const asset = files.get(FFMPEG_CORE_BASE + '/ffmpeg-core.' + ext);
+    const source = new URL('../node_modules/@ffmpeg/core/dist/esm/ffmpeg-core.' + ext, import.meta.url);
+    assert.ok(asset?.equals(readFileSync(source)));
+  }
+});
 
 test('progressForBytes maps bytes into the requested percentage band', () => {
   assert.equal(progressForBytes(0, 100, 12, 90), 12);

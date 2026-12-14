@@ -1,5 +1,5 @@
 // Adapted for ShotEasy: on-demand models with local integrity checks.
-import { cacheModel, modelPart } from './models';
+import { cacheModel, listing, type Wanted } from './models';
 // Adapted for ShotEasy from Fizzdoc by Rishab Dugar (Apache-2.0). See README.md.
 // Whisper runs in a worker. The first run caches verified public weights
 // and our same-origin WASM runtime. The audio stays in this browser.
@@ -23,16 +23,11 @@ const CACHE = 'shoteasy-speech-64d88072-ort1311';
 const WINDOW = 30;
 const STRIDE = 5;
 
-interface Manifest {
-  files: { path: string; size: number; parts: string[]; sha256?: string }[];
-}
-
 /** Downloads whatever isn't cached yet, reporting bytes as they arrive. */
 async function setUp(cache: Cache) {
-  const manifest: Manifest = await (await fetch(`${BASE}${MODEL}/manifest.json`)).json();
   const wasmSize = 14_300_000; // for the progress bar only; the host sends no Content-Length to read it from
-  const wanted = [
-    ...manifest.files.map((file) => ({ url: `${BASE}${MODEL}/${file.path}`, size: file.size, sha256: file.sha256, parts: file.parts.map((p) => `${BASE}${MODEL}/${p}`) })),
+  const wanted: Wanted[] = [
+    ...await listing(`${BASE}${MODEL}/`),
     { url: WASM, size: wasmSize, parts: [WASM] },
   ];
   const missing = [];
@@ -41,10 +36,12 @@ async function setUp(cache: Cache) {
   const total = wanted.reduce((sum, file) => sum + file.size, 0);
   let loaded = total - missing.reduce((sum, file) => sum + file.size, 0);
   post({ type: 'setup', loaded, total });
-  for (const file of missing) {
-    const chunks: Uint8Array[] = [];
-    for (const part of file.parts) {
-      const response = await fetch(modelPart(part), { credentials: 'omit', referrerPolicy: 'no-referrer' });
+  // Overlap the independent model downloads on a cold start. Preserve part
+  // order for the decoder's integrity check, even if part 2 finishes first.
+  async function download(file: (typeof wanted)[number]) {
+    const parts = await Promise.all(file.parts.map(async (part) => {
+      const chunks: Uint8Array[] = [];
+      const response = await fetch(part, { credentials: 'omit', referrerPolicy: 'no-referrer' });
       if (!response.ok || !response.body) throw new Error(`${part}: ${response.status}`);
       const reader = response.body.getReader();
       for (let read = await reader.read(); !read.done; read = await reader.read()) {
@@ -52,9 +49,15 @@ async function setUp(cache: Cache) {
         loaded += read.value.length;
         post({ type: 'setup', loaded: Math.min(loaded, total), total });
       }
-    }
-    await cacheModel(cache, file, chunks);
+      return chunks;
+    }));
+    await cacheModel(cache, file, parts.flat());
   }
+  const queue = missing.values();
+  const next = async () => {
+    for (const file of queue) await download(file);
+  };
+  await Promise.all([next(), next(), next()]);
   post({ type: 'setup', loaded: total, total });
 }
 

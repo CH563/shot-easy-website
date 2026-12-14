@@ -75,7 +75,7 @@ export const browserCodec: ImageCodec = {
  * browser; `compressPdf` below is the thin wrapper the app actually calls.
  */
 export async function compressPdfBytes(input: Uint8Array, level: PdfLevel, codec: ImageCodec = browserCodec): Promise<Uint8Array> {
-  const { PDFArray, PDFDocument, PDFName, PDFNumber, PDFRawStream } = await import('pdf-lib');
+  const { decodePDFRawStream, PDFArray, PDFDocument, PDFName, PDFNumber, PDFRawStream } = await import('pdf-lib');
   let pdf;
   try {
     pdf = await PDFDocument.load(input);
@@ -95,6 +95,7 @@ export async function compressPdfBytes(input: Uint8Array, level: PdfLevel, codec
   const context = pdf.context;
   const SUBTYPE = PDFName.of('Subtype'), IMAGE = PDFName.of('Image'), FILTER = PDFName.of('Filter');
   const DCT = PDFName.of('DCTDecode'), FLATE = PDFName.of('FlateDecode');
+  const ASCII85 = PDFName.of('ASCII85Decode');
   const GRAY = PDFName.of('DeviceGray'), RGB = PDFName.of('DeviceRGB');
   const WIDTH = PDFName.of('Width'), HEIGHT = PDFName.of('Height');
   const COLORSPACE = PDFName.of('ColorSpace'), BPC = PDFName.of('BitsPerComponent');
@@ -133,18 +134,32 @@ export async function compressPdfBytes(input: Uint8Array, level: PdfLevel, codec
     if (!(width instanceof PDFNumber) || !(height instanceof PDFNumber)) continue;
     const w = width.asNumber();
     const h = height.asNumber();
-    const filter = dict.lookup(FILTER);
+    let filter = dict.lookup(FILTER);
     const components = channels(dict.lookup(COLORSPACE));
     const bpc = dict.lookup(BPC);
     const is8bit = !bpc || (bpc instanceof PDFNumber && bpc.asNumber() === 8);
+    if (!is8bit || !components || !Number.isSafeInteger(w) || !Number.isSafeInteger(h) || w <= 0 || h <= 0) continue;
     const original = object.getContents();
 
     let recompressed: { data: Uint8Array; width: number; height: number } | undefined;
     try {
-      if (filter === DCT && is8bit && components) {
-        recompressed = await codec.recompressJpeg(original, maxSide, quality);
-      } else if (filter === FLATE && is8bit && !dict.has(DECODE_PARMS) && components) {
-        const decoded = unzlibSync(original);
+      let source = original;
+      if (filter instanceof PDFArray && filter.size() === 1) filter = filter.lookup(0);
+      // ReportLab wraps JPEG and Flate streams in ASCII85. Decode just that
+      // layer on a copy, keeping the original intact if conversion fails.
+      if (filter instanceof PDFArray) {
+        if (filter.size() !== 2 || filter.lookup(0) !== ASCII85 || dict.has(DECODE_PARMS)) continue;
+        filter = filter.lookup(1);
+        if ((filter !== DCT && filter !== FLATE) || original.length > 8 * 1024 * 1024 || w * h > 16_777_216) continue;
+        const wrapper = dict.clone(context);
+        wrapper.set(FILTER, ASCII85);
+        source = decodePDFRawStream(PDFRawStream.of(wrapper, original)).decode();
+      }
+      if (filter === DCT) {
+        recompressed = await codec.recompressJpeg(source, maxSide, quality);
+      } else if (filter === FLATE && !dict.has(DECODE_PARMS) && w * h <= 16_777_216) {
+        // One extra byte lets us reject oversized data without unbounded inflation.
+        const decoded = unzlibSync(source, { out: new Uint8Array(w * h * components + 1) });
         if (decoded.length === w * h * components) {
           const rgba = new Uint8Array(w * h * 4);
           for (let i = 0, p = 0; i < decoded.length; i += components, p += 4) {

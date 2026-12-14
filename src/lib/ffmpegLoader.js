@@ -4,7 +4,7 @@
 // gives the UI a real percentage to show instead of a frozen 0% bar, and the
 // subsequent worker load reuses the browser cache.
 
-export const FFMPEG_CORE_BASE = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm';
+export const FFMPEG_CORE_BASE = '/ffmpeg/0.12.10';
 export const FFMPEG_WORKER_URL = '/ffmpeg-worker.js';
 export const FFMPEG_LOAD_TIMEOUT = 180000;
 

@@ -7,6 +7,7 @@ import photo from '../static/photo.png';
 import usePaste from '../lib/usePaste';
 import { url2Blob, toDownloadFile } from '../lib/utils'
 import { filerobotRu } from '../lib/filerobotRu';
+import { bindResizeLink } from '../lib/editorResize';
 
 // react-filerobot-image-editor 5.0.1 ships three modules (TabsNavbar,
 // TabsResponsive, HistoryButtons) that reference React.createElement
@@ -81,9 +82,9 @@ const cropPresetsFolders = [
 ];
 
 export default function App({ selectPhoto, pasteImage, locale }) {
-    const resize = window.location.hash === '#resize';
+    const editor = useRef(null);
+    const updateEditor = useRef(null);
     const fileInput = useRef(null);
-    const [isReader, setIsReader] = useState(true);
     const [photoUrl, setPhotoUrl] = useState(photo.src);
     const [photoName, setPhotoName] = useState('neom-s6g6ZSxM3kQ-unsplash');
     const [copyStatus, setCopyStatus] = useState('');
@@ -96,6 +97,14 @@ export default function App({ selectPhoto, pasteImage, locale }) {
         const timer = setTimeout(() => setEditorKey(1), 150);
         return () => clearTimeout(timer);
     }, []);
+
+    useEffect(() => bindResizeLink(editor.current, () => {
+        updateEditor.current?.({ tabId: TABS.RESIZE, toolId: TOOLS.RESIZE, selectionsIds: [] });
+    }), [editorKey, photoUrl]);
+
+    useEffect(() => () => {
+        if (photoUrl.startsWith('blob:')) URL.revokeObjectURL(photoUrl);
+    }, [photoUrl]);
 
     const isRu = locale === 'ru';
     const copyLabel = isRu ? 'Копировать в буфер обмена' : 'Copy to clipboard';
@@ -117,23 +126,19 @@ export default function App({ selectPhoto, pasteImage, locale }) {
         setTimeout(() => setCopyStatus(''), 4000);
     }
 
-    usePaste((file) => {
+    const loadPhoto = (file) => {
+        setPhotoName(file.name);
         setPhotoUrl(window.URL.createObjectURL(file));
-    })
+    };
+    usePaste(loadPhoto);
 
     const handleSelect = () => {
         fileInput.current?.click();
     }
-    const onSelectChange = (files) => {
-        if (files.target?.files?.length) {
-            setIsReader(false);
-            const file = files.target.files[0];
-            setPhotoName(file.name);
-            setPhotoUrl(window.URL.createObjectURL(file));
-            setTimeout(() => {
-                setIsReader(true);
-            }, 50);
-        }
+    const onSelectChange = (event) => {
+        const file = event.target.files?.[0];
+        if (file) loadPhoto(file);
+        event.target.value = '';
     }
     return (
         <>
@@ -148,9 +153,10 @@ export default function App({ selectPhoto, pasteImage, locale }) {
                 <span className="text-sm text-slate-600">{pasteImage}</span>
                 {copyStatus && <span role="status" className="text-sm font-medium text-blue-700">{copyStatus}</span>}
             </div>
-            <div className="rounded-md shadow-lg" style={{ height: 'var(--editor-height, 600px)' }}>
-                {isReader && <FilerobotImageEditor
-                    key={editorKey}
+            <div ref={editor} className="rounded-md shadow-lg" style={{ height: 'var(--editor-height, 600px)' }}>
+                <FilerobotImageEditor
+                    key={editorKey + photoUrl}
+                    updateStateFnRef={updateEditor}
                     source={photoUrl}
                     defaultSavedImageName={photoName}
                     onSave={(editedImageObject, designState) => {
@@ -194,13 +200,13 @@ export default function App({ selectPhoto, pasteImage, locale }) {
                         presetsFolders: cropPresetsFolders,
                     }}
                     tabsIds={[TABS.ADJUST, TABS.ANNOTATE, TABS.WATERMARK, TABS.FILTERS, TABS.FINETUNE, TABS.RESIZE]}
-                    defaultTabId={resize ? TABS.RESIZE : TABS.ADJUST}
-                    defaultToolId={resize ? TOOLS.RESIZE : TOOLS.CROP}
+                    defaultTabId={TABS.ADJUST}
+                    defaultToolId={TOOLS.CROP}
                     useBackendTranslations={false}
                     language={isRu ? 'ru' : 'en'}
                     translations={isRu ? filerobotRu : enPresetTranslations}
                     avoidChangesNotSavedAlertOnLeave={true}
-                />}
+                />
             </div>
         </>
     );

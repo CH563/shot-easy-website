@@ -1,0 +1,20 @@
+ShotEasy uses the unmodified single-thread ESM build of @ffmpeg/core 0.12.10
+by Jerome Wu and the ffmpeg.wasm contributors. It includes FFmpeg 5.1.4
+(copyright 2000–2023 the FFmpeg developers) and external codec libraries.
+
+The package declares GPL-2.0-or-later. The GNU General Public License v2
+is included in COPYING.GPLv2.txt in this directory. The software comes
+without warranty.
+
+Published package
+https://www.npmjs.com/package/@ffmpeg/core/v/0.12.10
+
+Source and build scripts for @ffmpeg/core 0.12.10
+https://github.com/ffmpegwasm/ffmpeg.wasm/tree/v12.15
+https://github.com/ffmpegwasm/ffmpeg.wasm/blob/v12.15/Dockerfile
+https://github.com/ffmpegwasm/ffmpeg.wasm/tree/v12.15/build
+
+FFmpeg source
+https://ffmpeg.org/releases/ffmpeg-5.1.4.tar.xz
+
+The Dockerfile identifies the external libraries and their source repositories.

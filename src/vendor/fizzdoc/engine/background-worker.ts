@@ -1,9 +1,7 @@
 // Adapted for ShotEasy: on-demand models with local integrity checks.
-import { cacheModel, modelPart } from './models';
-// Background removal, in a worker so the page stays responsive. Everything comes from our own
-// origin: the models from /bg/<model>/ and ONNX Runtime from /bg/ort/ (WebGPU build) or
-// /whisper/ort/ (CPU build), all stored in parts and joined here. The first run downloads them
-// into the browser's Cache Storage; later runs, even offline, load from there.
+import { cacheModel, listing, type Wanted } from './models';
+// Background removal runs in a worker. The first run caches the verified
+// model and the same-origin WebGPU or CPU runtime in the browser.
 //
 // The model sees the photo at 512x512 and returns a soft mask; matte.ts then fits it to the
 // full-size photo, so the cut-out keeps the photo's own resolution.
@@ -42,16 +40,6 @@ const REFINE_SIZE = 1280;
 /** Smaller for video and GIF frames: many of them, each shown only briefly. */
 const REFINE_SIZE_FAST = 640;
 
-interface Manifest {
-  files: { path: string; size: number; parts: string[]; sha256?: string }[];
-}
-type Wanted = { url: string; size: number; parts: string[]; sha256?: string };
-
-async function listing(base: string): Promise<Wanted[]> {
-  const manifest: Manifest = await (await fetch(`${base}manifest.json`)).json();
-  return manifest.files.map((file) => ({ url: `${base}${file.path}`, size: file.size, sha256: file.sha256, parts: file.parts.map((part) => `${base}${part}`) }));
-}
-
 /** Downloads whatever isn't cached yet, joining parts and reporting bytes as they arrive. */
 async function fetchAll(cache: Cache, wanted: Wanted[]) {
   const missing = [];
@@ -63,7 +51,7 @@ async function fetchAll(cache: Cache, wanted: Wanted[]) {
   for (const file of missing) {
     const chunks: Uint8Array[] = [];
     for (const part of file.parts) {
-      const response = await fetch(modelPart(part), { credentials: 'omit', referrerPolicy: 'no-referrer' });
+      const response = await fetch(part, { credentials: 'omit', referrerPolicy: 'no-referrer' });
       if (!response.ok || !response.body) throw new Error(`${part}: ${response.status}`);
       const reader = response.body.getReader();
       for (let read = await reader.read(); !read.done; read = await reader.read()) {

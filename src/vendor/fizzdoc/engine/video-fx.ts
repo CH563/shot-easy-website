@@ -14,10 +14,8 @@ import {
   Output,
   QUALITY_HIGH,
   WebMOutputFormat,
-  canEncodeAudio,
-  canEncodeVideo,
 } from 'mediabunny';
-import { resamplePcmRate } from './video-merge';
+import { resamplePcmRate, videoEncoders, VIDEO_AUDIO_BITRATE, VIDEO_AUDIO_RATE } from './video-merge';
 import { LocalError, baseName, type Output as ToolOutput } from './local';
 
 export type VideoFilter = 'none' | 'bw' | 'vintage' | 'vivid' | 'warm' | 'cool' | 'cinematic';
@@ -227,7 +225,7 @@ export async function inspectFxVideo(file: File): Promise<FxVideoInfo> {
   }
 }
 
-async function decodeStereo(blob: Blob): Promise<{ left: Float32Array; right: Float32Array; sampleRate: number } | null> {
+async function decodeStereo(blob: Blob): Promise<{ left: Float32Array; right: Float32Array } | null> {
   const input = openInput(blob);
   try {
     const at = await input.getPrimaryAudioTrack();
@@ -258,7 +256,11 @@ async function decodeStereo(blob: Blob): Promise<{ left: Float32Array; right: Fl
       right.set(rightParts[i], off);
       off += leftParts[i].length;
     }
-    return { left, right, sampleRate: sr };
+    if (sr === VIDEO_AUDIO_RATE) return { left, right };
+    return {
+      left: resamplePcmRate(left, sr, VIDEO_AUDIO_RATE),
+      right: resamplePcmRate(right, sr, VIDEO_AUDIO_RATE),
+    };
   } catch {
     return null;
   } finally {
@@ -276,14 +278,9 @@ export async function renderVideoFx(videoFile: File, job: VideoFxJob): Promise<T
     width = even((info.width / info.height) * height);
   }
 
-  const mp4 = await canEncodeVideo('avc', { width, height });
-  if (!mp4 && !(await canEncodeVideo('vp9', { width, height }))) {
-    throw new LocalError('NO_VIDEO_ENCODER');
-  }
-
   const wantsAudio =
     (info.hasAudio && job.videoVolume > 0.01) || (Boolean(job.voiceoverFile) && job.voiceoverVolume > 0.01);
-  const audioCodec = wantsAudio && (await canEncodeAudio(mp4 ? 'aac' : 'opus')) ? (mp4 ? 'aac' : 'opus') : null;
+  const { mp4, audioCodec } = await videoEncoders(width, height, wantsAudio);
 
   const target = new BufferTarget();
   const output = new Output({
@@ -298,7 +295,7 @@ export async function renderVideoFx(videoFile: File, job: VideoFxJob): Promise<T
 
   let audioSource: AudioSampleSource | null = null;
   if (audioCodec) {
-    audioSource = new AudioSampleSource({ codec: audioCodec, bitrate: 128_000 });
+    audioSource = new AudioSampleSource({ codec: audioCodec, bitrate: VIDEO_AUDIO_BITRATE });
     output.addAudioTrack(audioSource);
   }
 
@@ -390,7 +387,19 @@ export async function renderVideoFx(videoFile: File, job: VideoFxJob): Promise<T
         ctx.font = `${size}px sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(st.text.trim(), Math.round(width * st.xNorm), Math.round(height * st.yNorm));
+        const text = st.text.trim();
+        const maxWidth = width * 0.9;
+        const margin = (width - maxWidth) / 2 + Math.min(ctx.measureText(text).width, maxWidth) / 2;
+        const x = Math.max(margin, Math.min(width - margin, Math.round(width * st.xNorm)));
+        const y = Math.round(height * st.yNorm);
+        // Set both colours explicitly. A fade on the preceding frame leaves
+        // a near-transparent fill on the canvas.
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = Math.max(2, size * 0.12);
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.8)';
+        ctx.fillStyle = '#fff';
+        ctx.strokeText(text, x, y, maxWidth);
+        ctx.fillText(text, x, y, maxWidth);
         ctx.restore();
       }
 
@@ -405,16 +414,11 @@ export async function renderVideoFx(videoFile: File, job: VideoFxJob): Promise<T
     }
 
     if (audioSource) {
-      const base = info.hasAudio ? await decodeStereo(videoFile) : null;
-      const rawVo = job.voiceoverFile ? await decodeStereo(job.voiceoverFile) : null;
-      const sr = base?.sampleRate ?? rawVo?.sampleRate ?? 48_000;
-      const vo = rawVo
-        ? {
-            left: resamplePcmRate(rawVo.left, rawVo.sampleRate, sr),
-            right: resamplePcmRate(rawVo.right, rawVo.sampleRate, sr),
-          }
-        : null;
-      const total = Math.max(base?.left.length ?? 0, vo?.left.length ?? 0, Math.round(duration * sr));
+      const base = info.hasAudio && job.videoVolume > 0.01 ? await decodeStereo(videoFile) : null;
+      const vo = job.voiceoverFile && job.voiceoverVolume > 0.01 ? await decodeStereo(job.voiceoverFile) : null;
+      if (job.voiceoverFile && job.voiceoverVolume > 0.01 && !vo) throw new LocalError('NO_AUDIO_TRACK');
+      const sr = VIDEO_AUDIO_RATE;
+      const total = Math.round(duration * sr);
       const left = new Float32Array(total);
       const right = new Float32Array(total);
 
@@ -446,8 +450,11 @@ export async function renderVideoFx(videoFile: File, job: VideoFxJob): Promise<T
           sampleRate: sr,
           timestamp: pos / sr,
         });
-        await audioSource.add(sample);
-        sample.close();
+        try {
+          await audioSource.add(sample);
+        } finally {
+          sample.close();
+        }
       }
     }
 

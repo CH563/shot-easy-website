@@ -303,14 +303,17 @@ export default function VideoEditor({ copy }) {
     };
 
     const addTextLayer = () => {
-        setTimeline((value) => ({
-            ...value,
-            textLayers: [...(value.textLayers || []), {
-                id: `layer-${++clipSeq}`, text: '', start: 0,
-                end: Math.min(3, Math.max(1, Math.round(timelineDuration(value)))),
-                position: 'bottom', size: 'm',
-            }],
-        }));
+        setTimeline((value) => {
+            const layers = value.textLayers || [];
+            const end = Math.min(3, Math.max(1, Math.round(timelineDuration(value))));
+            const occupied = new Set(layers.filter(layer => layer.start < end && layer.end > 0).map(layer => layer.position));
+            if (value.title.text.trim()) occupied.add(value.title.position);
+            const position = ['bottom', 'top', 'center'].find(slot => !occupied.has(slot)) || 'bottom';
+            return {
+                ...value,
+                textLayers: [...layers, { id: `layer-${++clipSeq}`, text: '', start: 0, end, position, size: 'm' }],
+            };
+        });
     };
 
     const updateTextLayer = (id, patch) => {

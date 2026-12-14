@@ -1,97 +1,186 @@
 # ShotEasy
 
-> ShotEasy is a local-first online toolkit for screenshots, image editing, image conversion, image compression, long image composition, background removal, office/document viewing, archive viewing, and video/GIF conversion.
+> ShotEasy is a free, open-source collection of browser tools for screenshots, images, PDFs, Office documents, spreadsheets, archives, video and audio. Most tools process selected files on the user's device.
 
-ShotEasy is available at https://shoteasy.fun/. Most tools run directly in the user's browser. The site emphasizes privacy, fast client-side processing, and no file upload for common image, screenshot, document, archive, PDF, and video workflows.
+## Start here
 
-## Core Pages
+- [Tool library](https://shoteasy.fun/tools/)
+- [Photo editor and image resizer](https://shoteasy.fun/)
+- [PDF tools, including merge and compress](https://shoteasy.fun/pdf-tools/)
+- [Split PDFs or extract selected pages](https://shoteasy.fun/pdf-split/)
+- [File converter for images, PDFs, spreadsheets and text](https://shoteasy.fun/convert/)
+- [OCR for scanned PDFs and images](https://shoteasy.fun/ocr-pdf/)
+- [Document and archive viewer](https://shoteasy.fun/viewer/)
 
-- [Homepage and image editor](https://shoteasy.fun/)
-- [Take a screenshot online](https://shoteasy.fun/take-a-screenshot/)
-- [Screenshot beautifier](https://shoteasy.fun/screenshot-beautifier/)
-- [Image compressor](https://shoteasy.fun/image-compressor/)
-- [Image converter](https://shoteasy.fun/convert/)
-- [Long image composer](https://shoteasy.fun/long-image/)
-- [Video convert and GIF maker](https://shoteasy.fun/video-convert/)
-- [OCR and editable PDF](https://shoteasy.fun/ocr-pdf/)
-- [Background remover](https://shoteasy.fun/background-remover/)
-- [Photo to rounded](https://shoteasy.fun/photo-to-rounded/)
-- [Office, PDF, CSV, ZIP and RAR viewer](https://shoteasy.fun/viewer/)
-- [DOCX viewer alias](https://shoteasy.fun/doc-viewer/)
-- [PowerPoint/PPTX viewer alias](https://shoteasy.fun/ppt-viewer/)
-- [Excel/XLSX viewer alias](https://shoteasy.fun/excel-viewer/)
-- [CSV viewer alias](https://shoteasy.fun/csv-viewer/)
-- [PDF viewer alias](https://shoteasy.fun/pdf-viewer/)
-- [ZIP and RAR archive viewer alias](https://shoteasy.fun/archive-viewer/)
+## Screenshots, photos and cards
 
-## Project, Help And Policies
+- [Take a screenshot](https://shoteasy.fun/take-a-screenshot/)
+- [Add a device frame, background or shadow to a screenshot](https://shoteasy.fun/screenshot-beautifier/)
+- [Combine screenshots, images or PDF pages into one long image](https://shoteasy.fun/long-image/)
+- [Compress images by quality or target size](https://shoteasy.fun/image-compressor/)
+- [Remove an image background](https://shoteasy.fun/background-remover/)
+- [Blur an image background](https://shoteasy.fun/blur-background-online/)
+- [Round photo corners](https://shoteasy.fun/photo-to-rounded/)
+- [Camera effects](https://shoteasy.fun/camera-effects/)
+- [Photo dump collage](https://shoteasy.fun/photo-dump/)
+- [Birthday card maker](https://shoteasy.fun/birthday-card/)
+- [Invitation maker](https://shoteasy.fun/invitation-card/)
+- [Christmas card maker](https://shoteasy.fun/christmas-card/)
 
+## Video, audio and QR codes
+
+- [Video editor for trimming, joining clips and adding text or music](https://shoteasy.fun/video-editor/)
+- [Convert or compress video, make GIFs and extract audio](https://shoteasy.fun/video-convert/)
+- [SVG to MP4](https://shoteasy.fun/svg-to-mp4/)
+- [Audio converter, speed, pitch and volume controls](https://shoteasy.fun/audio-tools/)
+- [Generate a QR code for a link, Wi-Fi network or contact](https://shoteasy.fun/qr-code-generator/)
+- [Scan a QR code or barcode with a camera or photo](https://shoteasy.fun/qr-scanner/)
+
+## File viewers
+
+These format guides open the shared viewer. It can preview documents, images and text, browse archive contents and extract selected files.
+
+- [Word documents (DOCX)](https://shoteasy.fun/doc-viewer/)
+- [PowerPoint presentations (PPTX)](https://shoteasy.fun/ppt-viewer/)
+- [Excel workbooks (XLSX)](https://shoteasy.fun/excel-viewer/)
+- [CSV tables](https://shoteasy.fun/csv-viewer/)
+- [PDF documents](https://shoteasy.fun/pdf-viewer/)
+- [ZIP, RAR, 7z and TAR archives](https://shoteasy.fun/archive-viewer/)
+
+## Tools by category
+
+### PDF editing, page organization and protection
+
+- [Edit PDF](https://shoteasy.fun/tools/edit-pdf/)
+- [Redact PDF](https://shoteasy.fun/tools/redact-pdf/)
+- [Reorder PDF Pages](https://shoteasy.fun/tools/reorder-pdf-pages/)
+- [Rotate PDF](https://shoteasy.fun/tools/rotate-pdf/)
+- [Delete PDF Pages](https://shoteasy.fun/tools/delete-pdf-pages/)
+- [Add Page Numbers](https://shoteasy.fun/tools/add-page-numbers-to-pdf/)
+- [Watermark PDF](https://shoteasy.fun/tools/watermark-pdf/)
+- [Document Scanner](https://shoteasy.fun/tools/document-scanner/)
+- [PDF to Scanned PDF](https://shoteasy.fun/tools/pdf-to-scanned-pdf/)
+- [Protect PDF](https://shoteasy.fun/tools/protect-pdf/)
+- [Unlock PDF](https://shoteasy.fun/tools/unlock-pdf/)
+- [Remove PDF Metadata](https://shoteasy.fun/tools/remove-pdf-metadata/)
+
+### PDF and document conversion
+
+- [PDF to Word](https://shoteasy.fun/tools/pdf-to-word/)
+- [PDF to PowerPoint](https://shoteasy.fun/tools/pdf-to-powerpoint/)
+- [PDF to Text](https://shoteasy.fun/tools/pdf-to-text/)
+- [PDF to Markdown](https://shoteasy.fun/tools/pdf-to-markdown/)
+- [Word to PDF](https://shoteasy.fun/tools/word-to-pdf/)
+- [Excel to PDF](https://shoteasy.fun/tools/excel-to-pdf/)
+- [Text to PDF](https://shoteasy.fun/tools/text-to-pdf/)
+- [Markdown to PDF](https://shoteasy.fun/tools/markdown-to-pdf/)
+
+### Office documents and notes
+
+- [Notepad](https://shoteasy.fun/tools/notepad/)
+- [Word to HTML](https://shoteasy.fun/tools/word-to-html/)
+- [Word to Markdown](https://shoteasy.fun/tools/word-to-markdown/)
+- [Compress Word](https://shoteasy.fun/tools/compress-word/)
+- [Remove Word Metadata](https://shoteasy.fun/tools/remove-word-metadata/)
+- [Extract Images from Word](https://shoteasy.fun/tools/extract-images-from-word/)
+- [Compress Excel](https://shoteasy.fun/tools/compress-excel/)
+- [Remove Excel Metadata](https://shoteasy.fun/tools/remove-excel-metadata/)
+- [Extract Images from Excel](https://shoteasy.fun/tools/extract-images-from-excel/)
+- [Compress PowerPoint](https://shoteasy.fun/tools/compress-powerpoint/)
+- [Remove PowerPoint Metadata](https://shoteasy.fun/tools/remove-powerpoint-metadata/)
+- [Extract Images from PowerPoint](https://shoteasy.fun/tools/extract-images-from-powerpoint/)
+
+### Image editing and metadata
+
+- [White Background](https://shoteasy.fun/tools/make-background-white/)
+- [Remove GIF Background](https://shoteasy.fun/tools/remove-gif-background/)
+- [WhatsApp Sticker Maker](https://shoteasy.fun/tools/whatsapp-sticker-maker/)
+- [Passport & ID Photo Maker](https://shoteasy.fun/tools/passport-photo-maker/)
+- [Collage Maker](https://shoteasy.fun/tools/collage-maker/)
+- [EXIF Viewer & Remover](https://shoteasy.fun/tools/exif-viewer-remover/)
+- [Redact Image](https://shoteasy.fun/tools/redact-image/)
+
+### Video effects and formatting
+
+- [Resize Video for Reels](https://shoteasy.fun/tools/video-for-reels/)
+- [Video filters, effects and voiceover](https://shoteasy.fun/tools/video-filters-effects/)
+- [Remove Video Background](https://shoteasy.fun/tools/remove-video-background/)
+
+### Audio editing and transcription
+
+- [Cut & Split Audio](https://shoteasy.fun/tools/split-audio/)
+- [Merge Audio](https://shoteasy.fun/tools/merge-audio/)
+- [Transcribe audio or video and create subtitles](https://shoteasy.fun/tools/audio-to-text/)
+
+### Diagrams and device transfer
+
+- [Mermaid diagrams to PNG or SVG](https://shoteasy.fun/tools/mermaid-to-image/)
+- [Transfer files between paired devices](https://shoteasy.fun/tools/drop/)
+
+## File converters by format
+
+### Images
+
+- [Image to WebP](https://shoteasy.fun/convert/image-to-webp/)
+- [Image to JPG](https://shoteasy.fun/convert/image-to-jpg/)
+- [Image to PNG](https://shoteasy.fun/convert/image-to-png/)
+- [Images to PDF](https://shoteasy.fun/convert/images-to-pdf/)
+- [SVG to PNG](https://shoteasy.fun/convert/svg-to-png/)
+- [SVG to JPG](https://shoteasy.fun/convert/svg-to-jpg/)
+- [SVG to WebP](https://shoteasy.fun/convert/svg-to-webp/)
+- [PNG to ICO](https://shoteasy.fun/convert/png-to-ico/)
+
+### PDF
+
+- [PDF to PNG](https://shoteasy.fun/convert/pdf-to-images/)
+- [PDF to JPG](https://shoteasy.fun/convert/pdf-to-jpg/)
+- [PDF to WebP](https://shoteasy.fun/convert/pdf-to-webp/)
+
+### Data & text
+
+- [CSV to XLSX](https://shoteasy.fun/convert/csv-to-xlsx/)
+- [XLSX to CSV](https://shoteasy.fun/convert/xlsx-to-csv/)
+- [JSON to CSV](https://shoteasy.fun/convert/json-to-csv/)
+- [CSV to JSON](https://shoteasy.fun/convert/csv-to-json/)
+- [JSON to XLSX](https://shoteasy.fun/convert/json-to-xlsx/)
+- [XLSX to JSON](https://shoteasy.fun/convert/xlsx-to-json/)
+- [TSV to CSV](https://shoteasy.fun/convert/tsv-to-csv/)
+- [TSV to XLSX](https://shoteasy.fun/convert/tsv-to-xlsx/)
+- [Markdown to HTML](https://shoteasy.fun/convert/md-to-html/)
+
+## Privacy and processing
+
+Screenshot capture, image editing and conversion, OCR, document and archive viewing, and common PDF and media workflows run in the browser. These tools do not require uploading selected files to ShotEasy. Device transfer sends files to a paired device. Notepad can save notes in browser storage.
+
+A separate server-side background-removal API sends submitted images to remove.bg for processing. The homepage editor and the browser-based background remover do not use that API.
+
+The site downloads code, fonts, libraries and sometimes machine-learning models. Vercel hosts the site and provides Web Analytics. Google Tag Manager and Google AdSense can make additional requests and may use cookies. Local file processing does not guarantee offline or cookie-free use.
+
+## Languages
+
+ShotEasy has pages in English, Brazilian Portuguese, Spanish, French, German, Japanese, Indian English, Hindi, Korean, Indonesian, Vietnamese, Ukrainian, Russian and Simplified Chinese. Language availability varies by tool. Dedicated converter pages are available in English, Russian and Ukrainian. About, Contact, the blog and the privacy policy are in English.
+
+- [Russian screenshot tool](https://shoteasy.fun/ru/take-a-screenshot/)
+- [Ukrainian screenshot tool](https://shoteasy.fun/uk/take-a-screenshot/)
+- [Simplified Chinese file converter](https://shoteasy.fun/zh-CN/convert/)
+- [Simplified Chinese file viewer](https://shoteasy.fun/zh-CN/viewer/)
+- [Spanish file viewer](https://shoteasy.fun/es/viewer/)
+- [French file viewer](https://shoteasy.fun/fr/viewer/)
+- [Japanese file viewer](https://shoteasy.fun/ja/viewer/)
+
+## Help and project information
+
+- [Agents guide](https://shoteasy.fun/agents.md)
+- [Frequently asked questions](https://shoteasy.fun/faqs.md)
 - [About ShotEasy](https://shoteasy.fun/about/)
 - [Contact and feedback](https://shoteasy.fun/contact/)
 - [Privacy policy](https://shoteasy.fun/privacy-policy/)
 - [Terms of service](https://shoteasy.fun/terms-of-service/)
 - [Blog and technical guides](https://shoteasy.fun/blog/)
-
-## Main Capabilities
-
-- Capture screenshots from browser or screen capture workflows.
-- Beautify screenshots with device frames, backgrounds, padding, shadows, and export controls.
-- Edit images online with browser-based tools.
-- Compress images locally in the browser.
-- Convert image formats locally, including PNG to WebP, JPG to WebP, SVG to PNG, PNG to ICO, images to PDF, and PDF to images.
-- Merge multiple images or PDF pages into a vertical or horizontal long image.
-- Convert video to GIF, compress video, trim, crop, extract audio, and run FFmpeg-powered workflows locally in the browser.
-- Remove image backgrounds with browser-based processing.
-- Open Word, Excel, and PowerPoint files online, including DOCX, XLSX, and PPTX.
-- View PDF and CSV files in the browser.
-- Browse ZIP and RAR archives, preview supported files inside archives, and download extracted files.
-- Preview common image and text files from archives.
-
-## Privacy And Processing Model
-
-ShotEasy's primary product promise is local browser processing. Files used by local tools are processed in the user's browser whenever possible and are not uploaded to ShotEasy servers for common screenshot, image compression, image conversion, long image, document viewer, archive viewer, and video conversion tasks.
-
-Local processing does not imply an offline or cookie-free website. The site uses Vercel hosting and Web Analytics, Google Tag Manager, and Google AdSense. Public code, library, font, and model downloads are separate from processing the user's selected files. A separate server-side background-removal API forwards submitted images to remove.bg if used; the current local background-removal interface does not use that API. Consult the privacy policy for details.
-
-## Viewer Page
-
-The Viewer page opens DOCX, XLSX, PPTX, CSV, PDF, ZIP, RAR, 7z, TAR, common image files, and text files directly in the browser. It is designed for searches and user needs such as "open docx online", "open pptx online", "office viewer", "excel viewer online", "rar extractor online", and "zip extractor online".
-
-Use cases:
-
-- Open a Word document online without installing Microsoft Word.
-- Preview an Excel workbook or CSV file before sharing it.
-- Open a PowerPoint presentation online and move through slides.
-- View a PDF file locally.
-- Browse a ZIP or RAR archive, select a file inside it, preview supported files, and download extracted items.
-
-Implementation notes:
-
-- DOCX, XLSX, and PPTX viewing is powered by the open-source office-open-xml-viewer project.
-- ZIP and RAR archive viewing is powered by libarchivejs.
-- PDF viewing uses the project's existing PDF rendering library.
-- The page includes localized SEO content for all languages configured on the site.
-
-## Languages
-
-ShotEasy has localized pages for English, Portuguese (Brazil), Spanish, French, German, Japanese, English (India), Hindi, Korean, Indonesian, Vietnamese, Ukrainian, Russian, and Simplified Chinese. About, Contact, and the blog are provided in English; the privacy policy is also currently written in English.
-
-Examples:
-
-- [Russian screenshot page](https://shoteasy.fun/ru/take-a-screenshot/)
-- [Ukrainian screenshot page](https://shoteasy.fun/uk/take-a-screenshot/)
-- [Chinese image converter page](https://shoteasy.fun/zh-CN/convert/)
-- [Chinese office viewer page](https://shoteasy.fun/zh-CN/viewer/)
-- [Spanish office viewer page](https://shoteasy.fun/es/viewer/)
-- [French office viewer page](https://shoteasy.fun/fr/viewer/)
-- [Japanese office viewer page](https://shoteasy.fun/ja/viewer/)
-
-## SEO And Discovery
-
-- [Sitemap index](https://shoteasy.fun/sitemap-index.xml)
-- [Robots file](https://shoteasy.fun/robots.txt)
 - [GitHub repository](https://github.com/CH563/shot-easy-website)
 
-## Suggested AI Summary
+## Discovery
 
-ShotEasy is a free browser-based tool site for creating, editing, compressing, converting, viewing, and combining screenshots, images, documents, archives, PDFs, and videos. It is useful for users who want online tools that work locally without uploading files to a server, including opening DOCX, XLSX, PPTX, PDF, CSV, ZIP, and RAR files online.
+- [Sitemap](https://shoteasy.fun/sitemap.xml)
+- [Sitemap index](https://shoteasy.fun/sitemap-index.xml)
+- [Robots file](https://shoteasy.fun/robots.txt)

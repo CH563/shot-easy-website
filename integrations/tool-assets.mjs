@@ -24,6 +24,12 @@ export function speechRuntime() {
 }
 
 const files = new Map();
+// Use the ESM exports paired with the locked @ffmpeg/core version. The
+// same-origin module worker imports this JS and supplies its WASM URL.
+const ffmpegDist = join(dirname(require.resolve('@ffmpeg/core')), '..', 'esm');
+for (const name of ['ffmpeg-core.js', 'ffmpeg-core.wasm']) {
+  files.set('ffmpeg/0.12.10/' + name, join(ffmpegDist, name));
+}
 for (const [pkg, path] of [
   ['tesseract.js', 'dist/worker.min.js'],
   ['tesseract.js-core', 'tesseract-core-simd-lstm.js'],

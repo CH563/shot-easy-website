@@ -72,7 +72,9 @@ function optionsHtml(c: Copy, tool: Tool) {
     <label>${esc(c.t('ws.look'))}<select name="look">${option('color', c.t('ws.lookColor'))}${option('gray', c.t('ws.lookGray'))}${option('scanned', c.t('ws.lookScanned'), tool.op === 'scan-pdf')}</select></label>${
       tool.op === 'redact-pdf' ? `\n    <label class="check"><input name="keepText" type="checkbox" checked> ${esc(c.t('ws.keepText'))}</label>` : ''
     }`;
-  if (tool.op === 'remove-bg' && tool.preset?.format === 'sticker') return '<input type="hidden" name="format" value="sticker">';
+  // Stickers, video and animated GIFs have their own export path. The
+  // sticker preset is emitted with the other hidden fields below.
+  if (tool.op === 'remove-bg' && (tool.preset?.format === 'sticker' || tool.slug === 'remove-video-background' || tool.slug === 'remove-gif-background')) return '';
   if (tool.op === 'video-quick' && mode) return `<input type="hidden" name="mode" value="${esc(mode)}">`;
   if (tool.op === 'video-merge' && tool.preset?.aspect) return `<input type="hidden" name="aspect" value="${esc(tool.preset.aspect)}">`;
   if (tool.op === 'remove-bg')

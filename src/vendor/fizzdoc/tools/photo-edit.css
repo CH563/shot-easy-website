@@ -229,6 +229,9 @@
   padding: 0 14px;
   font-size: 0.875rem;
 }
+.co-editor .pe-chips {
+  flex-wrap: wrap;
+}
 @media (min-width: 960px) {
   .pe-chips {
     flex-wrap: wrap;
