@@ -1,5 +1,4 @@
 import { defineConfig } from 'astro/config';
-import { writeFile } from 'node:fs/promises';
 import tailwind from "@astrojs/tailwind";
 import vercel from "@astrojs/vercel";
 import react from "@astrojs/react";
@@ -38,7 +37,9 @@ const localizedPages = [
   'camera-effects',
   'background-remover',
   'blur-background-online',
-  'photo-to-rounded'
+  'photo-to-rounded',
+  'privacy-policy',
+  'terms-of-service'
 ];
 
 const ruScreenshotClusterPages = [
@@ -95,7 +96,8 @@ const ruAudioClusterPages = [
 ];
 
 const ruOcrClusterPages = [
-  'kak-raspoznat-tekst'
+  'kak-raspoznat-tekst',
+  'kak-raspoznat-tekst-v-pdf'
 ];
 
 const ruDocxClusterPages = [
@@ -165,33 +167,6 @@ const sitemapCustomPages = [
   ...convertModePages.map((page) => toAbsoluteUrl(`/uk/convert/${page}/`))
 ];
 
-// Keep the existing multilingual sitemap and its index available to crawlers.
-// The primary sitemap uses the same filtered URLs in one plain XML response.
-const sitemapUrls = new Set();
-const directSitemap = {
-  name: 'shoteasy-direct-sitemap',
-  hooks: {
-    'astro:build:start': () => { sitemapUrls.clear(); },
-    'astro:build:done': async ({ dir }) => {
-      const rows = Array.from(sitemapUrls, url => {
-        const loc = url.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-        return `  <url><loc>${loc}</loc></url>`;
-      });
-      const xml = [
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-        ...rows,
-        '</urlset>',
-        ''
-      ].join('\n');
-      if (!sitemapUrls.has(CONFIG.website + '/') || rows.length > 50000 || Buffer.byteLength(xml) > 52428800) {
-        throw new Error('Cannot publish sitemap.xml: missing homepage or sitemap size limit exceeded');
-      }
-      await writeFile(new URL('sitemap.xml', dir), xml);
-    }
-  }
-};
-
 // https://astro.build/config
 export default defineConfig({
   site: CONFIG.website,
@@ -204,17 +179,15 @@ export default defineConfig({
   compressHTML: false,
   integrations: [tailwind(), react(), sitemap({
     customPages: sitemapCustomPages,
-    // English-only documents have one canonical URL and no translations.
-    filter: page => !/^\/[^/]+\/(privacy-policy|terms-of-service)\/$/.test(new URL(page).pathname),
-    serialize: item => {
-      sitemapUrls.add(item.url);
-      return /\/(privacy-policy|terms-of-service)\/$/.test(item.url) ? { ...item, links: [] } : item;
-    },
+    // The existing localized privacy routes serve the same English policy.
+    // Keep them accessible, but list only its canonical URL, without translations.
+    filter: (page) => !page.endsWith('/privacy-policy/') || new URL(page).pathname === '/privacy-policy/',
+    serialize: (item) => item.url.endsWith('/privacy-policy/') ? { ...item, links: [] } : item,
     i18n: {
       defaultLocale: "en",
       locales: LANGUAGES_CODE
     }
-  }), directSitemap],
+  })],
   output: "server",
   vite: {
     plugins: [wasm()]

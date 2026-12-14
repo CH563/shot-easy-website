@@ -16,6 +16,7 @@ interface Props {
         description: string;
         h1: string;
         eyebrow: string;
+        mainNote?: string;
         intro: string[];
         sections: ClusterSection[];
         faq: FaqItem[];
@@ -42,7 +43,7 @@ const mainOcrUrl = getRelativeLocaleUrl('ru', '/ocr-pdf');
         <section class="mb-3 rounded-md p-4 bg-sky-100/40 text-xs [&>p]:mb-1">
             <div class="mb-1 text-sm">▣</div>
             <h2 class="text-lg font-bold mb-2">Главное</h2>
-            <p>Эта страница объясняет, как распознать текст с картинки. Для распознавания используйте основной инструмент: <a href={mainOcrUrl} class="text-blue-600 underline">OCR в ShotEasy</a>.</p>
+            <p>{page.mainNote || 'Эта страница объясняет, как распознать текст с картинки.'} Для распознавания используйте основной инструмент: <a href={mainOcrUrl} class="text-blue-600 underline">OCR в ShotEasy</a>.</p>
         </section>
 
         {page.sections.map(section => (
