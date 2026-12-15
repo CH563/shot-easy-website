@@ -80,7 +80,8 @@ const ruLongImageClusterPages = [
 ];
 
 const ruArchiveClusterPages = [
-  'kak-otkryt-arhiv'
+  'kak-otkryt-arhiv',
+  'kak-otkryt-rar'
 ];
 
 const ruBackgroundRemoverClusterPages = [
