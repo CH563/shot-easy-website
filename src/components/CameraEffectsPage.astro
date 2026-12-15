@@ -1,4 +1,5 @@
 ---
+import ToolStructuredData from "@components/ToolStructuredData.astro";
 import Layout from '@layouts/Layout.astro';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
@@ -28,6 +29,7 @@ type CopyTriple = [string, string, string];
         <p class="mt-2 text-sm text-slate-600">{copy.tip}</p>
       </div>
       <CameraEffects client:only="react" lang={lang} />
+      <ToolStructuredData name={copy.title} description={copy.description} keywords={copy.keywords} locale={lang} />
 
       <section class="mx-auto mt-8 grid max-w-5xl gap-3 md:grid-cols-3">
         {copy.cards.map((card: CopyTriple) => <article class="rounded-md border border-slate-100 bg-white/80 p-4 shadow-sm"><div class="mb-2 text-xl">{card[0]}</div><h2 class="font-bold text-slate-800">{card[1]}</h2><p class="mt-2 text-sm leading-6 text-slate-600">{card[2]}</p></article>)}

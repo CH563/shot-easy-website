@@ -36,6 +36,14 @@ const seoContent = getToolSeoContent(lang, 'screenshot', t);
     <div class="capture-workspace">
         <Screenshot client:only="react" copy={getScreenshotToolCopy(lang)} />
     </div>
+    <ToolStructuredData
+        name={t.title}
+        description={t.description}
+        keywords={t.keywords}
+        locale={lang}
+        browserRequirements="Requires the browser Screen Capture API and HTML5 canvas support"
+        featureList={seoContent.featureList}
+    />
     <p class="capture-description">{t.intro1 || t.tip}</p>
     <section class="capture-guide" id="keyboard-shortcuts">
         <h2 class="text-lg font-bold mb-2">{t.can}</h2>
@@ -118,14 +126,6 @@ const seoContent = getToolSeoContent(lang, 'screenshot', t);
     )}
     <Privacy />
 </div>
-<ToolStructuredData
-    name={t.title}
-    description={t.description}
-    keywords={t.keywords}
-    locale={lang}
-    browserRequirements="Requires the browser Screen Capture API and HTML5 canvas support"
-    featureList={seoContent.featureList}
-/>
 {faqItems.length > 0 && (
     <script type="application/ld+json" set:html={JSON.stringify({
         "@context": "https://schema.org",

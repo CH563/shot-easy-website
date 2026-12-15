@@ -1,4 +1,5 @@
 import { UploadAction } from './UploadAction';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import React, { useMemo, useRef, useState } from 'react';
 import { Icon } from './Icons';
 import { audioCodecArgs, isAudioExtension } from '@lib/audioConvert';
@@ -576,6 +577,7 @@ export default function VideoConvert({ copy = {} }) {
             await ffmpeg.deleteFile(outputName).catch(() => {});
             setStatus('ready');
             setProgress(100);
+            if (blob.size) notifyToolSuccess();
         } catch (error) {
             const message = error instanceof Error ? error.message : String(error);
             addLog(`Error: ${message}`);

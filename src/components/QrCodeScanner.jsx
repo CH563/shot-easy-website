@@ -1,4 +1,5 @@
 import usePaste from '@lib/usePaste';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import React, { useEffect, useRef, useState } from 'react';
 import { Button, Tabs, message } from 'antd';
 import { CameraOutlined, CopyOutlined, DeleteOutlined, FileImageOutlined, LinkOutlined, ScanOutlined } from '@ant-design/icons';
@@ -65,6 +66,7 @@ export default function QrCodeScanner({ ui }) {
             if (text) {
                 setResult({ text, isUrl: isProbablyUrl(text) });
                 stopCamera();
+                notifyToolSuccess();
                 return;
             }
         }
@@ -136,8 +138,10 @@ export default function QrCodeScanner({ ui }) {
             context.drawImage(img, 0, 0, canvas.width, canvas.height);
             const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
             const text = decodeQrFromImageData(imageData.data, imageData.width, imageData.height);
-            if (text) setResult({ text, isUrl: isProbablyUrl(text) });
-            else messageApi.error(ui.noCodeFound);
+            if (text) {
+                setResult({ text, isUrl: isProbablyUrl(text) });
+                notifyToolSuccess();
+            } else messageApi.error(ui.noCodeFound);
         } catch (error) {
             messageApi.error(ui.errorDecode);
         } finally {

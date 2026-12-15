@@ -2,8 +2,8 @@
 title: "How Online Screenshot Tools Work: Screen Capture API Basics"
 description: "Understand how browser-based screenshot tools capture your screen, turn the capture stream into an image, and protect user permission."
 date: 2026-07-01
-cover: "/blog/how-to-take-a-screenshot-online.webp"
-coverAlt: "Browser screenshot capture interface with crop handles"
+cover: "/blog/screen-capture-api.webp"
+coverAlt: "How the Screen Capture API turns a shared browser tab into a PNG screenshot"
 tags: ["screenshot", "screen capture api", "browser tools"]
 ---
 

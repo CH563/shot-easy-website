@@ -1,5 +1,6 @@
 ---
 import Library from './tools/Library.astro';
+import ToolExample from './tools/ToolExample.astro';
 import { getCatalog, libraryCopy } from '@lib/toolCatalog';
 import PdfTools from '@components/PdfTools';
 import Privacy from '@components/Privacy.astro';
@@ -39,13 +40,17 @@ const featureList = entries.filter(tool => ['pdf', 'convert'].includes(tool.cate
     <div class="min-h-[300px]">
         <PdfTools client:only="react" ui={t.ui} levels={levels} />
     </div>
+    <ToolStructuredData
+        name={t.h1}
+        applicationCategory="BusinessApplication"
+        description={t.description}
+        keywords={t.keywords}
+        locale={lang}
+        browserRequirements="Requires a modern browser with file APIs and PDF support"
+        featureList={featureList}
+    />
     <Library pdfOnly />
-    <section class="mb-3 rounded-md p-4 bg-sky-100/40 text-xs [&>p]:mb-1">
-        <div class="mb-1 text-sm">📄</div>
-        <h2 class="text-lg font-bold mb-2">{t.online}</h2>
-        <p>{t.onlineCont1}</p>
-        <p>{t.onlineCont2}</p>
-    </section>
+    <ToolExample kind="merge-pdf" lang={lang} heading={t.online} paragraphs={[t.onlineCont1, t.onlineCont2]} />
     <section class="mb-3 rounded-md p-4 bg-pink-100/40 text-xs [&>p]:mb-1">
         <div class="mb-1 text-sm">🤩</div>
         <h2 class="text-lg font-bold mb-2">{t.why}</h2>
@@ -67,15 +72,6 @@ const featureList = entries.filter(tool => ['pdf', 'convert'].includes(tool.cate
     )}
     <Privacy />
 </div>
-<ToolStructuredData
-    name={t.h1}
-    applicationCategory="BusinessApplication"
-    description={t.description}
-    keywords={t.keywords}
-    locale={lang}
-    browserRequirements="Requires a modern browser with file APIs and PDF support"
-    featureList={featureList}
-/>
 {faqItems.length > 0 && (
     <script type="application/ld+json" set:html={serializeJsonLd({
         "@context": "https://schema.org",

@@ -3,7 +3,7 @@ title: "How to Take a Screenshot Online Without Installing an App"
 description: "Learn how to capture, crop, copy, and save screenshots directly in your browser with ShotEasy."
 date: 2026-06-30
 cover: "/blog/how-to-take-a-screenshot-online.webp"
-coverAlt: "Browser screenshot capture interface with crop handles"
+coverAlt: "How to capture a screenshot online and crop a web page before downloading it"
 tags: ["screenshot", "browser tools", "productivity"]
 ---
 

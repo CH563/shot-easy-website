@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="136" viewBox="0 0 400 136">
+  <defs>
+    <g id="page">
+      <rect y="3" width="46" height="64" rx="6" fill="#213568" opacity=".09"/>
+      <rect width="46" height="64" rx="6" fill="white" stroke="#b5c7e4" stroke-width="1.3"/>
+      <path d="M8 43H38M8 50H29" stroke="#bac7dc" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <g id="first">
+      <use xlink:href="#page"/>
+      <path d="M7 33V10H39V33Z" fill="#ffdbd6"/>
+      <circle cx="30" cy="17" r="4" fill="#ff966f"/>
+      <path d="M7 33 17 18 23 26 28 22 39 33Z" fill="#f36064"/>
+    </g>
+    <g id="second">
+      <use xlink:href="#page"/>
+      <path d="M8 33V21H15V33ZM20 33V12H27V33ZM32 33V16H39V33Z" fill="#7565e4"/>
+    </g>
+    <g id="third">
+      <use xlink:href="#page"/>
+      <circle cx="23" cy="22" r="9" fill="none" stroke="#cfc7ff" stroke-width="6"/>
+      <path d="M23 13A9 9 0 1 1 14 22" stroke="#7565e4" stroke-width="6" fill="none"/>
+    </g>
+  </defs>
+  <rect x="226" y="7" width="172" height="122" rx="16" fill="#e1ebff" stroke="#96b9ff" stroke-width="1.5"/>
+  <use xlink:href="#first" x="6" y="26"/>
+  <use xlink:href="#second" x="84" y="26"/>
+  <use xlink:href="#third" x="120" y="26"/>
+  <use xlink:href="#first" x="237" y="26"/>
+  <use xlink:href="#second" x="289" y="26"/>
+  <use xlink:href="#third" x="341" y="26"/>
+  <path d="M61 59H75M68 52V66" fill="none" stroke="#7183a3" stroke-width="3" stroke-linecap="round"/>
+  <path d="M180 59H211M200 48 211 59 200 70" fill="none" stroke="#2963e3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#2a426b">
+    <text x="29" y="115">A.pdf</text>
+    <text x="125" y="115">B.pdf</text>
+    <text x="312" y="115" fill="#204dac">merged.pdf</text>
+  </g>
+</svg>

@@ -4,6 +4,7 @@ import ColorThief from 'colorthief';
 import backgroundConfig from './backgroundConfig';
 import { filesize } from 'filesize';
 import { Mimes } from './mimes';
+import { notifyToolSuccess } from './toolSuccess.js';
 
 /**
  * Globaly uniqid in browser session lifecycle
@@ -64,12 +65,12 @@ export const copyAsBlob = (value) => {
         new ClipboardItem({
             [value.type]: value,
         }),
-    ]);
+    ]).then(notifyToolSuccess);
 };
 
 export const copyText = async (text) => {
     if (navigator.clipboard?.writeText) {
-        return navigator.clipboard.writeText(text);
+        return navigator.clipboard.writeText(text).then(notifyToolSuccess);
     }
     return new Promise((resolve, reject) => {
         const textarea = document.createElement('textarea');
@@ -85,10 +86,10 @@ export const copyText = async (text) => {
             document.body.removeChild(textarea);
             reject(error);
         }
-    });
+    }).then(notifyToolSuccess);
 };
 
-export const toDownloadFile = (url, name) => {
+export const toDownloadFile = (url, name, { original = false } = {}) => {
     let tmpLink = document.createElement('a');
     tmpLink.href = url;
     tmpLink.download = name;
@@ -97,6 +98,7 @@ export const toDownloadFile = (url, name) => {
     tmpLink.click();
     document.body.removeChild(tmpLink);
     tmpLink = null;
+    if (url && !original) notifyToolSuccess();
 };
 
 export const computedSize = (w, h, maxWidth = 950, maxHeight = 450) => {

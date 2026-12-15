@@ -40,6 +40,8 @@ const related: typeof entries = page.relatedSlugs
                 <p>{page.description}</p>
             </div>
             <Workspace slug={current.slug} />
+            <ToolStructuredData name={page.name} description={page.description} keywords={page.keywords}
+                parent={isPdf ? parent : undefined} applicationCategory={isPdf ? 'BusinessApplication' : undefined} locale={lang} />
             <section class="tool-group" data-category={current.category}>
                 <h2>{copy.related}</h2>
                 <div class="tool-list">
@@ -49,8 +51,6 @@ const related: typeof entries = page.relatedSlugs
                 </div>
             </section>
         </article>
-        <ToolStructuredData name={page.name} description={page.description} keywords={page.keywords}
-            parent={isPdf ? parent : undefined} applicationCategory={isPdf ? 'BusinessApplication' : undefined} locale={lang} />
         <Footer />
     </main>
 </Layout>

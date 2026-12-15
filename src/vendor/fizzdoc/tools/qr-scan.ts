@@ -1,5 +1,6 @@
 // Adapted for ShotEasy paste handling. See README.md.
 import { clipboardFiles } from '../../../lib/clipboardFiles';
+import { notifyToolSuccess } from '../../../lib/toolSuccess';
 // QR & Barcode Scanner: reads codes from the camera, a photo or a pasted screenshot, on the device.
 // Nothing is sent anywhere and nothing is kept: close the page and the results are gone.
 import type { Found } from '../engine/scan';
@@ -144,6 +145,7 @@ export function openScanner(root: HTMLElement) {
       row.append(...actionsFor(code.text));
       item.append(head, text, row);
       list.prepend(item);
+      notifyToolSuccess();
       navigator.vibrate?.(60);
     }
   };

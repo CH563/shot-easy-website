@@ -11,6 +11,7 @@ import {
 } from '../engine/doc-scanner';
 import { t } from '../i18n';
 import { element } from './editor-ui';
+import { notifyToolSuccess } from '../../../lib/toolSuccess';
 
 interface ScannedPage {
   jpeg: Uint8Array;
@@ -354,6 +355,7 @@ export function openDocScanner(root: HTMLElement) {
     Object.assign(el('a'), { href: url, download: 'scanned-document.pdf' }).click();
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
     status.textContent = t('ds.saved', { n: pages.length });
+    notifyToolSuccess();
   };
 
   addEventListener('pagehide', stopCamera);

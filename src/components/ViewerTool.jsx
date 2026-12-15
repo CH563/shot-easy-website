@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Radio, Spin, Upload, message } from 'antd';
 import { Icon } from './Icons';
 import { cn, formatSize, toDownloadFile } from '@lib/utils';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 
 import { UploadDragger } from './UploadDragger';
 
@@ -69,9 +70,18 @@ const getFileIcon = (kind, isFolder = false) => {
 
 const fileToUrl = (file) => URL.createObjectURL(file);
 
-const downloadFile = (file) => {
+// Opening the viewer can still fail. Report only usable content, once per
+// file, even if a resize or a page change causes more renders.
+const viewedFiles = new WeakSet();
+const reportViewed = (file) => {
+    if (!file.size || viewedFiles.has(file)) return;
+    viewedFiles.add(file);
+    notifyToolSuccess();
+};
+
+const downloadFile = (file, options) => {
     const url = fileToUrl(file);
-    toDownloadFile(url, file.name || 'download');
+    toDownloadFile(url, file.name || 'download', options);
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
@@ -292,6 +302,7 @@ function PdfPreview({ file, copy, isFullscreen = false }) {
                 context.fillStyle = '#fff';
                 context.fillRect(0, 0, canvas.width, canvas.height);
                 await pdfPage.render({ canvasContext: context, viewport, background: 'white' }).promise;
+                if (!cancelled) reportViewed(file);
             } finally {
                 pdfPage.cleanup?.();
                 if (!cancelled) setLoading(false);
@@ -511,6 +522,7 @@ function OfficePreview({ file, kind, copy, isFullscreen = false }) {
                 });
                 viewerRef.current = viewer;
                 await viewer.load(data);
+                if (!cancelled) reportViewed(file);
             }
         };
 
@@ -542,6 +554,7 @@ function OfficePreview({ file, kind, copy, isFullscreen = false }) {
                 return;
             }
             renderBitmapToCanvas(canvasRef.current, bitmap, previewWidth);
+            reportViewed(file);
         };
         render()
             .catch((error) => message.error(error.message || 'Office preview failed.'))
@@ -654,7 +667,9 @@ function TextPreview({ file, isCsv, copy }) {
     useEffect(() => {
         let cancelled = false;
         file.text().then((value) => {
-            if (!cancelled) setText(value);
+            if (cancelled) return;
+            setText(value);
+            if (value.trim()) reportViewed(file);
         });
         return () => {
             cancelled = true;
@@ -704,7 +719,7 @@ function ImagePreview({ file }) {
         setUrl(nextUrl);
         return () => URL.revokeObjectURL(nextUrl);
     }, [file]);
-    return <img src={url} alt={file.name} className="mx-auto max-h-[520px] max-w-full rounded-md border border-slate-200 bg-white object-contain" />;
+    return <img src={url} alt={file.name} onLoad={() => reportViewed(file)} className="mx-auto max-h-[520px] max-w-full rounded-md border border-slate-200 bg-white object-contain" />;
 }
 
 function PreviewToolbar({ label, canPrev, canNext, onPrev, onNext, copy, extra = null }) {
@@ -887,7 +902,9 @@ export default function ViewerTool({ copy = {} }) {
             const encrypted = await reader.hasEncryptedData();
             if (encrypted) messageApi.warning(copy.encryptedArchive || 'This archive appears to be encrypted and cannot be previewed without a password.');
             const files = await reader.getFilesArray();
-            setArchive({ reader, entries: files.filter((entry) => entry.file && entry.file.name) });
+            const entries = files.filter((entry) => entry.file && entry.file.name);
+            setArchive({ reader, entries });
+            if (!encrypted && entries.length) reportViewed(file);
         } catch (error) {
             messageApi.error(error.message || 'Archive load failed.');
         } finally {
@@ -975,7 +992,7 @@ export default function ViewerTool({ copy = {} }) {
                             <Upload accept={accept} showUploadList={false} beforeUpload={addFile}>
                                 <Button icon={<Icon name="Upload" />}>{copy.addFile || 'Add File'}</Button>
                             </Upload>
-                            <Button icon={<Icon name="Download" />} onClick={() => downloadFile(selectedArchiveFile || source)}>
+                            <Button icon={<Icon name="Download" />} onClick={() => downloadFile(selectedArchiveFile || source, { original: !selectedArchiveFile })}>
                                 {selectedArchiveFile ? copy.downloadSelected || 'Download Selected' : copy.downloadOriginal || 'Download Original'}
                             </Button>
                             <Button icon={<Icon name="Eraser" />} onClick={clearFile}>

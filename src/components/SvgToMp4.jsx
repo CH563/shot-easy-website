@@ -1,4 +1,5 @@
 import { UploadAction } from './UploadAction';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { sanitizeSvg, isSvgText, frameSvg, svgDimensions, SAMPLE_SVG } from '@lib/svgAnimation';
 import { loadFFmpegWithProgress } from '@lib/ffmpegLoader';
@@ -95,6 +96,7 @@ export default function SvgToMp4({ ui }) {
             const blob = new Blob([data.buffer], { type: mime });
             setResult({ url: URL.createObjectURL(blob), name: `svg-animation.${ext}`, size: blob.size });
             setProgress('');
+            if (blob.size) notifyToolSuccess();
         } catch (e) {
             setError(e instanceof Error ? e.message : ui.errorEncode);
             setProgress('');

@@ -1,0 +1,188 @@
+---
+import { toolRatingCopy } from '@i18n/toolRating';
+import { LANGUAGES_CODE } from '@lib/config';
+
+interface Props {
+    tool: string;
+    locale: string;
+    stats: { ratingCount: number; ratingValue: number } | null;
+    enabled: boolean;
+}
+
+const { tool, locale, stats, enabled } = Astro.props;
+const copy = toolRatingCopy(locale);
+const question = tool === 'home' ? copy.homePrompt : copy.prompt;
+const countLabel = tool === 'home' ? copy.homeRatings : copy.ratings;
+const language = LANGUAGES_CODE[locale as keyof typeof LANGUAGES_CODE] ?? 'en';
+const summary = stats && Number.isSafeInteger(stats.ratingCount) && stats.ratingCount > 0 &&
+    Number.isFinite(stats.ratingValue) && stats.ratingValue >= 1 && stats.ratingValue <= 5 ? stats : null;
+const star = 'm12 2.5 2.94 6.01 6.64.96-4.8 4.68 1.13 6.6L12 17.64l-5.91 3.11 1.13-6.6-4.8-4.68 6.64-.96Z';
+---
+{(summary || enabled) && (
+    <div class="tool-rating" data-tool-rating={tool} lang={language} hidden={!summary}>
+        <p class="rating-summary" data-rating-summary hidden={!summary}>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={star} /></svg>
+            <strong data-rating-value>{summary?.ratingValue.toLocaleString(language, { maximumFractionDigits: 20 })}</strong>
+            <span>/ 5</span>
+            <span aria-hidden="true">·</span>
+            <span>{countLabel} <strong data-rating-count>{summary?.ratingCount.toLocaleString(language)}</strong></span>
+        </p>
+        {enabled && (
+            <div class="rating-prompt" data-rating-prompt hidden
+                data-sending={copy.sending} data-thanks={copy.thanks} data-duplicate={copy.duplicate}
+                data-limited={copy.limited} data-error={copy.error}>
+                <span>{question}</span>
+                <div class="rating-stars" role="group" aria-label={question}>
+                    {[1, 2, 3, 4, 5].map(n => (
+                        <button type="button" value={n} aria-label={copy.rate.replace('{n}', String(n))}>
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d={star} /></svg>
+                        </button>
+                    ))}
+                </div>
+            </div>
+        )}
+        {enabled && <p role="status" aria-live="polite" aria-atomic="true" tabindex="-1" data-rating-status></p>}
+    </div>
+)}
+
+<script>
+    function setupRating(root: HTMLElement) {
+        const prompt = root.querySelector<HTMLElement>('[data-rating-prompt]');
+        const tool = root.dataset.toolRating;
+        if (!prompt || !tool) return;
+
+        const key = 'shoteasy:rated:' + tool;
+        const rated = () => {
+            try { return localStorage.getItem(key) === '1'; }
+            catch { return false; }
+        };
+        if (rated()) return;
+
+        const status = root.querySelector<HTMLElement>('[data-rating-status]')!;
+        const summary = root.querySelector<HTMLElement>('[data-rating-summary]')!;
+        const stars = Array.from(prompt.querySelectorAll('button'));
+        const copy = prompt.dataset;
+        let pending = false;
+
+        window.addEventListener('shoteasy:tool-success', () => {
+            if (rated()) return;
+            root.hidden = prompt.hidden = false;
+        }, { once: true });
+
+        const finish = (message: string) => {
+            try { localStorage.setItem(key, '1'); } catch { /* Private storage may be unavailable. */ }
+            const focused = prompt.contains(document.activeElement);
+            prompt.hidden = true;
+            status.textContent = message;
+            if (focused) status.focus({ preventScroll: true });
+        };
+
+        for (const [index, star] of stars.entries()) {
+            star.addEventListener('keydown', event => {
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                event.preventDefault();
+                stars[index + (event.key === 'ArrowLeft' ? -1 : 1)]?.focus();
+            });
+            star.addEventListener('click', async () => {
+                if (pending || prompt.hidden) return;
+                if (rated()) return finish(copy.duplicate!);
+                pending = true;
+                prompt.setAttribute('aria-busy', 'true');
+                for (const button of stars) button.setAttribute('aria-disabled', 'true');
+                status.removeAttribute('data-error');
+                status.textContent = copy.sending!;
+                try {
+                    const response = await fetch('/api/ratings', {
+                        method: 'POST',
+                        mode: 'same-origin',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ tool, rating: Number(star.value) }),
+                        signal: AbortSignal.timeout(12000),
+                    });
+                    if (response.status === 409) return finish(copy.duplicate!);
+                    if (response.status === 429) {
+                        status.setAttribute('data-error', '');
+                        status.textContent = copy.limited!;
+                        return;
+                    }
+                    if (!response.ok) throw new Error();
+                    const { ratingCount, ratingValue } = await response.json();
+                    if (!Number.isSafeInteger(ratingCount) || ratingCount < 1 ||
+                        !Number.isFinite(ratingValue) || ratingValue < 1 || ratingValue > 5) throw new Error();
+                    summary.querySelector('[data-rating-value]')!.textContent = ratingValue.toLocaleString(root.lang, { maximumFractionDigits: 20 });
+                    summary.querySelector('[data-rating-count]')!.textContent = ratingCount.toLocaleString(root.lang);
+                    summary.hidden = false;
+                    finish(copy.thanks!);
+                } catch {
+                    status.setAttribute('data-error', '');
+                    status.textContent = copy.error!;
+                } finally {
+                    pending = false;
+                    prompt.removeAttribute('aria-busy');
+                    for (const button of stars) button.removeAttribute('aria-disabled');
+                }
+            });
+        }
+    }
+    document.querySelectorAll<HTMLElement>('[data-tool-rating]').forEach(setupRating);
+</script>
+
+<style>
+    .tool-rating, .rating-prompt, .rating-summary, .rating-stars {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .tool-rating[hidden], .tool-rating [hidden] { display: none; }
+    .tool-rating {
+        position: relative;
+        width: min(100% - 24px, 800px);
+        margin: 18px auto;
+        flex-wrap: wrap;
+        gap: 6px 22px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #53617b;
+        text-align: center;
+        text-wrap: balance;
+    }
+    .rating-summary {
+        gap: 5px;
+        flex-wrap: wrap;
+        font-variant-numeric: tabular-nums;
+    }
+    .rating-summary strong { color: #16233b; font-weight: 650; }
+    .rating-summary svg { color: #b86a00; }
+    .rating-prompt {
+        flex-wrap: wrap;
+        gap: 2px 10px;
+        color: #16233b;
+        font-weight: 600;
+    }
+    .rating-stars button {
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        width: 44px;
+        height: 44px;
+        color: #667791;
+        cursor: pointer;
+        touch-action: manipulation;
+    }
+    .rating-stars button:focus-visible { outline: 2px solid #275deb; outline-offset: -2px; }
+    .rating-stars button:is(:focus-visible, :hover, :active) { background: #fff3da; }
+    .rating-stars button:is(:focus-visible, :hover, :active) svg,
+    .rating-stars button:has(~ button:is(:focus-visible, :hover, :active)) svg {
+        fill: #ffbd40;
+        color: #a05c00;
+    }
+    .rating-stars button[aria-disabled] { cursor: wait; }
+    /* Keep the live region available before its first status update. */
+    [data-rating-status]:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+    [data-rating-status]:focus-visible { outline: 2px solid #275deb; outline-offset: 3px; border-radius: 3px; }
+    [data-rating-status][data-error] { color: #ad391e; flex-basis: 100%; }
+    @media (max-width: 560px) {
+        .tool-rating, .rating-prompt { flex-direction: column; }
+    }
+</style>

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import { message } from 'antd';
 import { Icon } from './Icons';
 
@@ -204,6 +205,7 @@ export default function CameraEffects({ lang = 'en' }) {
       link.href = url; link.download = 'camera-effects.png'; link.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 1500);
       message.success(t.photoSaved);
+      if (blob.size) notifyToolSuccess();
     }, 'image/png');
   };
 
@@ -222,6 +224,7 @@ export default function CameraEffects({ lang = 'en' }) {
       link.href = url; link.download = 'camera-effects.webm'; link.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 1500);
       message.success(t.videoSaved);
+      if (blob.size) notifyToolSuccess();
       setRecording(false);
     };
     recorderRef.current = recorder;

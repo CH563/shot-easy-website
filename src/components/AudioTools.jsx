@@ -1,4 +1,5 @@
 import { UploadAction } from './UploadAction';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import React, { useMemo, useRef, useState } from 'react';
 import { Icon } from './Icons';
 import { AUDIO_TOOL_MIME, AUDIO_TOOL_OUTPUT_FORMATS, buildAudioArgs } from '@lib/audioTools';
@@ -127,6 +128,7 @@ export default function AudioTools({ copy = {} }) {
       addLog(`Done. Output size: ${formatBytes(blob.size)}.`);
       await ffmpeg.deleteFile(inputName).catch(() => {}); await ffmpeg.deleteFile(outputName).catch(() => {});
       setStatus('ready'); setProgress(100);
+      if (blob.size) notifyToolSuccess();
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       addLog(`Error: ${message}`);

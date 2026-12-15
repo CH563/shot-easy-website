@@ -58,6 +58,7 @@
     "@types/react": "^18.0.21",
     "@types/react-dom": "^18.0.6",
     "@vercel/analytics": "^1.6.1",
+    "@vercel/blob": "2.9.0",
     "antd": "^5.12.2",
     "astro": "^5.18.2",
     "astro-seo": "^0.8.0",

@@ -22,6 +22,14 @@ type FaqItem = { question: string; answer: string };
     <div class="pb-12 min-h-[520px]">
         <VideoConvert client:only="react" copy={t.tool} />
     </div>
+    <ToolStructuredData
+        name={t.title}
+        description={t.description}
+        keywords={t.keywords}
+        locale={lang}
+        browserRequirements="Requires HTML5, WebAssembly, and modern browser media support"
+        featureList={[...seoContent.featureList, ...(t.featureSections?.map((item: FeatureSection) => item.title) || [])]}
+    />
     <section class="mb-3 rounded-md p-4 bg-sky-100/40 text-xs [&>p]:mb-1">
         <div class="mb-1 text-sm">🎬</div>
         <h2 class="text-lg font-bold mb-2">{t.localTitle}</h2>
@@ -76,14 +84,6 @@ type FaqItem = { question: string; answer: string };
         Video conversion powered by <a href="https://github.com/ffmpegwasm/ffmpeg.wasm" target="_blank" rel="noopener noreferrer">ffmpeg.wasm</a>. Interaction model adapted from <a href="https://github.com/tejaswigowda/ffmpeg-webCLI" target="_blank" rel="noopener noreferrer">ffmpeg-webCLI</a>.
     </section>
 </div>
-<ToolStructuredData
-    name={t.title}
-    description={t.description}
-    keywords={t.keywords}
-    locale={lang}
-    browserRequirements="Requires HTML5, WebAssembly, and modern browser media support"
-    featureList={[...seoContent.featureList, ...(t.featureSections?.map((item: FeatureSection) => item.title) || [])]}
-/>
 {t.faqs && (
     <script type="application/ld+json" set:html={JSON.stringify({
         "@context": "https://schema.org",

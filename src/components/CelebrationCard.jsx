@@ -1,4 +1,5 @@
 import { UploadAction } from './UploadAction';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import usePaste from '@lib/usePaste';
 import React, { useEffect, useRef, useState } from 'react';
 
@@ -453,6 +454,7 @@ export default function CelebrationCard({ ui, kind }) {
             a.download = `${kind}-card.png`;
             a.click();
             setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+            if (blob.size) notifyToolSuccess();
         }, 'image/png');
     };
 

@@ -1,6 +1,7 @@
 // Adapted for ShotEasy from Fizzdoc by Rishab Dugar (Apache-2.0). See README.md.
 import { clipboardFiles } from '../../lib/clipboardFiles';
 import { modKey } from '../../lib/platform';
+import { notifyToolSuccess } from '../../lib/toolSuccess';
 import type { ErrorCode, Job, Op } from './engine/pdf';
 import type { LocalError, Output } from './engine/local';
 import { inputBudget } from './budget';
@@ -468,6 +469,7 @@ function setUp(op: ToolOp) {
     }
     result.hidden = false;
     download.focus();
+    if (blob.size) notifyToolSuccess();
   }
 
   /** The original under the result, with a slider that moves the line between them (mouse, touch or arrow keys). */
@@ -514,7 +516,11 @@ function setUp(op: ToolOp) {
     printFrame.sandbox.add('allow-same-origin', 'allow-modals');
     printFrame.srcdoc = doc.html;
     const frame = printFrame;
-    frame.onload = () => download.focus();
+    frame.onload = () => {
+      download.focus();
+      // Conversion has finished. The browser keeps the print decision private.
+      if (printFrame === frame && frame.isConnected && !result.hidden) notifyToolSuccess();
+    };
     document.body.append(frame);
     download.removeAttribute('download');
     download.href = '#';

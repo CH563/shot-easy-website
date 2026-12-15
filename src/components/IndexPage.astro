@@ -13,12 +13,17 @@ import { getRelativeLocaleUrl } from '@lib/localePaths';
 import { CONFIG, LANGUAGES_CODE } from '@lib/config';
 import { homepageCopy } from '@lib/homepageCopy';
 import { SITE_IDENTITY, serializeJsonLd } from '@lib/siteIdentity';
+import { ratingFor } from '@lib/ratingStore';
+import { ratingMarkup } from '@lib/ratings';
+import ToolRating from './ToolRating.astro';
+import EmailFeedback from './EmailFeedback.astro';
 const { locale } = Astro.params;
 const l = getLang(locale);
 const lang = getLocale(locale);
 const t = l.editor;
 const copy = homepageCopy[lang as keyof typeof homepageCopy];
 const pageUrl = new URL(Astro.url.pathname, CONFIG.website).toString();
+const rating = await ratingFor(Astro.url.pathname);
 const apps = [
     { name: 'Fakeact', href: 'https://fakeact.fun/', icon: fakeact },
     { name: 'FakeMail', href: 'https://mail.fakeact.fun/', icon: fakemail },
@@ -48,6 +53,7 @@ const extensions = [
     <div class="photo-workspace">
         <EditBox client:only="react" selectPhoto={copy.selectPhoto} pasteImage={copy.pasteImage} locale={lang} />
     </div>
+    {rating && <ToolRating locale={lang} {...rating} />}
     <nav class="related-tools" aria-label={l.footerToolsTitle || 'ShotEasy'}>
         {related.map(item => (
             <a href={getRelativeLocaleUrl(lang, item.href)} data-google-vignette="false">{item.label}</a>
@@ -103,6 +109,7 @@ const extensions = [
         </div>
     </section>
     <Privacy />
+    <EmailFeedback locale={lang} />
     <section class="mx-auto max-w-3xl py-8" aria-labelledby="shoteasy-questions">
         <h2 id="shoteasy-questions" class="mb-5 text-center text-xl font-extrabold">{copy.faqTitle}</h2>
         <div class="space-y-5">
@@ -140,6 +147,7 @@ const extensions = [
     "url": pageUrl,
     "inLanguage": LANGUAGES_CODE[lang as keyof typeof LANGUAGES_CODE],
     "isAccessibleForFree": true,
+    ...ratingMarkup(rating?.stats),
     "isPartOf": { "@id": SITE_IDENTITY.websiteId },
     "provider": { "@id": SITE_IDENTITY.projectId },
     "maintainer": { "@id": SITE_IDENTITY.maintainerId },

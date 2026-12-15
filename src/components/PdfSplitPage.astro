@@ -47,6 +47,16 @@ const ui = {
     <div class="min-h-[300px]">
         <PdfSplit client:only="react" ui={ui} />
     </div>
+    <ToolStructuredData
+        name={t.h1}
+        description={t.description}
+        keywords={t.keywords}
+        locale={lang}
+        parent={parent}
+        applicationCategory="BusinessApplication"
+        browserRequirements="Requires a modern browser with file APIs and PDF support"
+        featureList={[t.extractHeading, t.splitHeading, ui.downloadZip]}
+    />
     <div class="mt-8 grid gap-4 md:grid-cols-2">
         {[[t.extractHeading, t.extractGuide], [t.splitHeading, t.splitGuide]].map(([heading, guide]) => (
             <section class="rounded-2xl border border-slate-200 bg-white p-5">
@@ -67,16 +77,6 @@ const ui = {
         </div>
     </section>
 </div>
-<ToolStructuredData
-    name={t.h1}
-    description={t.description}
-    keywords={t.keywords}
-    locale={lang}
-    parent={parent}
-    applicationCategory="BusinessApplication"
-    browserRequirements="Requires a modern browser with file APIs and PDF support"
-    featureList={[t.extractHeading, t.splitHeading, ui.downloadZip]}
-/>
 <script type="application/ld+json" is:inline set:html={serializeJsonLd({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',

@@ -3,6 +3,7 @@
 // the Markdown renderer loads when first needed, Mermaid only when a note has a diagram, and only the open
 // note's text is kept.
 import { htmlDocument } from '../engine/convert';
+import { notifyToolSuccess } from '../../../lib/toolSuccess';
 import type { LocalError } from '../engine/local';
 import { t, type UiKey } from '../i18n';
 import { Page, clean, toMarkdown, toNodes } from './notepad-page';
@@ -389,6 +390,7 @@ export async function openNotepad(root: HTMLElement) {
     const url = URL.createObjectURL(new Blob([data], { type }));
     Object.assign(element('a'), { href: url, download: name }).click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (data) notifyToolSuccess();
   }
   async function exported() {
     fromPage();
@@ -469,7 +471,10 @@ export async function openNotepad(root: HTMLElement) {
     printFrame.setAttribute('sandbox', 'allow-same-origin allow-modals');
     printFrame.title = t('np.pdf');
     const target = printFrame;
-    target.onload = () => target.contentWindow?.print();
+    target.onload = () => {
+      target.contentWindow?.print();
+      if (target === printFrame && target.isConnected) notifyToolSuccess();
+    };
     target.srcdoc = await exported();
     document.body.append(target);
   };

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="136" viewBox="0 0 400 136">
+  <defs>
+    <g id="file">
+      <rect y="3" width="151" height="54" rx="12" fill="#193972" opacity=".08"/>
+      <rect width="151" height="54" rx="12" fill="white" stroke="#bcd0ee"/>
+    </g>
+    <g id="beach">
+      <use xlink:href="#file"/>
+      <rect x="7" y="7" width="47" height="40" rx="6" fill="#94e4ff"/>
+      <circle cx="38" cy="17" r="6" fill="#fff2ac"/>
+      <path d="M7 30Q15 24 20 25L37 30H54V41Q54 47 48 47H13Q7 47 7 41Z" fill="#1d9fce"/>
+      <path d="m7 36 12 2 15 9H13Q7 47 7 41Z" fill="#efc476"/>
+      <path d="M23 33H37L35 36H26Z" fill="#243f81"/>
+      <path d="M31 32V21L25 32Z" fill="white"/>
+    </g>
+    <g id="flower">
+      <use xlink:href="#file"/>
+      <rect x="7" y="7" width="47" height="40" rx="6" fill="#ffdfbf"/>
+      <path d="M30 32V47M30 45Q22 46 18 37Q27 36 30 45M30 42Q29 35 43 34Q38 41 30 42" stroke="#138078" stroke-width="2" fill="#169988"/>
+      <path d="M25 17A6 6 0 1 1 36 17A6 6 0 1 1 39 28A6 6 0 1 1 30 34A6 6 0 1 1 21 28A6 6 0 1 1 25 17" fill="#fb6b63"/>
+      <circle cx="30" cy="24" r="5" fill="#ffe688"/>
+    </g>
+    <path id="arrow" d="M182 0H217M206-11 217 0 206 11" fill="none" stroke="#2963e3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <use xlink:href="#beach" x="7" y="6"/>
+  <use xlink:href="#beach" x="242" y="6"/>
+  <use xlink:href="#flower" x="7" y="73"/>
+  <use xlink:href="#flower" x="242" y="73"/>
+  <use xlink:href="#arrow" y="33"/>
+  <use xlink:href="#arrow" y="100"/>
+  <g text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#2a426b">
+    <text x="108" y="40">PNG</text>
+    <text x="108" y="107">JPG</text>
+    <text x="343" y="40" fill="#1b50bf">WebP</text>
+    <text x="343" y="107" fill="#1b50bf">WebP</text>
+  </g>
+</svg>

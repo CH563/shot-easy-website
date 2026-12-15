@@ -1,4 +1,5 @@
 import { useFilePaste } from '@lib/usePaste';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, InputNumber, Select, Tooltip, Upload, message } from 'antd';
 import JSZip from 'jszip';
@@ -561,6 +562,7 @@ export default function ConvertTool({ copy = {}, defaultMode = 'image-to-webp' }
             setItems(convertedItems);
             if (convertedItems.some((item) => item.outputs?.length)) {
                 messageApi.success('Convert Success!');
+                notifyToolSuccess();
             }
         } catch (error) {
             setItems(sourceItems.map((item) => ({ ...item, status: 'error', error: error.message || 'Conversion failed.', outputs: [] })));

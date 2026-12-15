@@ -8,6 +8,7 @@
 // peer sends is shown as text and saved as a plain download, never opened or rendered.
 import { encode } from 'uqr';
 import { inputBudget } from '../budget';
+import { notifyToolSuccess } from '../../../lib/toolSuccess';
 import { acceptAnswer, answerOffer, safetyCode, startOffer, type Ticket } from '../engine/p2p';
 import { t } from '../i18n';
 import './drop.css';
@@ -404,6 +405,7 @@ export function openDrop(root: HTMLElement) {
           bar.value = Math.min(file.size, offset + CHUNK);
         }
         li.classList.add('done');
+        notifyToolSuccess();
       };
       const enqueue = (list: Iterable<File>) => {
         for (const file of list)
@@ -424,6 +426,7 @@ export function openDrop(root: HTMLElement) {
         send({ t: 'text', value });
         row('sent', value.slice(0, 200)).li.classList.add('done');
         text.value = '';
+        if (link.readyState === 'open') notifyToolSuccess();
       };
 
       // Receiving: JSON describes what comes next; binary messages are the accepted file's bytes.
@@ -462,6 +465,7 @@ export function openDrop(root: HTMLElement) {
           li.append(copy);
           li.classList.add('done');
           say(t('drop.gotText'));
+          if (value) notifyToolSuccess();
         }
       };
       /** An incoming file waits for Accept, and only fits if this device has the memory for it. */
@@ -500,6 +504,7 @@ export function openDrop(root: HTMLElement) {
         file.row.append(save);
         file.row.classList.add('done');
         say(t('drop.gotFile', { name: file.name }));
+        notifyToolSuccess();
       }
       link.onclose = () => {
         if (own !== session) return;

@@ -1,6 +1,9 @@
 ---
 import { CONFIG, LANGUAGES_CODE } from '@lib/config';
 import { SITE_IDENTITY, serializeJsonLd } from '@lib/siteIdentity';
+import { ratingFor } from '@lib/ratingStore';
+import { ratingMarkup } from '@lib/ratings';
+import ToolRating from './ToolRating.astro';
 
 interface Props {
     name: string;
@@ -25,6 +28,7 @@ const {
 } = Astro.props as Props;
 
 const url = new URL(Astro.url.pathname, CONFIG.website).toString();
+const rating = await ratingFor(Astro.url.pathname);
 const languageMap = LANGUAGES_CODE as Record<string, string>;
 const languageCode = languageMap[locale] || locale;
 const homeUrl = new URL(locale === 'en' ? '/' : `/${locale}/`, CONFIG.website).toString();
@@ -40,6 +44,7 @@ const graph = [
         operatingSystem: 'Any',
         browserRequirements,
         isAccessibleForFree: true,
+        ...ratingMarkup(rating?.stats),
         keywords,
         featureList,
         provider: {
@@ -69,4 +74,5 @@ const schema = {
 };
 ---
 
+{rating && <ToolRating locale={locale} {...rating} />}
 <script type="application/ld+json" set:html={serializeJsonLd(schema)} />

@@ -4,6 +4,7 @@ import { Button, Tabs, message } from 'antd';
 import { UpOutlined, DownOutlined, DeleteOutlined, DownloadOutlined, FilePdfOutlined } from '@ant-design/icons';
 import { UploadDragger } from './UploadDragger';
 import { formatSize, toDownloadFile } from '@lib/utils';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import { isPdfFile, loadPdfInfo, describeLoadError, mergePdfBytes, compressPdfBytes } from '@lib/pdfToolsCore';
 
 const downloadPdfBytes = (bytes, name) => {
@@ -84,6 +85,7 @@ export default function PdfTools({ ui, levels }) {
         try {
             const result = await mergePdfBytes(mergeFiles);
             setMergedResult(result);
+            notifyToolSuccess();
         } catch (error) {
             messageApi.error(ui.errorMerge);
         } finally {
@@ -105,6 +107,7 @@ export default function PdfTools({ ui, levels }) {
                 const { blob } = await compressPdf(compressFile.file, { level });
                 setCompressedResult({ bytes: blob, size: blob.size });
             }
+            notifyToolSuccess();
         } catch (error) {
             messageApi.error(ui.errorCompress);
         } finally {

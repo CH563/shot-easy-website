@@ -1,0 +1,56 @@
+---
+import { LANGUAGES_CODE } from '@lib/config';
+import { emailFeedback } from '@i18n/emailFeedback';
+
+// A maintainer's retrospective estimate, separate from the live voting system.
+const { locale } = Astro.props;
+const [heading, description] = emailFeedback[locale as keyof typeof emailFeedback] ?? emailFeedback.en;
+const language = LANGUAGES_CODE[locale as keyof typeof LANGUAGES_CODE] ?? 'en';
+const average = (4.8).toLocaleString(language);
+const messages = (2000).toLocaleString(language, { useGrouping: true }) + '+';
+---
+<section class="email-feedback" aria-labelledby="email-feedback-title">
+    <div class="estimate">
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M10.6 3.1a1.55 1.55 0 0 1 2.8 0l2.41 4.88 5.39.79a1.55 1.55 0 0 1 .86 2.64l-3.9 3.8.92 5.37a1.55 1.55 0 0 1-2.25 1.63L12 19.67l-4.83 2.54a1.55 1.55 0 0 1-2.25-1.63l.92-5.36-3.9-3.8a1.55 1.55 0 0 1 .86-2.64l5.39-.79Z" />
+        </svg>
+        <strong>≈ {average}</strong><span>/ 5</span>
+    </div>
+    <div>
+        <h2 id="email-feedback-title">{heading.replace('{count}', messages)}</h2>
+        <p>{description}</p>
+    </div>
+</section>
+
+<style>
+    .email-feedback {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        max-width: 48rem;
+        margin: 1rem auto 0;
+        padding: 1.25rem 1.5rem;
+        background: #fff;
+        border: 1px solid #e1e7f5;
+        border-radius: 1rem;
+        color: #18233b;
+    }
+    .estimate {
+        display: flex;
+        align-items: baseline;
+        gap: .4rem;
+        flex-shrink: 0;
+        padding-inline-end: 1.5rem;
+        border-inline-end: 1px solid #e1e7f5;
+        white-space: nowrap;
+    }
+    .estimate svg { align-self: center; color: #f2ac1b; }
+    .estimate strong { font-size: 1.75rem; font-weight: 800; letter-spacing: -.035em; }
+    .estimate span { color: #64748b; font-size: .875rem; }
+    h2 { font-size: .95rem; font-weight: 700; text-wrap: balance; }
+    p { margin-top: .25rem; font-size: .875rem; line-height: 1.55; color: #475569; text-wrap: pretty; }
+    @media (max-width: 590px) {
+        .email-feedback { flex-direction: column; text-align: center; gap: .45rem; padding: 1rem; }
+        .estimate { padding: 0; border: 0; }
+    }
+</style>

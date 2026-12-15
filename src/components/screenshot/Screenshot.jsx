@@ -3,6 +3,7 @@ import { observer } from 'mobx-react-lite';
 import { Button } from 'antd';
 import { Icon } from '@components/Icons';
 import { captureScreen } from '@lib/utils';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import UploadFile from './UploadFile';
 import state from '@states/screenshot';
 import { getScreenshotToolCopy, getCaptureErrorKey } from '@lib/screenshotToolCopy';
@@ -30,7 +31,10 @@ function Screenshot({ copy = getScreenshotToolCopy() }) {
         setCapturing(true);
         try {
             const value = await captureScreen({ throwOnError: true });
-            if (value) state.setImageSrc(value);
+            if (value) {
+                state.setImageSrc(value);
+                notifyToolSuccess();
+            }
         } catch (error) {
             setError(copy[getCaptureErrorKey(error)]);
         } finally {

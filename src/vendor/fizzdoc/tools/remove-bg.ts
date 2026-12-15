@@ -9,6 +9,7 @@ import { areaBox, regionAt } from '../engine/magic';
 import type { Output } from '../engine/local';
 const isAppleMobile = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 import { t } from '../i18n';
+import { notifyToolSuccess } from '../../../lib/toolSuccess';
 
 export interface BackgroundEditor {
   save(options: { format?: string; width?: string }, onProgress?: (fraction: number) => void): Promise<Output>;
@@ -412,6 +413,7 @@ export async function openBackgroundEditor(file: File, viewer: HTMLElement, pres
       save.onclick = async () => {
         try {
           await navigator.share({ files: [await makeSticker('image/png')] });
+          notifyToolSuccess();
         } catch {
           // closed the share sheet: nothing to do
         }

@@ -22,6 +22,14 @@ const seoContent = getToolSeoContent(lang, 'remover', t);
     <div class="pb-8 min-h-[388px]">
         <Remover client:only="react" />
     </div>
+    <ToolStructuredData
+        name={t.title}
+        description={t.description}
+        keywords={t.keywords}
+        locale={lang}
+        browserRequirements="Requires WebAssembly, WebGPU or modern browser ML support when available"
+        featureList={seoContent.featureList}
+    />
     <div class="grid md:grid-cols-2 gap-4">
         <section class="mb-3 rounded-md p-4 bg-green-100/40 text-xs">
             <div class="mb-1 text-sm">✨</div>
@@ -59,11 +67,3 @@ const seoContent = getToolSeoContent(lang, 'remover', t);
     <SeoContentBlock content={seoContent} />
     <Privacy />
 </div>
-<ToolStructuredData
-    name={t.title}
-    description={t.description}
-    keywords={t.keywords}
-    locale={lang}
-    browserRequirements="Requires WebAssembly, WebGPU or modern browser ML support when available"
-    featureList={seoContent.featureList}
-/>

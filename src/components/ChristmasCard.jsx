@@ -1,4 +1,5 @@
 import { UploadAction } from './UploadAction';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import { useFilePaste } from '@lib/usePaste';
 import React, { useEffect, useRef, useState } from 'react';
 
@@ -1081,6 +1082,7 @@ export default function ChristmasCard({ ui }) {
             a.download = square ? 'christmas-card-1080x1080.png' : 'christmas-card-1080x1350.png';
             a.click();
             setTimeout(() => URL.revokeObjectURL(url), 4000);
+            if (blob.size) notifyToolSuccess();
         }, 'image/png');
     };
 

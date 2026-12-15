@@ -6,6 +6,7 @@ import { CONFIG } from '@lib/config';
 import { SITE_IDENTITY, serializeJsonLd } from '@lib/siteIdentity';
 
 const url = `${CONFIG.website}/privacy-policy/`;
+const updated = '2026-12-15';
 ---
 
 <Layout title="ShotEasy Privacy Policy | Local Files, Analytics & Ads" description="How ShotEasy processes files locally, which hosting, analytics, and advertising services the website uses, and how to ask privacy questions." contentLocale="en" canonicalPath="/privacy-policy/" languageAlternates={false}>
@@ -13,7 +14,7 @@ const url = `${CONFIG.website}/privacy-policy/`;
     <main class="container py-12">
         <article class="prose prose-slate mx-auto max-w-3xl">
             <h1>Privacy Policy</h1>
-            <p>Last updated: <time datetime={SITE_IDENTITY.updatedDate}>September 17, 2026</time>.</p>
+            <p>Last updated: <time datetime={updated}>December 15, 2026</time>.</p>
             <p>This policy describes file processing and website requests for ShotEasy. Local file processing and website analytics or advertising are separate activities.</p>
             <h2>Files processed in your browser</h2>
             <p>The homepage image editor and common local screenshot, image conversion, compression, document viewing, OCR, archive, and video workflows process selected files on your device. These local workflows do not require uploading the selected files to ShotEasy servers for processing.</p>
@@ -27,6 +28,10 @@ const url = `${CONFIG.website}/privacy-policy/`;
             <p>The website loads Google AdSense advertising code. Google advertising services may process request, device, and interaction information and may use cookies or similar technologies, depending on service settings, consent, and region. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites using its services</a> and <a href="https://policies.google.com/technologies/ads">Google’s advertising technology policy</a>.</p>
             <p>ShotEasy does not claim that the website is cookie-free or that no information is processed by third parties. Local processing of your chosen files does not prevent hosting, model providers, analytics, or advertising services from receiving separate website requests.</p>
             <h2>External links and feedback</h2>
+            <p>The homepage summarizes email feedback from previous years. The score and message count are estimates from the maintainer. They are kept separate from votes submitted on the site.</p>
+            {process.env.SHOTEASY_RATINGS_ENABLED === '1' && process.env.SHOTEASY_RATINGS_BLOB_TOKEN && (
+                <p>When you choose to rate a tool, we receive the tool name and your score. We keep totals for each tool and use a keyed digest of your network address to limit repeat votes. The digest changes daily and we clear older digests on the next successful vote. The rating store does not retain raw addresses or file contents. Your browser also saves a local flag so we can avoid asking again.</p>
+            )}
             <p>Links to extension stores, GitHub, social platforms, and other sites take you to services with their own privacy policies. The optional “Ask AI” links pass a public description of ShotEasy and its URL in the destination link, not the contents of files selected in the local tools.</p>
             <p>Information you post in GitHub Issues is public. Do not include sensitive files or personal data in a bug report. Information sent through other platforms is handled according to those platforms’ policies.</p>
             <h2>Retention and controls</h2>
@@ -41,6 +46,6 @@ const url = `${CONFIG.website}/privacy-policy/`;
         '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`,
         url, name: 'ShotEasy Privacy Policy', inLanguage: 'en-US',
         isPartOf: { '@id': SITE_IDENTITY.websiteId },
-        publisher: { '@id': SITE_IDENTITY.projectId }, dateModified: SITE_IDENTITY.updatedDate
+        publisher: { '@id': SITE_IDENTITY.projectId }, dateModified: updated
     })} />
 </Layout>

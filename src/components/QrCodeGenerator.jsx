@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import { Button, Input, Select, message } from 'antd';
 import { DownloadOutlined, CopyOutlined, QrcodeOutlined } from '@ant-design/icons';
 import { toDownloadFile } from '@lib/utils';
@@ -40,11 +41,16 @@ export default function QrCodeGenerator({ ui }) {
             setError('');
             return;
         }
+        let settled;
         drawQrToCanvas(canvas, text, options)
             .then(() => {
                 if (drawId !== drawIdRef.current) return;
                 setHasCode(true);
                 setError('');
+                // Live generation also runs on every keystroke and preset.
+                if (canvas.isConnected && !sameColor && !['https://', 'mailto:', 'tel:'].includes(text.trim())) {
+                    settled = window.setTimeout(notifyToolSuccess, 750);
+                }
             })
             .catch((err) => {
                 if (drawId !== drawIdRef.current) return;
@@ -53,6 +59,7 @@ export default function QrCodeGenerator({ ui }) {
                 setHasCode(false);
                 setError(isOverCapacityError(err) ? ui.errorTooLong : ui.errorGenerate);
             });
+        return () => window.clearTimeout(settled);
     }, [text, ecLevel, size, margin, dark, light]);
 
     const downloadPng = () => {
@@ -104,6 +111,7 @@ export default function QrCodeGenerator({ ui }) {
             }
             await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
             messageApi.success(ui.copied);
+            notifyToolSuccess();
         } catch (err) {
             messageApi.error(ui.errorCopy);
         }

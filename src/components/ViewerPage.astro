@@ -43,6 +43,14 @@ const related = formats.filter(format => format.slug !== alias);
     <div id="file-viewer">
         <ViewerTool client:only="react" copy={toolCopy} />
     </div>
+    <ToolStructuredData
+        name={routeMeta.title || t.title}
+        description={routeMeta.description || t.description}
+        keywords={routeMeta.keywords || t.keywords}
+        locale={lang}
+        browserRequirements="Requires HTML5, WebAssembly, Canvas, and modern browser file APIs"
+        featureList={landing?.featureList || [...seoContent.featureList, ...t.cards.map((item: ViewerCard) => item.title)]}
+    />
     {landing && <h2 class="related-title">{landing.relatedTitle}</h2>}
     <nav class="formats" aria-label={landing?.relatedTitle || nav.viewer.title}>
         {related.map(({ slug, label, color, card }) => (
@@ -117,14 +125,6 @@ const related = formats.filter(format => format.slug !== alias);
         {t.poweredBy}
     </section>
 </div>
-<ToolStructuredData
-    name={routeMeta.title || t.title}
-    description={routeMeta.description || t.description}
-    keywords={routeMeta.keywords || t.keywords}
-    locale={lang}
-    browserRequirements="Requires HTML5, WebAssembly, Canvas, and modern browser file APIs"
-    featureList={landing?.featureList || [...seoContent.featureList, ...t.cards.map((item: ViewerCard) => item.title)]}
-/>
 <script type="application/ld+json" set:html={serializeJsonLd({
     "@context": "https://schema.org",
     "@type": "FAQPage",

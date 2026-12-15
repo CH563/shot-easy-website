@@ -1,4 +1,5 @@
 ---
+import ToolStructuredData from "@components/ToolStructuredData.astro";
 import Layout from '@layouts/Layout.astro';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
@@ -34,6 +35,7 @@ type CopyTriple = [string, string, string];
       <ToolModes mode="image" slug="image-to-text">
         <OcrTool client:only="react" lang={lang} />
       </ToolModes>
+      <ToolStructuredData name={copy.title} description={copy.description} keywords={copy.keywords} locale={lang} applicationCategory="BusinessApplication" />
 
       {!imageTool && <>
       <section class="mx-auto mt-8 grid max-w-5xl gap-3 md:grid-cols-3">

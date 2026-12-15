@@ -1,0 +1,42 @@
+---
+import { toolExamples } from '@i18n/toolExamples';
+
+interface Props {
+    kind: keyof typeof toolExamples.en;
+    lang: string;
+    heading: string;
+    paragraphs: string[];
+}
+const { kind, lang, heading, paragraphs } = Astro.props;
+const copy = toolExamples[lang as keyof typeof toolExamples] ?? toolExamples.en;
+---
+
+<section class="tool-example">
+    <div>
+        <h2>{heading}</h2>
+        {paragraphs.map(text => <p>{text}</p>)}
+    </div>
+    <img src={`/examples/${kind}.svg`} alt={copy[kind]} width="400" height="136" loading="lazy" decoding="async" />
+</section>
+
+<style>
+    .tool-example {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(285px, 36%);
+        align-items: center;
+        gap: clamp(20px, 4vw, 56px);
+        margin-bottom: 12px;
+        padding: 18px clamp(16px, 2vw, 28px);
+        background: #f1f6ff;
+        border-radius: 8px;
+        color: #394e6b;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    h2 { font-size: 18px; font-weight: 700; line-height: 1.35; margin-bottom: 8px; color: #17233b; }
+    p + p { margin-top: 5px; }
+    img { justify-self: center; width: min(100%, 400px); height: auto; }
+    @media (max-width: 719px) {
+        .tool-example { grid-template-columns: minmax(0, 1fr); }
+    }
+</style>

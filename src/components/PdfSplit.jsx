@@ -4,6 +4,7 @@ import { Button, Input, Tabs, message } from 'antd';
 import { DeleteOutlined, DownloadOutlined, FilePdfOutlined } from '@ant-design/icons';
 import { UploadDragger } from './UploadDragger';
 import { formatSize, toDownloadFile } from '@lib/utils';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import { isPdfFile, loadPdfInfo, describeLoadError, parsePageRanges, splitPdfBytes, splitPdfEveryPage } from '@lib/pdfToolsCore';
 
 const downloadPdfBytes = (bytes, name) => {
@@ -75,6 +76,7 @@ export default function PdfSplit({ ui }) {
         try {
             const result = await splitPdfBytes(file.bytes, indices);
             setExtractResult(result);
+            notifyToolSuccess();
         } catch (error) {
             messageApi.error(ui.errorSplit);
         } finally {
@@ -98,6 +100,7 @@ export default function PdfSplit({ ui }) {
             });
             const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
             setZipResult(blob);
+            notifyToolSuccess();
         } catch (error) {
             messageApi.error(ui.errorSplit);
         } finally {

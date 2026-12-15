@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import { message } from 'antd';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
@@ -141,6 +142,7 @@ export default function OcrTool({ lang = 'en' }) {
     setBusy(true);
     try {
       const ocr = await getOcr();
+      let hasText = false;
       for (let index = 0; index < targetPages.length; index += 1) {
         const target = targetPages[index];
         const pageIndex = pagesRef.current.findIndex((page) => page.id === target.id);
@@ -151,11 +153,13 @@ export default function OcrTool({ lang = 'en' }) {
           const [result] = await ocr.predict(target.blob, { textRecScoreThresh: .35 });
           const items = (result?.items || []).map((item, itemIndex) => ({ ...item, id: `${target.id}-${itemIndex}`, text: item.text || '' }));
           setPages((old) => old.map((page) => page.id === target.id ? { ...page, items, status: 'done' } : page));
+          if (items.some(item => item.text.trim())) hasText = true;
         } catch (error) {
           setPages((old) => old.map((page) => page.id === target.id ? { ...page, status: 'failed', error: error.message } : page));
           message.error(error.message || (zh ? '当前页面识别失败' : 'Page recognition failed'));
         }
       }
+      if (hasText) notifyToolSuccess();
     } catch (error) { message.error(error.message || 'OCR initialization failed'); }
     finally { setBusy(false); setProgress(''); }
   };
@@ -172,6 +176,7 @@ export default function OcrTool({ lang = 'en' }) {
       await navigator.clipboard.writeText(text);
       setCopied(true);
       message.success(t.copied);
+      notifyToolSuccess();
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       message.error(t.copyFailed);
@@ -226,6 +231,7 @@ export default function OcrTool({ lang = 'en' }) {
       }
       const blob = new Blob([await pdf.save()], { type: 'application/pdf' });
       const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = `${baseName(pages[0].name)}-ocr.pdf`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1500);
+      if (blob.size) notifyToolSuccess();
     } catch (error) { message.error(error.message || 'PDF export failed'); }
     finally { setBusy(false); setProgress(''); }
   };

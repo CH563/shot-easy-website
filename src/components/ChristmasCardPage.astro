@@ -32,6 +32,14 @@ const relatedTools = [
     <div class="pb-12 min-h-[300px]">
         <ChristmasCard client:only="react" ui={t.ui} />
     </div>
+    <ToolStructuredData
+        name={t.title}
+        description={t.description}
+        keywords={t.keywords}
+        locale={lang}
+        browserRequirements="Requires a modern browser with canvas support"
+        featureList={seoContent.featureList}
+    />
     <section class="mb-3 rounded-md p-4 bg-sky-100/40 text-xs [&>p]:mb-1">
         <div class="mb-1 text-sm">🎄</div>
         <h2 class="text-lg font-bold mb-2">{t.online}</h2>
@@ -72,14 +80,6 @@ const relatedTools = [
     </section>
     <Privacy />
 </div>
-<ToolStructuredData
-    name={t.title}
-    description={t.description}
-    keywords={t.keywords}
-    locale={lang}
-    browserRequirements="Requires a modern browser with canvas support"
-    featureList={seoContent.featureList}
-/>
 {faqItems.length > 0 && (
     <script type="application/ld+json" set:html={JSON.stringify({
         "@context": "https://schema.org",

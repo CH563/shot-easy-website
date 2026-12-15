@@ -6,6 +6,7 @@ import FilerobotImageEditor, {
 import photo from '../static/photo.png';
 import usePaste from '../lib/usePaste';
 import { url2Blob, toDownloadFile } from '../lib/utils'
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import { filerobotRu } from '../lib/filerobotRu';
 import { bindResizeLink } from '../lib/editorResize';
 
@@ -120,6 +121,7 @@ export default function App({ selectPhoto, pasteImage, locale }) {
                 }),
             ]);
             setCopyStatus(copiedLabel);
+            notifyToolSuccess();
         } catch (error) {
             setCopyStatus(copyFailedLabel);
         }

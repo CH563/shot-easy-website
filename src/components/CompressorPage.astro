@@ -1,5 +1,6 @@
 ---
 import ToolModes from './tools/ToolModes.astro';
+import ToolExample from './tools/ToolExample.astro';
 import CompressorInit from '@components/CompressorInit';
 import Privacy from '@components/Privacy.astro';
 import LocalProcessingBlock from '@components/LocalProcessingBlock.astro';
@@ -28,12 +29,15 @@ const seoContent = getToolSeoContent(lang, 'compressor', t);
             <CompressorInit client:only="react" />
         </ToolModes>
     </div>
-    <section class="mb-3 rounded-md p-4 bg-sky-100/40 text-xs [&>p]:mb-1">
-        <div class="mb-1 text-sm">🏙️</div>
-        <h2 class="text-lg font-bold mb-2">{t.online}</h2>
-        <p>{t.onlineCont1}</p>
-        <p>{t.onlineCont2}</p>
-    </section>
+    <ToolStructuredData
+        name={t.title}
+        description={t.description}
+        keywords={t.keywords}
+        locale={lang}
+        browserRequirements="Requires WebAssembly and modern browser file APIs"
+        featureList={seoContent.featureList}
+    />
+    <ToolExample kind="compress-jpg" lang={lang} heading={t.online} paragraphs={[t.onlineCont1, t.onlineCont2]} />
     <section class="mb-3 rounded-md p-4 bg-pink-100/40 text-xs [&>p]:mb-1">
         <div class="mb-1 text-sm">🤩</div>
         <h2 class="text-lg font-bold mb-2">{t.why}</h2>
@@ -73,14 +77,6 @@ const seoContent = getToolSeoContent(lang, 'compressor', t);
     )}
     <Privacy />
 </div>
-<ToolStructuredData
-    name={t.title}
-    description={t.description}
-    keywords={t.keywords}
-    locale={lang}
-    browserRequirements="Requires WebAssembly and modern browser file APIs"
-    featureList={seoContent.featureList}
-/>
 {faqItems.length > 0 && (
     <script type="application/ld+json" set:html={JSON.stringify({
         "@context": "https://schema.org",

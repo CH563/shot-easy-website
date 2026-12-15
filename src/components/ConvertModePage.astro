@@ -66,6 +66,14 @@ const related = convertModes
         <div class="pb-10 min-h-[300px]">
             <ConvertTool client:only="react" copy={toolCopy} defaultMode={mode} />
         </div>
+        <ToolStructuredData
+            name={page.h1}
+            description={page.description}
+            keywords={page.keywords}
+            locale={Astro.params.locale ?? 'en'}
+            applicationCategory="UtilitiesApplication"
+            parent={{ name: convertName, href: convertUrl }}
+        />
 
         <p class="text-sm text-slate-600 mb-5 leading-relaxed">{page.intro[1]}</p>
         {page.sections.map((section, index) => (
@@ -111,11 +119,3 @@ const related = convertModes
         }
     }))
 })}/>
-<ToolStructuredData
-    name={page.h1}
-    description={page.description}
-    keywords={page.keywords}
-    locale={Astro.params.locale ?? 'en'}
-    applicationCategory="UtilitiesApplication"
-    parent={{ name: convertName, href: convertUrl }}
-/>

@@ -3,6 +3,7 @@ import WorkerP from './WorkerPreview?worker';
 import { useEffect } from 'react';
 import { toJS } from 'mobx';
 import { uniqId } from '../lib/utils';
+import { notifyToolSuccess } from '../lib/toolSuccess';
 import { compressorState } from '../states/compressor';
 import { Mimes } from '../lib/mimes';
 import { AvifImage } from "./AvifImage";
@@ -77,6 +78,7 @@ async function message(event) {
         }
 
         compressorState.list.set(item.key, item);
+        if (event.data.compress && item.compress?.blob?.size) notifyToolSuccess();
     }
 }
 

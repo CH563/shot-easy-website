@@ -3,6 +3,7 @@
 // download come from the same SVG (engine/qr.ts), and nothing leaves the device, logos included.
 import { DEFAULT_STYLE, contrast, payload, svg, type Dots, type Eye, type Fields, type Kind, type Style } from '../engine/qr';
 import { t, type UiKey } from '../i18n';
+import { notifyToolSuccess } from '../../../lib/toolSuccess';
 import './qr.css';
 
 const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') => {
@@ -422,6 +423,7 @@ export function openQr(root: HTMLElement, preset: Record<string, string> = {}) {
         const ok = found.some((f) => f.text === text);
         check.dataset.ok = String(ok);
         check.textContent = t(ok ? 'qr.scanOk' : 'qr.scanBad');
+        if (ok && code === current && text !== SAMPLE.url?.url) notifyToolSuccess();
       } catch {
         // The reader couldn't load (offline before first use): no verdict rather than a wrong one.
       }
@@ -453,11 +455,13 @@ export function openQr(root: HTMLElement, preset: Record<string, string> = {}) {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
     warn.textContent = t('qr.saved', { name: file.name });
+    notifyToolSuccess();
   };
   copy.onclick = async () => {
     try {
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': fileFor('png') })]);
       warn.textContent = t('qr.copied');
+      notifyToolSuccess();
     } catch {
       warn.textContent = t('qr.copyFailed');
     }
@@ -467,6 +471,7 @@ export function openQr(root: HTMLElement, preset: Record<string, string> = {}) {
     if (navigator.canShare?.({ files: [file] }))
       try {
         await navigator.share({ files: [file] });
+        notifyToolSuccess();
       } catch {
         // closed the share sheet: nothing to do
       }

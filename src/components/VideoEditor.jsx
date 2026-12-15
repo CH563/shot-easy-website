@@ -1,4 +1,5 @@
 import { UploadAction } from './UploadAction';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from './Icons';
 import { loadFFmpegWithProgress } from '@lib/ffmpegLoader';
@@ -432,6 +433,7 @@ export default function VideoEditor({ copy }) {
             }
             setStatus('ready');
             setProgress(100);
+            if (blob.size) notifyToolSuccess();
         } catch (error) {
             const message = error instanceof Error ? error.message : String(error);
             addLog(`Error: ${message}`);

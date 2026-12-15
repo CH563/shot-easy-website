@@ -2,6 +2,7 @@
 import './remove-bg.css';
 import './photo-edit.css';
 import { readExif, stripImageMetadata } from '../engine/exif';
+import { notifyToolSuccess } from '../../../lib/toolSuccess';
 import { baseName, type Output } from '../engine/local';
 import { t } from '../i18n';
 import { bringIntoView, button, decode, element, row, saveButton, throttle } from './editor-ui';
@@ -62,6 +63,7 @@ export async function openExifViewer(initialFiles: File[], viewer: HTMLElement):
         card.append(element('p', 'bg-note', t(info.hasMetadata ? 'ex.otherOnly' : 'ex.none')));
       }
       body.append(card);
+      if (info.hasMetadata && card.isConnected) notifyToolSuccess();
     }
   }
 

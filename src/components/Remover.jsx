@@ -12,6 +12,7 @@ import { Icon } from './Icons'
 import { DownBtn } from './DownBtn';
 import { UploadDragger } from './UploadDragger';
 import { cn, fileToDataURL, url2Blob, canvas2Blob, copyAsBlob, toDownloadFile, computedSize } from '../lib/utils';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import useKeyboardShortcuts from '../lib/useKeyboardShortcuts';
 import usePaste from '../lib/usePaste';
 
@@ -151,6 +152,7 @@ export default function Remover({ variant = 'remove' }) {
             }
             setLoading(false);
             setRemoveBgStatus(REMOVE_BACKGROUND_STATUS.PROCESSING_SUCCESS);
+            notifyToolSuccess();
         };
         processImage();
     }, [photoUrl]);

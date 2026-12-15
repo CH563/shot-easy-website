@@ -1,4 +1,5 @@
 import { UploadAction } from './UploadAction';
+import { notifyToolSuccess } from '@lib/toolSuccess';
 import { useFilePaste } from '@lib/usePaste';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
@@ -307,6 +308,7 @@ export default function PhotoDump({ ui }) {
         a.download = name;
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        if (blob.size) notifyToolSuccess();
     };
 
     const downloadOne = async () => download(await exportSlide(slideIdx), `photo-dump-${slideIdx + 1}.png`);
