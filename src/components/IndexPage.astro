@@ -1,5 +1,5 @@
 ---
-import BrowserIcon from '@components/BrowserIcon.astro';
+import BrowserExtensions from './BrowserExtensions.astro';
 import EditBox from '@components/EditBox.jsx';
 import Privacy from '@components/Privacy.astro';
 import fakeact from '@static/fakeact.svg';
@@ -39,11 +39,6 @@ const related = [
     { href: '/convert', label: l.nav.convert.title },
     { href: '/long-image', label: l.nav.longImage.title }
 ];
-const extensions = [
-    { name: 'Chrome', store: 'Web store', href: 'https://chromewebstore.google.com/detail/nmppkehciohcgcehlnifgeokgioidknh' },
-    { name: 'Firefox', store: 'Addons', href: 'https://addons.mozilla.org/firefox/addon/shoteasy/' },
-    { name: 'Edge', store: 'Addons', href: 'https://microsoftedge.microsoft.com/addons/detail/kncmnbknmjfaejmkcogljhkehippifho' }
-];
 ---
 
 <div class="home-glow" aria-hidden="true"></div>
@@ -61,23 +56,7 @@ const extensions = [
     </nav>
     <section id="how-to-take-a-screenshot">
         <h2 class="text-xl font-extrabold text-center">{t.how}</h2>
-        <div class="extension">
-            <p>{t.capture}</p>
-            <div>
-                <h3 id="extension-title">{t.extension}</h3>
-                <nav class="extension-links" aria-labelledby="extension-title">
-                    {extensions.map(({ name, store, href }) => (
-                        <a href={href} target="_blank" rel="noopener noreferrer" data-google-vignette="false">
-                            <span aria-hidden="true"><BrowserIcon type={name} width={24} height={24} /></span>
-                            <span class="store-label">{name} <span>{store}</span></span>
-                            <svg class="external" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                <path d="M4 12 12 4M4.5 4H12v7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-                            </svg>
-                        </a>
-                    ))}
-                </nav>
-            </div>
-        </div>
+        <BrowserExtensions locale={lang} heading={t.extension} description={t.capture} />
         <div class="grid grid-cols-1 gap-3 md:grid-cols-2 mb-3">
             <div class="rounded-md bg-green-50/50 p-3">
                 <div class="mb-1 text-center">📸</div>
@@ -207,23 +186,6 @@ const extensions = [
     .related-tools { margin: 26px auto 48px; display: flex; gap: 8px 24px; align-items: center; justify-content: center; flex-wrap: wrap; }
     .related-tools a { color: #2958c7; padding: 6px 0; font-size: 14px; }
     .related-tools a:hover { text-decoration: underline; }
-    .extension { display: grid; justify-items: center; gap: 16px; margin: 10px auto 26px; text-align: center; color: #536078; font-size: 14px; }
-    .extension > div { width: min(100%, 660px); }
-    .extension-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
-    .extension a {
-        display: flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 6px;
-        background: white; border: 1px solid #dce3ef; border-radius: 12px;
-        color: #19243b; font-weight: 600; box-shadow: 0 2px 5px #203b7309;
-    }
-    .extension a:is(:hover,:focus-visible) { border-color: #94b1f6; color: #2559db; background: #f5f8ff; }
-    .extension .external { color: #74839c; }
-    @media (max-width: 679px) {
-        .extension-links { gap: 8px; }
-        .extension a { flex-direction: column; gap: 5px; padding: 10px 3px; }
-        .store-label { line-height: 1.3; }
-        .store-label span { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: #52627c; }
-        .extension .external { display: none; }
-    }
     #how-to-take-a-screenshot h3 { font-size: 16px; font-weight: 600; color: #19243b; }
     #how-to-take-a-screenshot .grid p { color: #536078; line-height: 1.65; font-size: 14px; }
     @media (max-width: 719px) {

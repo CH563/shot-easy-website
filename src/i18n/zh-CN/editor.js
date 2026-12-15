@@ -5,7 +5,7 @@ export default {
     free: '免费',
     extension: '免费获取 ShotEasy 扩展程序',
     coming: '即将推出',
-    capture: '只需单击一下,就可捕获可见屏幕、选定区域,甚至整个网页。',
+    capture: '一键截取当前画面、选定区域或整个网页。',
     instantly: '然后立即编辑,让你的屏幕截图更上一层楼!',
     how: '如何截屏',
     take: '截屏',

@@ -1,0 +1,85 @@
+---
+import BrowserIcon from './BrowserIcon.astro';
+import { homepageStores } from '@lib/extensionStats';
+import { formatExtensionStats } from '@i18n/extensionStats';
+
+interface Props {
+    locale: string;
+    heading: string;
+    description: string;
+}
+
+const { locale, heading, description } = Astro.props;
+const extensions = await homepageStores();
+---
+
+<div class="extension">
+    <p>{description}</p>
+    <h3 id="extension-title">{heading}</h3>
+    <nav class="extension-links" aria-labelledby="extension-title">
+        {extensions.map(({ name, store, href, reviews, stats }) => {
+            const labels = stats && formatExtensionStats(locale, name, stats);
+            return (
+                <div class="store-card" data-store={name} data-checked-at={stats && new Date(stats.checkedAt).toISOString()}>
+                    <a class="store-link" href={href} target="_blank" rel="noopener noreferrer" data-google-vignette="false">
+                        <span aria-hidden="true"><BrowserIcon type={name} width={26} height={26} /></span>
+                        <span class="store-label">{name} <span>{store}</span></span>
+                        <svg class="external" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M4 12 12 4M4.5 4H12v7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+                        </svg>
+                    </a>
+                    {labels && (
+                        <div class="store-stats">
+                            {labels.score && (
+                                <span class="store-rating">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="#efa310" aria-hidden="true">
+                                        <path d="m12 1 3.3 6.8 7.5 1.1-5.4 5.3 1.3 7.5-6.7-3.6-6.7 3.6 1.3-7.5-5.4-5.3 7.5-1.1Z"/>
+                                    </svg>
+                                    <strong>{labels.score}</strong> / 5
+                                    <span aria-hidden="true" class="store-separator">·</span>
+                                    {reviews ? (
+                                        <a class="store-reviews" href={reviews} aria-label={name + ' · ' + labels.ratings}
+                                            target="_blank" rel="noopener noreferrer" data-google-vignette="false">{labels.ratings}</a>
+                                    ) : <span>{labels.ratings}</span>}
+                                </span>
+                            )}
+                            <span class="store-users">{labels.users}</span>
+                        </div>
+                    )}
+                </div>
+            );
+        })}
+    </nav>
+</div>
+
+<style>
+    .extension { max-width: 1080px; margin: 10px auto 26px; text-align: center; text-wrap: balance; color: #536078; font-size: 14px; }
+    h3 { margin-top: 16px; font-size: 16px; font-weight: 600; color: #19243b; }
+    .extension-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px auto 0; }
+    .store-card {
+        position: relative; display: grid; align-content: start; gap: 7px; padding: 16px 18px 10px;
+        background: white; border: 1px solid #dce3ef; border-radius: 14px; box-shadow: 0 2px 5px #203b7309;
+    }
+    .store-link { display: flex; gap: 10px; align-items: center; font-size: 16px; font-weight: 650; color: #19243b; }
+    .store-link::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
+    .store-link:focus-visible { outline: none; }
+    .store-link:focus-visible::after, .store-reviews:focus-visible { outline: 2px solid #2559db; outline-offset: 2px; }
+    .store-card:has(.store-link:is(:hover, :focus-visible)) { border-color: #94b1f6; background: #f5f8ff; }
+    .store-link:is(:hover,:focus-visible) { color: #2559db; }
+    .extension .external { margin-inline-start: auto; color: #657897; }
+    .store-stats, .store-rating { display: flex; align-items: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .store-stats { flex-wrap: wrap; column-gap: 10px; justify-content: space-between; text-align: left; }
+    .store-rating { gap: 4px; min-height: 32px; white-space: nowrap; }
+    .store-rating strong { color: #19243b; font-size: 14px; }
+    .store-separator { margin-inline: 2px; color: #8694ac; }
+    .store-reviews { position: relative; padding: 6px 2px; color: #315cbc; text-underline-offset: 3px; }
+    .store-reviews:is(:hover,:focus-visible) { text-decoration: underline; }
+    @media (max-width: 1140px) {
+        .extension-links { gap: 10px; }
+        .store-card { padding: 14px 12px 9px; }
+    }
+    @media (max-width: 919px) {
+        .extension-links { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
+        .store-card { gap: 4px; padding: 13px 16px 8px; }
+    }
+</style>

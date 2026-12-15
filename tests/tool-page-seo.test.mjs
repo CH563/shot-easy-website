@@ -84,7 +84,20 @@ test('built homepages expose all three stores and scope SVG colours to their ico
         const labels = [...nav.matchAll(/<span class="store-label"[^>]*>(.*?)<\/span>\s*<\/span>/gs)]
             .map(([, text]) => text.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
         assert.deepEqual(labels, ['Chrome Web store', 'Firefox Addons', 'Edge Addons'], locale);
-        assert.equal((nav.match(/rel="noopener noreferrer"/g) || []).length, 3);
+        assert.equal((nav.match(/class="store-link"/g) || []).length, 3);
+        for (const [link] of nav.matchAll(/<a\b[^>]+>/g)) {
+            assert.match(link, /target="_blank"/);
+            assert.match(link, /rel="noopener noreferrer"/);
+            assert.match(link, /data-google-vignette="false"/);
+        }
+        for (const [, name, card] of nav.matchAll(/data-store="([^"]+)"(.*?)(?=<div class="store-card"|$)/gs)) {
+            if (!card.includes('data-checked-at=')) continue; // Expired data leaves the install link intact.
+            assert.match(card, /class="store-users"/);
+            if (!card.includes('class="store-rating"')) continue;
+            if (name === 'Chrome') assert.match(card, /nmppkehciohcgcehlnifgeokgioidknh\/reviews"/);
+            if (name === 'Firefox') assert.match(card, /shoteasy\/reviews\/"/);
+            if (name === 'Edge') assert.doesNotMatch(card, /class="store-reviews"/);
+        }
         const ids = [...nav.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id);
         assert.equal(ids.length, new Set(ids).size);
         for (const [, id] of nav.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(id), id);

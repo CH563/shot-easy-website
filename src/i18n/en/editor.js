@@ -5,7 +5,7 @@ export default {
     free: 'for free',
     extension: 'Get the free ShotEasy extension',
     coming: 'Coming soon',
-    capture: 'Capture your visible screen, a selected area, or even the full page with just a single click.',
+    capture: 'Capture the visible screen, a selected area, or a full page in one click.',
     instantly: 'And editing, elevate your Screenshots Instantly!',
     how: 'How to take a screenshot',
     take: 'Take a screenshot',
