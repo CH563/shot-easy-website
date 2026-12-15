@@ -42,7 +42,10 @@ const navGroups = [
     ] },
     { id: 'files', items: [
         convert, item('/viewer', 'viewer'), item('/pdf-tools', 'pdfTools'),
-        item('/pdf-split', 'pdfSplit'), item('/ocr-pdf', 'ocr')
+        item('/pdf-split', 'pdfSplit'), item('/ocr-pdf', 'ocr'),
+        { key: 'toolLibrary', href: getRelativeLocaleUrl(lang, '/tools'),
+          active: current.endsWith('/tools/') || current.includes('/tools/'),
+          name: library.title, description: library.title, keywords: 'tools library all tools' }
     ] },
     { id: 'media', items: [
         item('/video-editor', 'videoEditor'), item('/video-convert', 'videoConvert'),

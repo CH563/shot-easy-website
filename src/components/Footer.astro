@@ -8,6 +8,7 @@ import { directoryListings } from '@lib/directoryListings';
 import { navigationCopy } from '@i18n/toolNavigation';
 import { homepageCopy } from '@lib/homepageCopy';
 import { toolGuides } from '@lib/toolGuides';
+import { libraryCopy } from '@lib/toolCatalog';
 const guides = toolGuides[Astro.url.pathname];
 interface Props {
     showLanguageSwitcher?: boolean;
@@ -43,7 +44,8 @@ const groups = [
     ] },
     { name: labels.groups.files, links: [
         tool('/convert', 'convert'), tool('/pdf-tools', 'pdfTools'),
-        tool('/pdf-split', 'pdfSplit'), tool('/viewer', 'viewer')
+        tool('/pdf-split', 'pdfSplit'), tool('/viewer', 'viewer'),
+        { href: getRelativeLocaleUrl(lang, '/tools'), label: libraryCopy(lang).title, title: libraryCopy(lang).title }
     ] },
     { name: labels.groups.media, links: [
         tool('/video-editor', 'videoEditor'), tool('/video-convert', 'videoConvert'),

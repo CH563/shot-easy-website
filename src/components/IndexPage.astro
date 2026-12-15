@@ -17,6 +17,7 @@ import { ratingFor } from '@lib/ratingStore';
 import { ratingMarkup } from '@lib/ratings';
 import ToolRating from './ToolRating.astro';
 import EmailFeedback from './EmailFeedback.astro';
+import { libraryCopy, getCatalog } from '@lib/toolCatalog';
 const { locale } = Astro.params;
 const l = getLang(locale);
 const lang = getLocale(locale);
@@ -32,6 +33,9 @@ const apps = [
     { name: 'My Corner', href: 'https://my-corner.chenlw.com/', icon: myCorner },
     { name: 'Oralo', href: 'https://oralo.fun/', icon: oralo }
 ];
+const library = libraryCopy(lang);
+const popularSlugs = ['pdf-to-word', 'edit-pdf', 'word-to-pdf', 'excel-to-pdf', 'audio-to-text', 'passport-photo-maker', 'document-scanner', 'compress-word'];
+const popularTools = getCatalog(lang).entries.filter(entry => popularSlugs.includes(entry.slug));
 const related = [
     { href: '/take-a-screenshot', label: l.nav.screenshot.title },
     { href: '/screenshot-beautifier', label: l.nav.beautifier.title },
@@ -53,7 +57,17 @@ const related = [
         {related.map(item => (
             <a href={getRelativeLocaleUrl(lang, item.href)} data-google-vignette="false">{item.label}</a>
         ))}
+        <a href={getRelativeLocaleUrl(lang, '/tools')} data-google-vignette="false">{library.title} →</a>
     </nav>
+    <section class="popular-tools" aria-labelledby="popular-tools-title">
+        <h2 id="popular-tools-title">{library.title}</h2>
+        <ul>
+            {popularTools.map(tool => (
+                <li><a href={tool.href} data-google-vignette="false"><strong>{tool.name}</strong><span>{tool.summary}</span></a></li>
+            ))}
+        </ul>
+        <a class="popular-tools-all" href={getRelativeLocaleUrl(lang, '/tools')} data-google-vignette="false">{library.all} →</a>
+    </section>
     <section id="how-to-take-a-screenshot">
         <h2 class="text-xl font-extrabold text-center">{t.how}</h2>
         <BrowserExtensions locale={lang} heading={t.extension} description={t.capture} />
@@ -186,6 +200,14 @@ const related = [
     .related-tools { margin: 26px auto 48px; display: flex; gap: 8px 24px; align-items: center; justify-content: center; flex-wrap: wrap; }
     .related-tools a { color: #2958c7; padding: 6px 0; font-size: 14px; }
     .related-tools a:hover { text-decoration: underline; }
+    .popular-tools { margin: 8px auto 44px; max-width: 960px; text-align: center; }
+    .popular-tools h2 { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+    .popular-tools ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0 0 14px; text-align: left; }
+    .popular-tools li a { display: block; height: 100%; padding: 12px 14px; border: 1px solid #e5ebf5; border-radius: 10px; background: #fbfcfe; }
+    .popular-tools li a:hover { border-color: #b9cdf3; }
+    .popular-tools strong { display: block; color: #1d2b45; font-size: 14px; margin-bottom: 3px; }
+    .popular-tools span { color: #64748b; font-size: 12.5px; line-height: 1.45; }
+    .popular-tools-all { color: #2958c7; font-size: 14px; font-weight: 600; }
     #how-to-take-a-screenshot h3 { font-size: 16px; font-weight: 600; color: #19243b; }
     #how-to-take-a-screenshot .grid p { color: #536078; line-height: 1.65; font-size: 14px; }
     @media (max-width: 719px) {
