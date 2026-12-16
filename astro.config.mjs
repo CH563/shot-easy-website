@@ -115,6 +115,10 @@ const ruPptxClusterPages = [
   'kak-otkryt-prezentatsiyu'
 ];
 
+const ruConvertClusterPages = [
+  'kak-izmenit-format-foto'
+];
+
 const ukDocxClusterPages = [
   'yak-vidkryty-docx'
 ];
@@ -170,6 +174,7 @@ const sitemapCustomPages = [
   ...ruOcrClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruDocxClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruPptxClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
+  ...ruConvertClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ukDocxClusterPages.map((page) => toAbsoluteUrl(`/uk/${page}/`)),
   ...ukPptxClusterPages.map((page) => toAbsoluteUrl(`/uk/${page}/`)),
   ...convertModePages.map((page) => toAbsoluteUrl(`/convert/${page}/`)),
