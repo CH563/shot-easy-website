@@ -59,7 +59,8 @@ const ruQrClusterPages = [
 ];
 
 const ruPdfClusterPages = [
-  'kak-obedinit-pdf'
+  'kak-obedinit-pdf',
+  'kak-umenshit-razmer-pdf'
 ];
 
 const ruPdfSplitClusterPages = [

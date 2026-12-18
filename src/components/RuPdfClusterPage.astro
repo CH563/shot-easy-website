@@ -17,13 +17,16 @@ interface Props {
         h1: string;
         eyebrow: string;
         intro: string[];
+        mainSummary?: string;
+        ctaText?: string;
+        toolQuery?: string;
         sections: ClusterSection[];
         faq: FaqItem[];
     };
 }
 
 const { page } = Astro.props;
-const mainPdfUrl = getRelativeLocaleUrl('ru', '/pdf-tools');
+const mainPdfUrl = getRelativeLocaleUrl('ru', '/pdf-tools') + (page.toolQuery ?? '');
 ---
 
 <div class="container py-8 relative z-10 flex-1">
@@ -42,7 +45,7 @@ const mainPdfUrl = getRelativeLocaleUrl('ru', '/pdf-tools');
         <section class="mb-3 rounded-md p-4 bg-sky-100/40 text-xs [&>p]:mb-1">
             <div class="mb-1 text-sm">▣</div>
             <h2 class="text-lg font-bold mb-2">Главное</h2>
-            <p>Эта страница объясняет, как объединить PDF и сжать PDF. Для работы с файлами используйте основной инструмент: <a href={mainPdfUrl} class="text-blue-600 underline">инструмент PDF в ShotEasy</a>.</p>
+            <p>{page.mainSummary ?? 'Эта страница объясняет, как объединить PDF и сжать PDF.'} Для работы с файлами используйте основной инструмент: <a href={mainPdfUrl} class="text-blue-600 underline">инструмент PDF в ShotEasy</a>.</p>
         </section>
 
         {page.sections.map(section => (
@@ -65,7 +68,7 @@ const mainPdfUrl = getRelativeLocaleUrl('ru', '/pdf-tools');
 
         <section class="rounded-md p-4 bg-green-100/40 text-xs">
             <h2 class="text-lg font-bold mb-2">Перейти к инструменту</h2>
-            <p class="mb-3">Готовы объединить или сжать PDF? Откройте инструмент и соберите документ за минуту.</p>
+            <p class="mb-3">{page.ctaText ?? 'Готовы объединить или сжать PDF? Откройте инструмент и соберите документ за минуту.'}</p>
             <a href={mainPdfUrl} class="inline-flex items-center justify-center rounded-md bg-gray-900 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-gray-800">
                 Инструмент PDF
             </a>
@@ -93,7 +96,7 @@ const mainPdfUrl = getRelativeLocaleUrl('ru', '/pdf-tools');
             "@type": "ListItem",
             "position": 1,
             "name": "Объединить и сжать PDF онлайн",
-            "item": new URL(mainPdfUrl, CONFIG.website).toString()
+            "item": new URL(getRelativeLocaleUrl('ru', '/pdf-tools'), CONFIG.website).toString()
         },
         {
             "@type": "ListItem",
