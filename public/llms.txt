@@ -5,6 +5,7 @@
 ## Start here
 
 - [Tool library](https://shoteasy.fun/tools/)
+- [Remove AI info label from an Instagram post](https://shoteasy.fun/remove-ai-info-instagram/)
 - [Photo editor and image resizer](https://shoteasy.fun/)
 - [PDF tools, including merge and compress](https://shoteasy.fun/pdf-tools/)
 - [Split PDFs or extract selected pages](https://shoteasy.fun/pdf-split/)

@@ -40,6 +40,7 @@ const localizedPages = [
   'video-editor',
   'capcut-alternative',
   'remove-bg-alternative',
+  'remove-ai-info-instagram',
   'audio-tools',
   'camera-effects',
   'background-remover',
