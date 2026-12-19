@@ -40,6 +40,9 @@ export async function openExifViewer(initialFiles: File[], viewer: HTMLElement):
       const info = readExif(bytes);
       const card = element('div', 'bg-group');
       card.append(element('strong', '', f.name));
+      if (info.aiMetadata) {
+        card.append(element('p', 'bg-note', t('ex.aiFound')));
+      }
       if (info.gps) {
         const warn = element(
           'p',

@@ -27,7 +27,7 @@ export const groups = {
         'resize-image', 'convert-image png-to-jpg jpg-to-png webp-to-jpg jpg-to-webp',
         'image-to-text', 'remove-background', 'make-background-white', 'blur-background',
         'remove-gif-background', 'whatsapp-sticker-maker', 'passport-photo-maker', 'collage-maker',
-        'exif-viewer-remover', 'redact-image',
+        'exif-viewer-remover', 'ai-metadata-remover', 'redact-image',
     ],
     video: [
         'video-editor merge-videos add-text-to-video add-music-to-video', 'compress-video',

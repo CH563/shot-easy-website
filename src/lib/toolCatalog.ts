@@ -40,6 +40,7 @@ const combined: Record<string, [string, string, string, string]> = {
     'drop': ['Device transfer', 'Send directly between two devices on the same network.', '设备互传', '通过二维码配对，在同一网络的两台设备间直接传输文件。'],
     'split-pdf': ['Split & extract PDF', 'Extract pages or split a document at regular intervals.', '拆分与提取 PDF', '按页码提取，或每隔指定页数拆分文档。'],
     'compress-pdf': ['Compress PDF', 'Optimize a PDF and compare its file size.', '压缩 PDF', '优化 PDF 并查看压缩前后的大小。'],
+    'ai-metadata-remover': ['AI Metadata Remover', 'Remove C2PA, XMP AI tags, EXIF and GPS locally, with no upload.', 'AI 元数据清除', '在本地清除 C2PA、XMP AI 标签、EXIF 与 GPS，不上传文件。'],
     'view': ['File viewer', 'Open PDF, Word, Excel, PowerPoint, images and archives.', '文件查看器', '打开 PDF、Word、Excel、PPT、图片与压缩包。'],
 };
 export function getCatalog(locale: string) {
