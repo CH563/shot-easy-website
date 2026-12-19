@@ -1,4 +1,4 @@
-// Zero-dependency JPEG EXIF/GPS reader and lossless metadata stripper (APP1 EXIF/XMP, APP13 IPTC, COM).
+// Zero-dependency JPEG EXIF/GPS reader and lossless metadata stripper (APP1 EXIF/XMP, APP11 C2PA/JUMBF, APP13 IPTC, COM).
 // Pure byte parsing so unit tests run directly in Node without browser globals.
 import { zipSync } from 'fflate';
 import { baseName, type Output } from './local';
@@ -11,6 +11,8 @@ export interface ExifInfo {
   orientation?: number;
   gps?: { lat: number; lon: number };
   hasMetadata: boolean;
+  /** C2PA/JUMBF credentials or XMP AI-source markers (DigitalSourceType) found. */
+  aiMetadata?: boolean;
 }
 
 function readAscii(view: DataView, start: number, len: number): string {
@@ -61,7 +63,12 @@ export function readExif(bytes: Uint8Array): ExifInfo {
     if (marker === 0xda || marker === 0xd9) break;
     const segLen = view.getUint16(pos + 2, false);
     if (segLen < 2 || pos + 2 + segLen > bytes.length) break;
-    if (marker === 0xe1 || marker === 0xed || marker === 0xfe) info.hasMetadata = true;
+    if (marker === 0xe1 || marker === 0xeb || marker === 0xed || marker === 0xfe) info.hasMetadata = true;
+    if (marker === 0xeb) info.aiMetadata = true; // APP11 carries C2PA/JUMBF content credentials
+    if (marker === 0xe1 && readAscii(view, pos + 4, 6) !== 'Exif') {
+      const xmp = new TextDecoder('latin1').decode(bytes.subarray(pos + 4, pos + 2 + Math.min(segLen, 16384)));
+      if (/DigitalSourceType|trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia/.test(xmp)) info.aiMetadata = true;
+    }
     if (marker === 0xe1 && segLen > 14 && readAscii(view, pos + 4, 6) === 'Exif') {
       const tiff = pos + 10;
       const order = readAscii(view, tiff, 2);
@@ -108,7 +115,6 @@ export function readExif(bytes: Uint8Array): ExifInfo {
           }
         }
       }
-      break;
     }
     pos += 2 + segLen;
   }
@@ -120,7 +126,7 @@ export interface StripOptions {
   exif?: boolean;
   /** Strip XMP APP1 segment (editing history). Default true. */
   xmp?: boolean;
-  /** Strip IPTC/Photoshop (APP13) and JPEG comments (COM). Default true. */
+  /** Strip IPTC/Photoshop (APP13), C2PA/JUMBF credentials (APP11) and JPEG comments (COM). Default true. */
   iptcAndComments?: boolean;
 }
 
@@ -128,7 +134,7 @@ export interface StripOptions {
 const orientationOnly = (turn: number) =>
   new Uint8Array([0xff, 0xe1, 0, 34, 0x45, 0x78, 0x69, 0x66, 0, 0, 0x4d, 0x4d, 0, 0x2a, 0, 0, 0, 8, 0, 1, 0x01, 0x12, 0, 3, 0, 0, 0, 1, 0, turn, 0, 0, 0, 0, 0, 0]);
 
-/** Losslessly strips all or selected metadata segments (EXIF/GPS, XMP, IPTC, COM) from a JPEG. */
+/** Losslessly strips all or selected metadata segments (EXIF/GPS, XMP, C2PA/JUMBF, IPTC, COM) from a JPEG. */
 export function stripJpegMetadata(bytes: Uint8Array, opts: StripOptions = {}): Uint8Array {
   const dropExif = opts.exif ?? true;
   const dropXmp = opts.xmp ?? true;
@@ -165,7 +171,7 @@ export function stripJpegMetadata(bytes: Uint8Array, opts: StripOptions = {}): U
         drop = dropExif;
         if (drop && turn && turn > 1 && turn <= 8) chunks.push(orientationOnly(turn));
       } else drop = dropXmp;
-    } else if (marker === 0xed || marker === 0xfe) {
+    } else if (marker === 0xeb || marker === 0xed || marker === 0xfe) {
       drop = dropOther;
     }
     if (!drop) chunks.push(bytes.subarray(pos, next));

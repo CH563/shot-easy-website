@@ -11,7 +11,7 @@ const local = base && ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base)
 
 test('each upstream task has one owner, and existing tools keep their routes', () => {
     const slugs = directory.flatMap(tool => [tool.slug, ...tool.variants]);
-    assert.equal(source.length, 98);
+    assert.equal(source.length, 99);
     assert.deepEqual(slugs.sort(), source.map(t => t.slug).sort());
     assert.equal(new Set(slugs).size, slugs.length);
     assert.equal(workspaces.length + Object.keys(nativeRoutes).length, directory.length);

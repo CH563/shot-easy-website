@@ -98,6 +98,7 @@ These format guides open the shared viewer. It can preview documents, images and
 - [Passport & ID Photo Maker](https://shoteasy.fun/tools/passport-photo-maker/)
 - [Collage Maker](https://shoteasy.fun/tools/collage-maker/)
 - [EXIF Viewer & Remover](https://shoteasy.fun/tools/exif-viewer-remover/)
+- [AI Metadata Remover](https://shoteasy.fun/tools/ai-metadata-remover/)
 - [Redact Image](https://shoteasy.fun/tools/redact-image/)
 
 ### Video effects and formatting

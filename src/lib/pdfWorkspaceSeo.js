@@ -1,6 +1,18 @@
 // Keep the on-page instructions and the search snippet in sync. The order
 // of related tools follows the next task, independently of catalog order.
 export const pdfWorkspaces = {
+    'ai-metadata-remover': {
+        name: 'AI Metadata Remover – Remove C2PA & AI Labels from Images',
+        summary: 'Remove AI metadata from an image: C2PA content credentials, XMP DigitalSourceType tags, EXIF and GPS. Free, no sign-up, and files never leave your browser. Pixel watermarks such as SynthID cannot be removed.',
+        keywords: 'ai metadata remover, remove ai metadata, remove ai label, c2pa remover, ai metadata cleaner, remove ai detection from image',
+        related: ['exif-viewer-remover', 'redact-image', 'compress-image']
+    },
+    'exif-viewer-remover': {
+        name: 'EXIF Viewer & Metadata Remover',
+        summary: 'Inspect camera, date, software and GPS tags, check for AI metadata (C2PA, XMP), then strip it all locally in your browser.',
+        keywords: 'exif viewer, exif remover, metadata remover, remove gps from photo',
+        related: ['ai-metadata-remover', 'redact-image', 'compress-image']
+    },
     'edit-pdf': {
         name: 'Edit PDF Online',
         summary: 'Change existing PDF text, type a new note or cover a typo with whiteout. For sensitive content, use the PDF redaction tool instead.',

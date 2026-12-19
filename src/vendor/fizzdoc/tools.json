@@ -840,6 +840,18 @@
     "summary": "Inspect camera, date and GPS location tags, then strip all metadata."
   },
   {
+    "slug": "ai-metadata-remover",
+    "name": "AI Metadata Remover",
+    "action": "Remove AI metadata",
+    "op": "exif",
+    "format": "image",
+    "input": {
+      "accept": "image/*",
+      "multiple": true
+    },
+    "summary": "Remove C2PA content credentials, XMP AI source tags, EXIF and GPS from images, locally in your browser."
+  },
+  {
     "slug": "redact-image",
     "name": "Redact Image",
     "action": "Download redacted image",
