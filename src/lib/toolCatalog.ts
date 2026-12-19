@@ -32,7 +32,10 @@ export function libraryCopy(lang: string) {
 const combined: Record<string, [string, string, string, string]> = {
     'jpg-to-pdf': ['Images to PDF', 'Combine JPG, PNG and other images into one PDF.', '图片转 PDF', '将 JPG、PNG 等图片合并为一个 PDF。'],
     'compress-image-to-20kb': ['Compress to a size', 'Choose 20, 50, 100 KB or your own limit.', '按大小压缩图片', '选择 20、50、100 KB 或自定义大小。'],
-    'audio-to-text': ['Transcribe audio & video', 'Turn speech into text or SRT and VTT subtitles.', '音视频转文字', '从音频、视频提取语音，生成文字或 SRT、VTT 字幕。'],
+    'audio-to-text': ['Audio to Text', 'Transcribe speech from audio or video, locally in your browser.', '音频转文字', '在浏览器本地把音频或视频语音转成文字。'],
+    'video-to-text': ['Video to Text', 'Transcribe a video to text free, in your browser. No upload.', '视频转文字', '在浏览器免费把视频语音转成文字，不上传。'],
+    'subtitle-generator': ['Subtitle Generator', 'Generate SRT or VTT subtitles from video or audio, locally.', '字幕生成器', '在本地从视频或音频生成 SRT、VTT 字幕。'],
+    'mp3-to-text': ['MP3 to Text', 'Transcribe an MP3 recording to text, free and local.', 'MP3 转文字', '免费在本地把 MP3 录音转成文字。'],
     'video-editor': ['Video editor', 'Trim, join clips, add text and music on a timeline.', '视频编辑器', '在时间线上剪辑、拼接、添加文字和音乐。'],
     'video-filters-effects': ['Video effects & voiceover', 'Add filters, picture in picture or a recorded voiceover.', '视频特效与配音', '添加滤镜、画中画或录制旁白。'],
     'qr-code-generator': ['QR code generator', 'Create codes for links, Wi-Fi, UPI, WhatsApp and contacts.', '二维码生成器', '为链接、Wi-Fi、UPI、WhatsApp 和联系人生成二维码。'],
