@@ -33,7 +33,7 @@ export const groups = {
         'video-editor merge-videos add-text-to-video add-music-to-video', 'compress-video',
         'extract-audio-from-video', 'video-for-reels', 'video-filters-effects video-voiceover', 'remove-video-background',
     ],
-    audio: ['split-audio', 'merge-audio', 'audio-to-text mp3-to-text video-to-text subtitle-generator'],
+    audio: ['split-audio', 'merge-audio', 'audio-to-text', 'video-to-text', 'subtitle-generator', 'mp3-to-text'],
     more: [
         'qr-code-generator wifi-qr-code-generator upi-qr-code-generator whatsapp-qr-code-generator vcard-qr-code-generator',
         'qr-code-scanner', 'mermaid-to-image mermaid-to-png mermaid-to-svg', 'drop',

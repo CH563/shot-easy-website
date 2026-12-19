@@ -1,6 +1,30 @@
 // Keep the on-page instructions and the search snippet in sync. The order
 // of related tools follows the next task, independently of catalog order.
 export const pdfWorkspaces = {
+    'video-to-text': {
+        name: 'Video to Text – Transcribe Video Free, No Sign-Up',
+        summary: 'Transcribe video to text online for free, right in your browser. Speech is transcribed on your device with Whisper — no upload, no account. Export TXT, SRT or VTT. Works best on clear English speech.',
+        keywords: 'video to text, transcribe video, transcribe video to text, free video transcription, video transcript generator',
+        related: ['subtitle-generator', 'audio-to-text', 'mp3-to-text']
+    },
+    'subtitle-generator': {
+        name: 'Subtitle Generator – Generate Subtitles Free',
+        summary: 'Generate SRT or VTT subtitles from a video or audio file, free in your browser. Whisper runs on your device — no upload, no account, no watermark. Works best on clear English speech.',
+        keywords: 'subtitle generator, generate subtitles, auto subtitle generator, create subtitles online, srt generator',
+        related: ['video-to-text', 'audio-to-text', 'mp3-to-text']
+    },
+    'mp3-to-text': {
+        name: 'MP3 to Text – Transcribe MP3 Free, No Sign-Up',
+        summary: 'Transcribe an MP3 recording to text for free in your browser. Whisper runs locally — no upload, no account. Export TXT, SRT or VTT. Works best on clear English speech.',
+        keywords: 'mp3 to text, transcribe mp3, mp3 transcription, audio to text free',
+        related: ['audio-to-text', 'video-to-text', 'subtitle-generator']
+    },
+    'audio-to-text': {
+        name: 'Audio to Text – Transcribe Audio Free, No Sign-Up',
+        summary: 'Transcribe audio to text online for free, in your browser. Whisper runs on your device — no upload, no account. Export TXT, SRT or VTT. Works best on clear English speech.',
+        keywords: 'audio to text, transcribe audio, speech to text, transcribe audio to text free',
+        related: ['video-to-text', 'subtitle-generator', 'mp3-to-text']
+    },
     'ai-metadata-remover': {
         name: 'AI Metadata Remover – Remove C2PA & AI Labels from Images',
         summary: 'Remove AI metadata from an image: C2PA content credentials, XMP DigitalSourceType tags, EXIF and GPS. Free, no sign-up, and files never leave your browser. Pixel watermarks such as SynthID cannot be removed.',
