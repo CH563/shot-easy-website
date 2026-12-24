@@ -1,0 +1,104 @@
+---
+import { serializeJsonLd } from '@lib/siteIdentity';
+
+interface Props { lang?: string }
+const ru = Astro.props.lang === 'ru';
+
+const copy = ru ? {
+    specsTitle: 'Требования к фото: 13 стран',
+    specs: [
+        ['Паспорт РФ', '35 × 45 мм', 'Голова (подбородок–макушка) 32–36 мм, около 5 мм свободного места над головой', 'Белый, ровный, без теней'],
+        ['Виза Шенген (ICAO)', '35 × 45 мм', 'Голова 32–36 мм — 70–80% высоты фото', 'Светлый однотонный (белый или светло-серый)'],
+        ['Паспорт и виза США', '51 × 51 мм (2 × 2 дюйма)', 'Голова 25–35 мм — 50–69% высоты; глаза в 28–35 мм от нижнего края', 'Белый или почти белый'],
+        ['Великобритания', '35 × 45 мм', 'Голова 29–34 мм', 'Светло-серый или кремовый'],
+        ['Украина', '35 × 45 мм', 'Голова 32–36 мм', 'Светлый однотонный'],
+        ['Канада', '50 × 70 мм', 'Голова 31–36 мм', 'Белый или светлый'],
+        ['Китай', '33 × 48 мм', 'Голова 28–33 мм', 'Белый'],
+        ['Индия', '35 × 45 мм', 'Голова примерно 70–80% высоты', 'Белый'],
+        ['Япония', '35 × 45 мм', 'Голова 32–36 мм (34 ± 2 мм)', 'Однотонный, рекомендуется белый'],
+        ['Южная Корея', '35 × 45 мм', 'Голова 32–36 мм', 'Белый'],
+        ['Австралия', '35 × 45 мм', 'Голова 32–36 мм', 'Белый или светло-серый'],
+        ['Турция (биометрия)', '50 × 60 мм', 'Голова 37–47 мм', 'Белый'],
+        ['Бразилия', '50 × 70 мм', 'Голова 31–36 мм', 'Белый'],
+    ],
+    cols: ['Документ', 'Размер', 'Голова и глаза', 'Фон'],
+    howTitle: 'Как сделать фото на документы онлайн',
+    steps: [
+        'Загрузите чёткое фото анфас при ровном свете. Обработка идёт локально в браузере — фото никуда не отправляется.',
+        'Выберите страну и размер. Фон удаляется на вашем устройстве и заменяется на белый; при необходимости выберите синий, красный или серый.',
+        'Перетащите фото и настройте масштаб так, чтобы макушка, линия глаз и подбородок совпали с направляющими (ICAO). Автоматического определения лица нет — выравнивание ручное.',
+        'Скачайте одно фото 300 DPI для загрузки на портал или лист A4 с несколькими копиями и линиями обрезки для печати.',
+    ],
+    note: 'Честная граница: инструмент помогает с размером, фоном и кадрированием, но не гарантирует приём фото. Некоторые ведомства требуют необработанные снимки или принимают фото только в своих пунктах — перед подачей проверьте требования именно вашего ведомства и консульства.',
+    faqTitle: 'Частые вопросы',
+    faq: [
+        ['Какой размер фото на паспорт РФ и визу Шенген?', '35 × 45 мм. Голова от подбородка до макушки — 32–36 мм, фон для паспорта РФ белый, для визы Шенген светлый однотонный.'],
+        ['Какой размер фото на паспорт и визу США?', '51 × 51 мм (2 × 2 дюйма), голова 25–35 мм, глаза в 28–35 мм от нижнего края, фон белый или почти белый.'],
+        ['Фото загружается на сервер?', 'Нет. Удаление фона и кадрирование выполняются локально в вашем браузере, регистрация не нужна.'],
+        ['Можно ли распечатать несколько фото на одном листе?', 'Да, выберите макет A4 или 4 × 6 дюймов — получится лист 300 DPI с несколькими копиями и линиями обрезки. Печатайте в масштабе 100%.'],
+        ['Гарантирует ли это, что фото примут?', 'Нет. Требования различаются по ведомствам и консульствам, а часть из них не принимает обработанные фото. Сверьтесь с официальными требованиями перед подачей.'],
+    ],
+} : {
+    specsTitle: 'Passport photo requirements: 13 countries',
+    specs: [
+        ['Russia passport', '35 × 45 mm', 'Head (chin to crown) 32–36 mm, about 5 mm clear above the head', 'Plain white, no shadows'],
+        ['Schengen visa (ICAO)', '35 × 45 mm', 'Head 32–36 mm — 70–80% of the photo height', 'Plain light (white or light grey)'],
+        ['US passport & visa', '51 × 51 mm (2 × 2 in)', 'Head 25–35 mm — 50–69% of the height; eyes 28–35 mm from the bottom', 'White or off-white'],
+        ['United Kingdom', '35 × 45 mm', 'Head 29–34 mm', 'Light grey or cream'],
+        ['Ukraine', '35 × 45 mm', 'Head 32–36 mm', 'Plain light'],
+        ['Canada', '50 × 70 mm', 'Head 31–36 mm', 'White or light-coloured'],
+        ['China', '33 × 48 mm', 'Head 28–33 mm', 'White'],
+        ['India', '35 × 45 mm', 'Head about 70–80% of the height', 'White'],
+        ['Japan', '35 × 45 mm', 'Head 32–36 mm (34 ± 2 mm)', 'Plain, white recommended'],
+        ['South Korea', '35 × 45 mm', 'Head 32–36 mm', 'White'],
+        ['Australia', '35 × 45 mm', 'Head 32–36 mm', 'White or light grey'],
+        ['Turkey (biometric)', '50 × 60 mm', 'Head 37–47 mm', 'White'],
+        ['Brazil', '50 × 70 mm', 'Head 31–36 mm', 'White'],
+    ],
+    cols: ['Document', 'Size', 'Head & eyes', 'Background'],
+    howTitle: 'How to make a passport photo online',
+    steps: [
+        'Upload a sharp, front-facing photo in even light. Everything runs locally in your browser — the photo is never uploaded.',
+        'Pick the country and size. The background is removed on your device and replaced with white; blue, red and grey are also available.',
+        'Drag and zoom so the crown, eye line and chin match the ICAO guides. There is no automatic face detection — alignment is manual, by design.',
+        'Download a single 300 DPI photo for an online portal, or an A4 sheet with multiple copies and cut lines for printing at 100% scale.',
+    ],
+    note: 'Honest limit: this tool helps with size, background and framing, but it cannot guarantee acceptance. Some authorities require unaltered photos or only accept photos taken at their own booths — check the exact requirements of your issuing authority or consulate before you submit.',
+    faqTitle: 'Frequently asked questions',
+    faq: [
+        ['What size is a Russia passport or Schengen visa photo?', '35 × 45 mm, with the head 32–36 mm from chin to crown. Russia requires a plain white background; Schengen asks for a plain light background.'],
+        ['What size is a US passport or visa photo?', '51 × 51 mm (2 × 2 inches), head 25–35 mm, eyes 28–35 mm from the bottom edge, on a white or off-white background.'],
+        ['Is my photo uploaded to a server?', 'No. Background removal and cropping run locally in your browser, and no sign-up is required.'],
+        ['Can I print several photos on one sheet?', 'Yes — choose the A4 or 4 × 6 in layout for a 300 DPI sheet with multiple copies and cut lines, and print at 100% scale.'],
+        ['Does this guarantee my photo will be accepted?', 'No. Requirements vary by authority and consulate, and some do not accept digitally altered photos. Always confirm the official requirements before submitting.'],
+    ],
+};
+
+const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: copy.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<section class="tool-group passport-guide">
+    <h2>{copy.specsTitle}</h2>
+    <div class="passport-table-wrap">
+        <table>
+            <thead><tr>{copy.cols.map(c => <th>{c}</th>)}</tr></thead>
+            <tbody>{copy.specs.map(row => <tr>{row.map((cell, i) => i === 0 ? <th>{cell}</th> : <td>{cell}</td>)}</tr>)}</tbody>
+        </table>
+    </div>
+    <h2>{copy.howTitle}</h2>
+    <ol>{copy.steps.map(s => <li>{s}</li>)}</ol>
+    <p>{copy.note}</p>
+    <h2>{copy.faqTitle}</h2>
+    {copy.faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+    <script type="application/ld+json" set:html={serializeJsonLd(faqLd)}></script>
+</section>
+<style>
+    .passport-guide { line-height: 1.65; }
+    .passport-table-wrap { overflow-x: auto; }
+    .passport-guide table { border-collapse: collapse; width: 100%; min-width: 560px; }
+    .passport-guide th, .passport-guide td { border: 1px solid var(--border, #e5e7eb); padding: 8px 10px; text-align: left; vertical-align: top; }
+    .passport-guide ol { padding-left: 1.4em; }
+</style>

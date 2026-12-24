@@ -125,6 +125,10 @@ const ruViewerClusterPages = [
   'kak-otkryt-dokument'
 ];
 
+const ruPassportPhotoPages = [
+  'foto-na-dokumenty'
+];
+
 const ukDocxClusterPages = [
   'yak-vidkryty-docx'
 ];
@@ -182,6 +186,7 @@ const sitemapCustomPages = [
   ...ruPptxClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruConvertClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruViewerClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
+  ...ruPassportPhotoPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ukDocxClusterPages.map((page) => toAbsoluteUrl(`/uk/${page}/`)),
   ...ukPptxClusterPages.map((page) => toAbsoluteUrl(`/uk/${page}/`)),
   ...convertModePages.map((page) => toAbsoluteUrl(`/convert/${page}/`)),

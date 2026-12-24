@@ -607,7 +607,7 @@
     "input": {
       "accept": "image/*"
     },
-    "summary": "Make 35×45 mm or 2×2 in passport photos with white background and print sheet."
+    "summary": "Make Russia/Schengen 35×45 mm or US 2×2 in passport photos with a replaced background and A4 print sheet."
   },
   {
     "slug": "collage-maker",
