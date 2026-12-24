@@ -3,7 +3,7 @@ import Layout from '@layouts/Layout.astro';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import ToolStructuredData from '@components/ToolStructuredData.astro';
-import Workspace from '@components/tools/Workspace.astro';
+import PassportPhoto from '@components/PassportPhoto';
 import PassportPhotoGuide from '@components/tools/PassportPhotoGuide.astro';
 import '@components/tools/library.css';
 
@@ -25,7 +25,7 @@ const name = 'Фото на паспорт и документы онлайн';
                 <h1>{name}</h1>
                 <p>{description}</p>
             </div>
-            <Workspace slug="passport-photo-maker" />
+            <PassportPhoto client:only="react" lang="ru" />
             <PassportPhotoGuide lang="ru" />
             <ToolStructuredData name={name} description={description} keywords={keywords} locale="ru" />
         </article>

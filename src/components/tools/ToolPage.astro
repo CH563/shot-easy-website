@@ -10,6 +10,7 @@ import { workspaceMetadata } from '@lib/pdfWorkspaceSeo';
 import { icon } from '../../vendor/fizzdoc/icons';
 import Workspace from './Workspace.astro';
 import PassportPhotoGuide from './PassportPhotoGuide.astro';
+import PassportPhoto from '@components/PassportPhoto';
 import './library.css';
 
 const { slug, locale } = Astro.params;
@@ -40,7 +41,7 @@ const related: typeof entries = page.relatedSlugs
                 <h1>{page.name}</h1>
                 <p>{page.description}</p>
             </div>
-            <Workspace slug={current.slug} />
+            {slug === 'passport-photo-maker' ? <PassportPhoto client:only="react" lang={lang === 'ru' ? 'ru' : 'en'} /> : <Workspace slug={current.slug} />}
             {slug === 'passport-photo-maker' && lang === 'en' && <PassportPhotoGuide lang="en" />}
             <ToolStructuredData name={page.name} description={page.description} keywords={page.keywords}
                 parent={isPdf ? parent : undefined} applicationCategory={isPdf ? 'BusinessApplication' : undefined} locale={lang} />
