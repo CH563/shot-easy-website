@@ -13,17 +13,29 @@ export interface IdPreset {
   headMax: number;
   /** Ideal top-of-head margin as a fraction of photo height. */
   topMargin: number;
+  /** Eye line as a fraction of photo height from the top (alignment guide only). */
+  eyeLine: number;
 }
 
 export const DPI = 300;
 export const mmToPx = (mm: number, dpi = DPI) => Math.round((mm / 25.4) * dpi);
 
 export const ID_PRESETS: readonly IdPreset[] = [
-  { id: 'india-passport', label: 'India Passport (35 × 45 mm)', widthMm: 35, heightMm: 45, widthPx: mmToPx(35), heightPx: mmToPx(45), headMin: 0.65, headMax: 0.78, topMargin: 0.08 },
-  { id: 'us-passport', label: 'US Passport / Visa (2 × 2 in)', widthMm: 50.8, heightMm: 50.8, widthPx: 600, heightPx: 600, headMin: 0.5, headMax: 0.69, topMargin: 0.1 },
-  { id: 'uk-schengen', label: 'UK & Schengen Visa (35 × 45 mm)', widthMm: 35, heightMm: 45, widthPx: mmToPx(35), heightPx: mmToPx(45), headMin: 0.7, headMax: 0.8, topMargin: 0.08 },
-  { id: 'oci', label: 'India OCI Card (2 × 2 in)', widthMm: 50.8, heightMm: 50.8, widthPx: 600, heightPx: 600, headMin: 0.55, headMax: 0.72, topMargin: 0.09 },
-  { id: 'pan-form', label: 'India PAN / Form (25 × 35 mm)', widthMm: 25, heightMm: 35, widthPx: mmToPx(25), heightPx: mmToPx(35), headMin: 0.62, headMax: 0.78, topMargin: 0.08 },
+  // 13 country presets. Head ranges are chin-to-crown as a fraction of photo height,
+  // from published ICAO / issuing-authority specifications (see guide on the tool page).
+  { id: 'russia', label: 'Russia passport (35 × 45 mm)', widthMm: 35, heightMm: 45, widthPx: mmToPx(35), heightPx: mmToPx(45), headMin: 0.71, headMax: 0.8, topMargin: 0.11, eyeLine: 0.45 },
+  { id: 'uk-schengen', label: 'Schengen visa (35 × 45 mm)', widthMm: 35, heightMm: 45, widthPx: mmToPx(35), heightPx: mmToPx(45), headMin: 0.7, headMax: 0.8, topMargin: 0.1, eyeLine: 0.45 },
+  { id: 'us-passport', label: 'US passport / visa (2 × 2 in)', widthMm: 50.8, heightMm: 50.8, widthPx: 600, heightPx: 600, headMin: 0.5, headMax: 0.69, topMargin: 0.16, eyeLine: 0.38 },
+  { id: 'uk', label: 'UK passport (35 × 45 mm)', widthMm: 35, heightMm: 45, widthPx: mmToPx(35), heightPx: mmToPx(45), headMin: 0.64, headMax: 0.76, topMargin: 0.12, eyeLine: 0.44 },
+  { id: 'ukraine', label: 'Ukraine passport / visa (35 × 45 mm)', widthMm: 35, heightMm: 45, widthPx: mmToPx(35), heightPx: mmToPx(45), headMin: 0.71, headMax: 0.8, topMargin: 0.11, eyeLine: 0.45 },
+  { id: 'canada', label: 'Canada passport (50 × 70 mm)', widthMm: 50, heightMm: 70, widthPx: mmToPx(50), heightPx: mmToPx(70), headMin: 0.44, headMax: 0.51, topMargin: 0.18, eyeLine: 0.4 },
+  { id: 'china', label: 'China passport / visa (33 × 48 mm)', widthMm: 33, heightMm: 48, widthPx: mmToPx(33), heightPx: mmToPx(48), headMin: 0.58, headMax: 0.69, topMargin: 0.1, eyeLine: 0.39 },
+  { id: 'india-passport', label: 'India passport / visa (35 × 45 mm)', widthMm: 35, heightMm: 45, widthPx: mmToPx(35), heightPx: mmToPx(45), headMin: 0.65, headMax: 0.78, topMargin: 0.08, eyeLine: 0.42 },
+  { id: 'japan', label: 'Japan passport (35 × 45 mm)', widthMm: 35, heightMm: 45, widthPx: mmToPx(35), heightPx: mmToPx(45), headMin: 0.71, headMax: 0.8, topMargin: 0.09, eyeLine: 0.43 },
+  { id: 'korea', label: 'South Korea passport (35 × 45 mm)', widthMm: 35, heightMm: 45, widthPx: mmToPx(35), heightPx: mmToPx(45), headMin: 0.71, headMax: 0.8, topMargin: 0.1, eyeLine: 0.45 },
+  { id: 'australia', label: 'Australia passport (35 × 45 mm)', widthMm: 35, heightMm: 45, widthPx: mmToPx(35), heightPx: mmToPx(45), headMin: 0.71, headMax: 0.8, topMargin: 0.1, eyeLine: 0.45 },
+  { id: 'turkey', label: 'Turkey biometric (50 × 60 mm)', widthMm: 50, heightMm: 60, widthPx: mmToPx(50), heightPx: mmToPx(60), headMin: 0.62, headMax: 0.78, topMargin: 0.08, eyeLine: 0.4 },
+  { id: 'brazil', label: 'Brazil passport (50 × 70 mm)', widthMm: 50, heightMm: 70, widthPx: mmToPx(50), heightPx: mmToPx(70), headMin: 0.44, headMax: 0.51, topMargin: 0.18, eyeLine: 0.4 },
 ];
 
 export type SheetKind = 'single' | '4x6' | 'a4';

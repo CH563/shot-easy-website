@@ -1,6 +1,12 @@
 // Keep the on-page instructions and the search snippet in sync. The order
 // of related tools follows the next task, independently of catalog order.
 export const pdfWorkspaces = {
+    'passport-photo-maker': {
+        name: 'Passport Photo Maker – 35×45 mm & 2×2 in, Free Online',
+        summary: 'Make a passport or visa photo free in your browser with 13 country presets — Russia and Schengen 35×45 mm, US 2×2 in, UK, Canada, China and more — white/blue/red background removed on your device, ICAO head guide, 300 DPI single photo or A4 print sheet. No upload, no sign-up.',
+        keywords: 'passport photo maker, passport photo online, visa photo maker, 35x45 photo, 2x2 photo, id photo maker, passport size photo',
+        related: ['remove-background', 'make-background-white', 'compress-image']
+    },
     'video-to-text': {
         name: 'Video to Text – Transcribe Video Free, No Sign-Up',
         summary: 'Transcribe video to text online for free, right in your browser. Speech is transcribed on your device with Whisper — no upload, no account. Export TXT, SRT or VTT. Works best on clear English speech.',

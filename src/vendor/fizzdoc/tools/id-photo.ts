@@ -16,17 +16,18 @@ export interface IdPhotoEditor {
 }
 
 const BACKDROPS: { label: UiKey; color: string | null }[] = [
-  { label: 'pe.original', color: null },
   { label: 'bg.white', color: '#ffffff' },
-  { label: 'id.blue', color: '#d8ecff' },
+  { label: 'id.blueBg', color: '#2f6fd0' },
+  { label: 'id.red', color: '#c0272d' },
   { label: 'id.grey', color: '#e5e7eb' },
+  { label: 'pe.original', color: null },
 ];
 
 export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPhotoEditor> {
   const source = await decode(file);
   let cutout: HTMLCanvasElement | null = null;
   let preset: IdPreset = ID_PRESETS[0];
-  let backdrop: string | null = null;
+  let backdrop: string | null = '#ffffff';
   let sheet: SheetKind = 'single';
   let maxKb = 0;
   let zoom = 1;
@@ -49,44 +50,53 @@ export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPh
 
   const controls = element('div', 'bg-group pe-panel');
 
-  // Preset picker
+  async function ensureCutout(): Promise<boolean> {
+    if (cutout) return true;
+    if (busyBg) return false;
+    busyBg = true;
+    status.textContent = t('id.removing');
+    let bmp: ImageBitmap | null = null;
+    try {
+      bmp = await createImageBitmap(file);
+      const { cutout: imgData } = await removeBackground(bmp);
+      const c = document.createElement('canvas');
+      c.width = imgData.width;
+      c.height = imgData.height;
+      c.getContext('2d')!.putImageData(imgData, 0, 0);
+      cutout = c;
+      return true;
+    } catch {
+      status.textContent = t('id.removeFailed');
+      return false;
+    } finally {
+      bmp?.close();
+      busyBg = false;
+    }
+  }
+
+  // Preset picker: 13 countries in a dropdown so the panel stays compact on mobile.
   const presetRow = row(t('id.size'), 'bg-row');
-  const presetBtns = ID_PRESETS.map((p) => {
-    const b = button(t(`id.${p.id}` as UiKey));
-    b.onclick = () => {
-      preset = p;
-      sync();
-      schedule();
-    };
-    presetRow.append(b);
-    return { p, b };
-  });
+  const presetSelect = element('select');
+  presetSelect.setAttribute('aria-label', t('id.size'));
+  for (const p of ID_PRESETS) {
+    const opt = element('option', '', t(`id.${p.id}` as UiKey));
+    opt.value = p.id;
+    presetSelect.append(opt);
+  }
+  presetSelect.value = preset.id;
+  presetSelect.onchange = () => {
+    preset = ID_PRESETS.find((p) => p.id === presetSelect.value) ?? ID_PRESETS[0];
+    sync();
+    schedule();
+  };
+  presetRow.append(presetSelect);
 
   // Background picker (triggers on-device removeBackground only when a solid colour is chosen)
   const bgRow = row(t('id.background'), 'bg-row');
   const bgBtns = BACKDROPS.map((item) => {
     const b = button(t(item.label));
     b.onclick = async () => {
-      if (item.color && !cutout && !busyBg) {
-        busyBg = true;
-        status.textContent = t('id.removing');
-        let bmp: ImageBitmap | null = null;
-        try {
-          bmp = await createImageBitmap(file);
-          const { cutout: imgData } = await removeBackground(bmp);
-          const c = document.createElement('canvas');
-          c.width = imgData.width;
-          c.height = imgData.height;
-          c.getContext('2d')!.putImageData(imgData, 0, 0);
-          cutout = c;
-        } catch {
-          status.textContent = t('id.removeFailed');
-          return;
-        } finally {
-          bmp?.close();
-          busyBg = false;
-        }
-      }
+      if (item.color && !(await ensureCutout())) return;
       backdrop = item.color;
       sync();
       schedule();
@@ -196,6 +206,14 @@ export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPh
         ctx.beginPath();
         ctx.ellipse(canvas.width / 2, headCy, rx, ry, 0, 0, Math.PI * 2);
         ctx.stroke();
+        // Crown, eye line and chin guides for manual ICAO alignment.
+        ctx.strokeStyle = 'rgba(47, 111, 208, 0.85)';
+        for (const y of [canvas.height * preset.topMargin, canvas.height * preset.eyeLine, canvas.height * preset.topMargin + headH]) {
+          ctx.beginPath();
+          ctx.moveTo(canvas.width * 0.08, y);
+          ctx.lineTo(canvas.width * 0.92, y);
+          ctx.stroke();
+        }
         ctx.restore();
       }
       return;
@@ -221,7 +239,7 @@ export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPh
   const schedule = throttle(paint);
 
   function sync() {
-    for (const { p, b } of presetBtns) b.setAttribute('aria-pressed', String(p.id === preset.id));
+    presetSelect.value = preset.id;
     for (const { item, b } of bgBtns) b.setAttribute('aria-pressed', String(item.color === backdrop));
     for (const { k, b } of sheetBtns) b.setAttribute('aria-pressed', String(k === sheet));
     for (const { kb, b } of kbBtns) b.setAttribute('aria-pressed', String(kb === maxKb));
@@ -237,6 +255,12 @@ export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPh
 
   sync();
   paint();
+  // Default white background: run the on-device removal right away; fall back to Original if it fails.
+  void ensureCutout().then((ok) => {
+    if (!ok && backdrop) backdrop = null;
+    sync();
+    schedule();
+  });
 
   return {
     async save() {

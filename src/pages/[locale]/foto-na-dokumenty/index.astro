@@ -1,0 +1,34 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import ToolStructuredData from '@components/ToolStructuredData.astro';
+import Workspace from '@components/tools/Workspace.astro';
+import PassportPhotoGuide from '@components/tools/PassportPhotoGuide.astro';
+import '@components/tools/library.css';
+
+const { locale } = Astro.params;
+if (locale !== 'ru') {
+    return Astro.redirect('/tools/passport-photo-maker/', 301);
+}
+
+const title = 'Фото на паспорт и документы онлайн бесплатно — 35×45 мм, без регистрации | ShotEasy';
+const description = 'Сделайте фото на документы бесплатно в браузере — 13 стран: паспорт РФ и виза Шенген 35×45 мм, США 2×2 дюйма, Великобритания, Канада, Китай и другие: удаление и замена фона на устройстве, направляющие ICAO, одно фото 300 DPI или лист A4 для печати. Без загрузки на сервер и без регистрации.';
+const keywords = 'фото на паспорт онлайн, фото на документы онлайн, фото 35х45 онлайн, сделать фото на паспорт, фото на визу онлайн, замена фона фото на документы';
+const name = 'Фото на паспорт и документы онлайн';
+---
+<Layout title={title} description={description} keywords={keywords} languageAlternates={false}>
+    <main class="library-page">
+        <Header />
+        <article class="library-body">
+            <div class="library-heading">
+                <h1>{name}</h1>
+                <p>{description}</p>
+            </div>
+            <Workspace slug="passport-photo-maker" />
+            <PassportPhotoGuide lang="ru" />
+            <ToolStructuredData name={name} description={description} keywords={keywords} locale="ru" />
+        </article>
+        <Footer showLanguageSwitcher={false} />
+    </main>
+</Layout>
