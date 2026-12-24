@@ -35,6 +35,7 @@ export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPh
   let cy = 0.45;
   let showGuide = true;
   let busyBg = false;
+  let bgFailed = false;
 
   viewer.innerHTML = '';
   viewer.className = 'viewer bg-editor pe-editor';
@@ -64,8 +65,10 @@ export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPh
       c.height = imgData.height;
       c.getContext('2d')!.putImageData(imgData, 0, 0);
       cutout = c;
+      bgFailed = false;
       return true;
     } catch {
+      bgFailed = true;
       status.textContent = t('id.removeFailed');
       return false;
     } finally {
@@ -245,7 +248,9 @@ export async function openIdPhoto(file: File, viewer: HTMLElement): Promise<IdPh
     for (const { kb, b } of kbBtns) b.setAttribute('aria-pressed', String(kb === maxKb));
     guideBtn.setAttribute('aria-pressed', String(showGuide));
     zoomSlider.set(zoom);
-    if (sheet === 'single') {
+    if (bgFailed) {
+      status.textContent = t('id.removeFailed');
+    } else if (sheet === 'single') {
       status.textContent = `${preset.widthPx} × ${preset.heightPx} px · ${DPI} DPI`;
     } else {
       const l = sheetLayout(preset, sheet);
