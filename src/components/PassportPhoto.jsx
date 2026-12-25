@@ -5,10 +5,11 @@ import { Icon } from './Icons';
 import { ID_PRESETS, DPI, setJpegDpi, sheetLayout } from '../vendor/fizzdoc/engine/id-photo';
 import { frame } from '../vendor/fizzdoc/engine/photo';
 import { notifyToolSuccess } from '@lib/toolSuccess';
+import { UK_ONLINE_ID, OFFICIAL_PHOTO_LINKS, shouldAutoReplaceBackground, checkUkOnlinePhoto } from '@lib/passportPhotoPolicy';
 
 const STR = {
   en: {
-    step1: 'Upload photo', step2: 'Country & background', step3: 'Align & download',
+    step1: 'Choose document & upload', step2: 'Background (optional)', step3: 'Review & download',
     country: 'Country / document', background: 'Background', white: 'White', blue: 'Blue', red: 'Red', grey: 'Grey', original: 'Original',
     zoom: 'Zoom', guide: 'ICAO head guide', layout: 'Print layout', single: 'Single photo', a4: 'A4 sheet', sheet46: '4 × 6 in sheet',
     limit: 'File size limit', best: 'Best quality', under: (kb) => `Under ${kb} KB`,
@@ -21,9 +22,30 @@ const STR = {
     headRange: 'Head height range', eyeLine: 'Eye line', rotate: 'Rotate', brightness: 'Brightness', contrast: 'Contrast',
     mockup: 'In-document preview', sizeIs: (p) => `${p.widthMm} × ${p.heightMm} mm · ${p.widthPx} × ${p.heightPx} px · ${DPI} DPI`,
     copies: (n, s) => `${n} copies on ${s} · ${DPI} DPI`,
+    ukPrint: 'UK passport (35 × 45 mm print / preview)',
+    ukOnline: 'UK passport – online (original photo, ≥600 × 750 px)',
+    official: 'Official photo requirements',
+    officialIntro: 'For official applications, check the issuing authority before editing or submitting a photo.',
+    warnings: {
+      'us-passport': 'US passports require an unaltered photo taken against a real plain white or off-white background. Automatic replacement is off; manual background edits are for other uses only. Check the separate visa requirements if applying for a visa.',
+      uk: '35 × 45 mm is the printed-photo size only. UK passport photos must be unaltered and professionally printed; this editor export is a size / layout preview, not proof of acceptance. Choose the online option for an unchanged digital file.',
+      canada: 'Canadian passport photos must be taken by a commercial photographer and must not be edited, including background changes. Paper applications require professional printing; online renewal has separate original-file specifications. Manual edits are for other uses only.',
+      'uk-online': 'For a UK online passport application, use an unchanged photo at least 600 × 750 px and 50 KB–10 MB. Do not crop a self-taken photo; the application crops it. This option checks size and previews the unchanged file without editing it.',
+    },
+    originalDownload: 'Download unchanged file',
+    originalPreview: 'Original file preview – no editing',
+    dimensionsOk: 'Pixel dimensions meet the minimum',
+    dimensionsBad: 'Photo must be at least 600 × 750 px; take a new, higher-resolution photo.',
+    bytesOk: 'File size is in the specified range',
+    bytesBad: 'File must be 50 KB–10 MB; obtain a new original file that meets the requirement.',
+    originalCaution: 'These checks do not verify that the file is unaltered or that it meets all the official requirements.',
+    editedExport: 'Edited / layout preview, not an official original',
+    manualOnly: 'Automatic background replacement is off. Choose a colour manually only for uses that allow editing.',
+    readFailed: 'Could not read that image.',
+
   },
   ru: {
-    step1: 'Загрузите фото', step2: 'Страна и фон', step3: 'Выровняйте и скачайте',
+    step1: 'Выберите документ и фото', step2: 'Фон (по желанию)', step3: 'Проверьте и скачайте',
     country: 'Страна / документ', background: 'Фон', white: 'Белый', blue: 'Синий', red: 'Красный', grey: 'Серый', original: 'Оригинал',
     zoom: 'Масштаб', guide: 'Направляющие ICAO', layout: 'Печатный лист', single: 'Одно фото', a4: 'Лист A4', sheet46: 'Лист 4 × 6 дюйма',
     limit: 'Лимит размера файла', best: 'Лучшее качество', under: (kb) => `До ${kb} КБ`,
@@ -34,8 +56,29 @@ const STR = {
     retry: 'Повторить удаление фона', replace: 'Другое фото',
     mockup: 'Предпросмотр в документе', dragHint: 'Перетаскивайте фото, колесо мыши или щипок — масштаб. Совместите макушку, глаза и подбородок с линиями.',
     headRange: 'Высота головы', eyeLine: 'Линия глаз', rotate: 'Повернуть', brightness: 'Яркость', contrast: 'Контраст',
-    mockup: 'In-document preview', sizeIs: (p) => `${p.widthMm} × ${p.heightMm} мм · ${p.widthPx} × ${p.heightPx} px · ${DPI} DPI`,
+    sizeIs: (p) => `${p.widthMm} × ${p.heightMm} мм · ${p.widthPx} × ${p.heightPx} px · ${DPI} DPI`,
     copies: (n, s) => `${n} шт. на листе ${s} · ${DPI} DPI`,
+    ukPrint: 'Паспорт Великобритании (35 × 45 мм, печать / предпросмотр)',
+    ukOnline: 'Паспорт Великобритании — онлайн (оригинал, ≥600 × 750 пикс.)',
+    official: 'Официальные требования к фото',
+    officialIntro: 'Перед обработкой и подачей фото на документы проверьте требования ведомства.',
+    warnings: {
+      'us-passport': 'Для паспорта США нужен необработанный снимок на реальном однотонном белом или почти белом фоне. Автозамена выключена; ручная замена предназначена для других целей. Для визы проверьте отдельные требования.',
+      uk: '35 × 45 мм — размер только для печати. Фото на паспорт Великобритании должно быть необработанным и профессионально напечатанным; экспорт из редактора служит для проверки размеров и макета, а не подтверждает соответствие требованиям. Для онлайн-подачи выберите вариант с исходным файлом.',
+      canada: 'Фото на паспорт Канады должен сделать профессиональный фотограф. Обработка, включая замену фона, запрещена. Для бумажной подачи нужна профессиональная печать; для онлайн-продления действуют отдельные требования к исходному файлу. Ручная обработка предназначена для других целей.',
+      'uk-online': 'Для онлайн-подачи на паспорт Великобритании нужен необработанный снимок не менее 600 × 750 пикс. и размером от 50 КБ до 10 МБ. Самостоятельно сделанное фото не обрезайте: это сделает система подачи. Здесь проверяются размеры и показывается исходный файл без обработки.',
+    },
+    originalDownload: 'Скачать исходный файл без изменений',
+    originalPreview: 'Предпросмотр исходного файла без обработки',
+    dimensionsOk: 'Размер в пикселях соответствует минимуму',
+    dimensionsBad: 'Нужно не менее 600 × 750 пикс.; сделайте новый снимок с большим разрешением.',
+    bytesOk: 'Размер файла в допустимом диапазоне',
+    bytesBad: 'Размер файла должен быть от 50 КБ до 10 МБ; получите новый оригинал, соответствующий требованиям.',
+    originalCaution: 'Эти проверки не подтверждают отсутствие обработки и соответствие всем официальным требованиям.',
+    editedExport: 'Обработанное фото / макет, не исходный файл для подачи',
+    manualOnly: 'Автозамена фона выключена. Выбирайте цвет вручную только там, где обработка разрешена.',
+    readFailed: 'Не удалось открыть фото.',
+
   },
 };
 
@@ -92,9 +135,14 @@ export default function PassportPhoto({ lang = 'en' }) {
   const fileRef = useRef(null);
   const sourceRef = useRef(null);   // ImageBitmap
   const cutoutRef = useRef(null);   // canvas with transparency
+  const bgRequestRef = useRef(0);
+  const importRequestRef = useRef(0);
+  const presetIdRef = useRef(ID_PRESETS[0].id);
+  const [originalInfo, setOriginalInfo] = useState(null);
+  const [originalUrl, setOriginalUrl] = useState(null);
   const [hasPhoto, setHasPhoto] = useState(false);
   const [presetId, setPresetId] = useState(ID_PRESETS[0].id);
-  const [backdrop, setBackdrop] = useState('#ffffff');
+  const [backdrop, setBackdrop] = useState(null);
   const [sheet, setSheet] = useState('single');
   const [maxKb, setMaxKb] = useState(0);
   const [zoom, setZoom] = useState(1);
@@ -104,7 +152,48 @@ export default function PassportPhoto({ lang = 'en' }) {
   const [contrast, setContrast] = useState(100);
   const [bgState, setBgState] = useState('idle'); // idle|working|done|failed
   const [bgProgress, setBgProgress] = useState(null);
+  const isUkOnline = presetId === UK_ONLINE_ID;
   const preset = ID_PRESETS.find((p) => p.id === presetId) || ID_PRESETS[0];
+  const officialLinks = OFFICIAL_PHOTO_LINKS[presetId];
+  const ukCheck = originalInfo && checkUkOnlinePhoto(originalInfo.width, originalInfo.height, originalInfo.size);
+
+  useEffect(() => () => {
+    if (originalUrl) URL.revokeObjectURL(originalUrl);
+  }, [originalUrl]);
+
+  const selectPreset = (id) => {
+    presetIdRef.current = id;
+    setPresetId(id);
+    // Never carry a modified background into a protected official-photo preset
+    // or let an in-flight automatic operation restore it after the change.
+    if (!shouldAutoReplaceBackground(id)) {
+      bgRequestRef.current += 1;
+      setBackdrop(null);
+      setBgState('idle');
+      setBgProgress(null);
+    }
+    if (id === UK_ONLINE_ID) setSheet('single');
+  };
+
+  const countrySelect = (
+    <label className="block">
+      <span className="mb-1 block text-sm font-semibold text-slate-700">{t.country}</span>
+      <Select className="w-full" value={presetId} onChange={selectPreset} showSearch optionFilterProp="label"
+        options={ID_PRESETS.flatMap((p) => [
+          { value: p.id, label: `${p.id === 'uk' ? t.ukPrint : p.label} · ${p.widthPx}×${p.heightPx}px` },
+          ...(p.id === 'uk' ? [{ value: UK_ONLINE_ID, label: t.ukOnline }] : []),
+        ])} />
+    </label>
+  );
+  const officialNotice = officialLinks ? (
+    <Alert type="warning" showIcon message={t.official}
+      description={<><p className="mb-2">{t.warnings[presetId]}</p>
+        <ul className="list-disc pl-5">
+          {officialLinks.map((link) => <li key={link.url}><a className="underline" href={link.url}
+            target="_blank" rel="noopener noreferrer">{lang === 'ru' ? link.ru : link.en}</a></li>)}
+        </ul></>} />
+  ) : <p className="text-xs text-slate-500">{t.officialIntro}</p>;
+
 
   const renderSingle = useCallback((ctx, w, h, withGuide) => {
     ctx.fillStyle = backdrop ?? '#ffffff';
@@ -170,52 +259,97 @@ export default function PassportPhoto({ lang = 'en' }) {
       m.width = preset.widthPx; m.height = preset.heightPx;
       renderSingle(m.getContext('2d'), m.width, m.height, false);
     }
-  }, [paint, hasPhoto, bgState, preset, renderSingle]);
+  }, [paint, hasPhoto, bgState, preset, renderSingle, isUkOnline]);
 
-  const runRemoveBg = useCallback(async () => {
-    if (!fileRef.current) return;
+  const runRemoveBg = useCallback(async (color = '#ffffff') => {
+    const file = fileRef.current;
+    if (!file) return;
+    const request = ++bgRequestRef.current;
+    const active = () => bgRequestRef.current === request && fileRef.current === file;
     setBgState('working');
     setBgProgress(null);
+    setBackdrop(color);
+    let bmp;
     try {
       const { removeBackground } = await import('../vendor/fizzdoc/engine/background');
-      const bmp = await createImageBitmap(fileRef.current);
+      if (!active()) return;
+      bmp = await createImageBitmap(file);
+      if (!active()) return;
       const { cutout } = await removeBackground(bmp, {
-        onSetup: (loaded, total) => setBgProgress(total ? Math.round((loaded / total) * 100) : null),
-        onProgress: (f) => setBgProgress(Math.round(f * 100)),
+        onSetup: (loaded, total) => { if (active()) setBgProgress(total ? Math.round((loaded / total) * 100) : null); },
+        onProgress: (f) => { if (active()) setBgProgress(Math.round(f * 100)); },
       });
-      bmp.close();
+      if (!active()) return;
       const c = document.createElement('canvas');
       c.width = cutout.width; c.height = cutout.height;
       c.getContext('2d').putImageData(cutout, 0, 0);
       cutoutRef.current = c;
       setBgState('done');
-      setBackdrop((b) => b ?? '#ffffff');
+      setBackdrop(color);
     } catch (e) {
+      if (!active()) return;
       console.error('passport bg removal failed', e);
       cutoutRef.current = null;
       setBgState('failed');
       setBackdrop(null);
     } finally {
-      setBgProgress(null);
+      bmp?.close();
+      if (active()) setBgProgress(null);
     }
   }, []);
 
   const onFile = async (file) => {
     if (!file) return false;
+    const request = ++importRequestRef.current;
+    let bitmap;
     try {
-      sourceRef.current?.close?.();
-      sourceRef.current = await createImageBitmap(file);
+      bitmap = await createImageBitmap(file);
     } catch {
-      messageApi.error('Could not read that image.');
+      if (request === importRequestRef.current) messageApi.error(t.readFailed);
       return false;
     }
+    if (request !== importRequestRef.current) {
+      bitmap.close();
+      return false;
+    }
+    bgRequestRef.current += 1;
+    sourceRef.current?.close?.();
+    sourceRef.current = bitmap;
     fileRef.current = file;
     cutoutRef.current = null;
+    setOriginalInfo({ width: bitmap.width, height: bitmap.height, size: file.size });
+    setOriginalUrl(URL.createObjectURL(file));
     setZoom(1); setPos({ cx: 0.5, cy: 0.45 });
-    setBackdrop('#ffffff');
+    setBrightness(100); setContrast(100);
+    setBackdrop(null);
+    setBgState('idle');
+    setBgProgress(null);
     setHasPhoto(true);
-    runRemoveBg();
+    if (shouldAutoReplaceBackground(presetIdRef.current)) runRemoveBg('#ffffff');
     return false;
+  };
+
+  const selectBackdrop = (color) => {
+    if (color === null) {
+      bgRequestRef.current += 1;
+      setBackdrop(null);
+      setBgState('idle');
+      setBgProgress(null);
+    } else if (cutoutRef.current) {
+      setBackdrop(color);
+      setBgState('done');
+    } else {
+      runRemoveBg(color);
+    }
+  };
+
+  const downloadOriginal = () => {
+    if (!originalUrl || !fileRef.current || !ukCheck?.dimensions || !ukCheck?.fileSize) return;
+    const a = document.createElement('a');
+    a.href = originalUrl;
+    a.download = fileRef.current.name;
+    a.click();
+    notifyToolSuccess();
   };
 
   const rotate = () => {
@@ -297,8 +431,28 @@ export default function PassportPhoto({ lang = 'en' }) {
       {contextHolder}
       <Steps size="small" current={currentStep} className="mb-5"
         items={[{ title: t.step1 }, { title: t.step2 }, { title: t.step3 }]} />
+      <div className="mb-4 flex flex-col gap-3">
+        {countrySelect}
+        {officialNotice}
+      </div>
       {!hasPhoto ? (
         <UploadDragger accept="image/*" beforeUpload={onFile} desc="JPG / PNG / WebP" />
+      ) : isUkOnline ? (
+        <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="rounded-xl border border-slate-200 bg-white p-4">
+            <p className="mb-3 text-sm font-semibold text-slate-700">{t.originalPreview}</p>
+            <img src={originalUrl} alt={t.originalPreview} className="mx-auto max-h-[480px] max-w-full object-contain" />
+          </div>
+          <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4">
+            <p className="text-sm font-semibold">{originalInfo?.width} × {originalInfo?.height} px · {(originalInfo?.size / 1000).toFixed(1)} KB</p>
+            <Alert showIcon type={ukCheck?.dimensions ? 'success' : 'warning'} message={ukCheck?.dimensions ? t.dimensionsOk : t.dimensionsBad} />
+            <Alert showIcon type={ukCheck?.fileSize ? 'success' : 'warning'} message={ukCheck?.fileSize ? t.bytesOk : t.bytesBad} />
+            <p className="text-sm text-slate-600">{t.originalCaution}</p>
+            <Button type="primary" size="large" className="bg-black" icon={<Icon name="Download" />}
+              disabled={!ukCheck?.dimensions || !ukCheck?.fileSize} onClick={downloadOriginal}>{t.originalDownload}</Button>
+            <UploadDragger accept="image/*" beforeUpload={onFile} rootClassName="!py-2" desc={t.replace} />
+          </div>
+        </div>
       ) : (
         <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_320px]">
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -310,7 +464,7 @@ export default function PassportPhoto({ lang = 'en' }) {
             {bgState === 'done' && <Alert type="success" showIcon className="mb-3" message={t.removed} />}
             {bgState === 'failed' && (
               <Alert type="warning" showIcon className="mb-3" message={t.removeFailed}
-                action={<Button size="small" onClick={runRemoveBg}>{t.retry}</Button>} />
+                action={<Button size="small" onClick={() => runRemoveBg()}>{t.retry}</Button>} />
             )}
             {/* Preview with mm rulers on top + left; head-range band and eye line marked on the left ruler */}
             <div className="mx-auto w-fit max-w-full">
@@ -360,11 +514,6 @@ export default function PassportPhoto({ lang = 'en' }) {
           </div>
 
           <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <label className="block">
-              <span className="mb-1 block text-sm font-semibold text-slate-700">{t.country}</span>
-              <Select className="w-full" value={presetId} onChange={setPresetId} showSearch optionFilterProp="label"
-                options={ID_PRESETS.map((p) => ({ value: p.id, label: `${p.label} · ${p.widthPx}×${p.heightPx}px` }))} />
-            </label>
             <div>
               <span className="mb-1 block text-sm font-semibold text-slate-700">{t.background}</span>
               <div className="flex flex-wrap gap-2">
@@ -372,15 +521,13 @@ export default function PassportPhoto({ lang = 'en' }) {
                   <Button key={key} size="middle"
                     type={backdrop === color ? 'primary' : 'default'}
                     className={backdrop === color ? 'bg-black' : ''}
-                    onClick={async () => {
-                      if (color && !cutoutRef.current) { setBackdrop(color); await runRemoveBg(); }
-                      else setBackdrop(color);
-                    }}>
+                    onClick={() => selectBackdrop(color)}>
                     {color && <span className="mr-1 inline-block h-3 w-3 rounded-full border border-slate-300 align-[-1px]" style={{ background: color }} />}
                     {t[key]}
                   </Button>
                 ))}
               </div>
+              {!shouldAutoReplaceBackground(presetId) && <p className="mt-2 text-xs text-slate-600">{t.manualOnly}</p>}
             </div>
             <label className="block">
               <span className="mb-1 flex justify-between text-sm font-semibold text-slate-700">{t.zoom}<span>{zoom.toFixed(2)}×</span></span>
@@ -411,6 +558,7 @@ export default function PassportPhoto({ lang = 'en' }) {
               <Select className="w-full" value={maxKb} onChange={setMaxKb}
                 options={[0, 20, 50, 100].map((kb) => ({ value: kb, label: kb ? t.under(kb) : t.best }))} />
             </label>
+            {officialLinks && <p className="text-xs font-medium text-amber-700">{t.editedExport}</p>}
             <Button type="primary" size="large" className="bg-black" icon={<Icon name="Download" />}
               disabled={bgState === 'working'} onClick={() => download('single')}>
               {t.downloadSingle} · {preset.widthPx}×{preset.heightPx}
