@@ -1,86 +1,60 @@
 ---
 import { serializeJsonLd } from '@lib/siteIdentity';
 import { OFFICIAL_PHOTO_LINKS } from '@lib/passportPhotoPolicy';
+import { PHOTO_GUIDE_CARDS } from '@lib/passportPhotoGuide';
+import { ID_PRESETS } from '../../vendor/fizzdoc/engine/id-photo';
 
 interface Props { lang?: string }
 const ru = Astro.props.lang === 'ru';
 
 const copy = ru ? {
-    specsTitle: 'Требования к фото: 13 стран',
-    specs: [
-        ['Паспорт РФ', '35 × 45 мм', 'Голова (подбородок–макушка) 32–36 мм, около 5 мм свободного места над головой', 'Белый, ровный, без теней'],
-        ['Виза Шенген (ICAO)', '35 × 45 мм', 'Голова 32–36 мм — 70–80% высоты фото', 'Светлый однотонный (белый или светло-серый)'],
-        ['Паспорт и виза США', '51 × 51 мм (2 × 2 дюйма)', 'Голова 25–35 мм — 50–69% высоты; глаза в 28–35 мм от нижнего края', 'Белый или почти белый'],
-        ['Великобритания — печать', '35 × 45 мм', 'Голова 29–34 мм', 'Светло-серый или кремовый'],
-        ['Украина', '35 × 45 мм', 'Голова 32–36 мм', 'Светлый однотонный'],
-        ['Канада — печать', '50 × 70 мм', 'Голова 31–36 мм', 'Белый или светлый'],
-        ['Китай', '33 × 48 мм', 'Голова 28–33 мм', 'Белый'],
-        ['Индия', '35 × 45 мм', 'Голова примерно 70–80% высоты', 'Белый'],
-        ['Япония', '35 × 45 мм', 'Голова 32–36 мм (34 ± 2 мм)', 'Однотонный, рекомендуется белый'],
-        ['Южная Корея', '35 × 45 мм', 'Голова 32–36 мм', 'Белый'],
-        ['Австралия', '35 × 45 мм', 'Голова 32–36 мм', 'Белый или светло-серый'],
-        ['Турция (биометрия)', '50 × 60 мм', 'Голова 37–47 мм', 'Белый'],
-        ['Бразилия', '50 × 70 мм', 'Голова 31–36 мм', 'Белый'],
-    ],
-    cols: ['Документ', 'Размер', 'Голова и глаза', 'Фон'],
+    specsTitle: 'Размеры и требования к фото на документы',
+    specsIntro: 'Сравните размер, фон и кадрирование для нужного документа. В каждой карточке есть ссылки на требования соответствующего ведомства.',
+    imageLabel: 'Кадрирование',
+    backgroundLabel: 'Фон',
+    sourceLabel: 'Официальные источники',
+    printPreset: 'Шаблон ShotEasy при 300 DPI',
+    originalFile: 'Только исходный цифровой файл',
+    referenceOnly: 'Справочно · формат не создаётся редактором',
+    cautionLabel: 'Важно для подачи',
     howTitle: 'Как сделать фото на документы онлайн',
     steps: [
         'Выберите документ и прочитайте официальные требования, затем загрузите чёткое фото анфас. Обработка идёт локально в браузере.',
         'Если обработка разрешена, замените фон. Для паспорта США, Канады и Великобритании автоматическая замена выключена; ручная обработка предназначена для других целей.',
-        'Перетащите фото и настройте масштаб так, чтобы макушка, линия глаз и подбородок совпали с направляющими (ICAO). Автоматического определения лица нет — выравнивание ручное.',
+        'Если кадрирование допустимо, настройте положение и масштаб вручную по направляющим. Сверьте пропорции с правилами выбранного ведомства.',
         'Скачайте макет фото 300 DPI или лист для печати. Для онлайн-подачи на паспорт Великобритании используйте отдельную проверку исходного файла без обработки.',
     ],
-    officialTitle: 'Официальные требования к паспорту и визе',
-    officialNotes: [
-        ['us-passport', 'США', 'Для паспорта нужен необработанный снимок на реальном белом или почти белом фоне. Для визы действуют отдельные требования.'],
-        ['uk', 'Великобритания', '35 × 45 мм — размер для печати (413 × 531 пикс. при 300 DPI). Для онлайн-подачи нужен исходный необработанный файл не менее 600 × 750 пикс. и 50 КБ–10 МБ; самостоятельно сделанный снимок не обрезайте.'],
-        ['canada', 'Канада', 'Снимок должен сделать профессиональный фотограф, без обработки. Для бумажной подачи нужна профессиональная печать. Для онлайн-продления нужен исходный JPEG не менее 1200 × 1800 пикс. и данные фотографа.'],
-    ],
-    note: 'Честная граница: инструмент помогает с размером, фоном и кадрированием, но не гарантирует приём фото. Некоторые ведомства требуют необработанные снимки или принимают фото только в своих пунктах — перед подачей проверьте требования именно вашего ведомства и консульства.',
+    note: 'Сначала проверьте официальные правила. Шаблон помогает оценить размер и кадрирование, но не подтверждает соответствие требованиям. Не заменяйте фон, не обрезайте и не обрабатывайте фото, если ведомство запрещает это. Для некоторых документов требуется фотоателье или съёмка в ведомстве.',
     faqTitle: 'Частые вопросы',
     faq: [
-        ['Какой размер фото на паспорт РФ и визу Шенген?', '35 × 45 мм. Голова от подбородка до макушки — 32–36 мм, фон для паспорта РФ белый, для визы Шенген светлый однотонный.'],
-        ['Какой размер фото на паспорт и визу США?', '51 × 51 мм (2 × 2 дюйма), голова 25–35 мм, глаза в 28–35 мм от нижнего края, фон белый или почти белый.'],
+        ['Какой размер фото на паспорт РФ и визу Шенген?', '35 × 45 мм. Уточните правила кадрирования и фона для вашего ведомства: требования к внутреннему и заграничному паспорту РФ могут различаться.'],
+        ['Какой размер фото на паспорт и визу США?', '2 × 2 дюйма (около 51 × 51 мм) для печатного фото, высота головы 25–35 мм, фон белый или почти белый. Для цифровой подачи проверьте отдельные требования.'],
         ['Фото загружается на сервер?', 'Нет. Удаление фона и кадрирование выполняются локально в вашем браузере, регистрация не нужна.'],
         ['Можно ли распечатать несколько фото на одном листе?', 'Да, выберите макет A4 или 4 × 6 дюймов — получится лист 300 DPI с несколькими копиями и линиями обрезки. Печатайте в масштабе 100%.'],
         ['Гарантирует ли это, что фото примут?', 'Нет. Требования различаются по ведомствам и консульствам, а часть из них не принимает обработанные фото. Сверьтесь с официальными требованиями перед подачей.'],
     ],
 } : {
-    specsTitle: 'Passport photo requirements: 13 countries',
-    specs: [
-        ['Russia passport', '35 × 45 mm', 'Head (chin to crown) 32–36 mm, about 5 mm clear above the head', 'Plain white, no shadows'],
-        ['Schengen visa (ICAO)', '35 × 45 mm', 'Head 32–36 mm — 70–80% of the photo height', 'Plain light (white or light grey)'],
-        ['US passport & visa', '51 × 51 mm (2 × 2 in)', 'Head 25–35 mm — 50–69% of the height; eyes 28–35 mm from the bottom', 'White or off-white'],
-        ['United Kingdom – print', '35 × 45 mm', 'Head 29–34 mm', 'Light grey or cream'],
-        ['Ukraine', '35 × 45 mm', 'Head 32–36 mm', 'Plain light'],
-        ['Canada – print', '50 × 70 mm', 'Head 31–36 mm', 'White or light-coloured'],
-        ['China', '33 × 48 mm', 'Head 28–33 mm', 'White'],
-        ['India', '35 × 45 mm', 'Head about 70–80% of the height', 'White'],
-        ['Japan', '35 × 45 mm', 'Head 32–36 mm (34 ± 2 mm)', 'Plain, white recommended'],
-        ['South Korea', '35 × 45 mm', 'Head 32–36 mm', 'White'],
-        ['Australia', '35 × 45 mm', 'Head 32–36 mm', 'White or light grey'],
-        ['Turkey (biometric)', '50 × 60 mm', 'Head 37–47 mm', 'White'],
-        ['Brazil', '50 × 70 mm', 'Head 31–36 mm', 'White'],
-    ],
-    cols: ['Document', 'Size', 'Head & eyes', 'Background'],
+    specsTitle: 'Passport & visa photo sizes and requirements',
+    specsIntro: 'Compare dimensions, framing and backgrounds by document. Every card links to guidance from the relevant issuing authority.',
+    imageLabel: 'Framing',
+    backgroundLabel: 'Background',
+    sourceLabel: 'Official sources',
+    printPreset: 'ShotEasy print preset at 300 DPI',
+    originalFile: 'Original digital file only',
+    referenceOnly: 'Reference only · not an editor export',
+    cautionLabel: 'Application note',
     howTitle: 'How to make a passport photo online',
     steps: [
         'Choose the document and check the official requirements, then select a sharp, front-facing photo. Processing stays in your browser.',
         'Replace the background only if editing is permitted. Automatic replacement is off for US, Canadian and UK passport presets; manual changes are for other uses only.',
-        'Drag and zoom so the crown, eye line and chin match the ICAO guides. There is no automatic face detection — alignment is manual, by design.',
+        'If cropping is permitted, drag and zoom to align the photo manually. Compare the framing guides with the issuing authority’s rules.',
         'Download a 300 DPI size/layout preview or a print sheet. For UK online passport applications use the separate original-file check, which does not modify the photo.',
     ],
-    officialTitle: 'Official passport and visa photo requirements',
-    officialNotes: [
-        ['us-passport', 'United States', 'US passports require an unaltered photo taken against a real white or off-white background. Visa applications have separate requirements.'],
-        ['uk', 'United Kingdom', '35 × 45 mm is a print size (413 × 531 px at 300 DPI). Online applications need an unaltered file of at least 600 × 750 px and 50 KB–10 MB; do not pre-crop a self-taken photo.'],
-        ['canada', 'Canada', 'A commercial photographer must take the photo; editing is not allowed. Paper applications require professional printing. Online renewals require an original JPEG at least 1200 × 1800 px and photographer details.'],
-    ],
-    note: 'Honest limit: this tool helps with size, background and framing, but it cannot guarantee acceptance. Some authorities require unaltered photos or only accept photos taken at their own booths — check the exact requirements of your issuing authority or consulate before you submit.',
+    note: 'Check the official rules first. A template helps with size and framing, not approval. Do not crop, retouch or replace the background when the authority prohibits editing. Some documents require a commercial photographer or in-person photo capture.',
     faqTitle: 'Frequently asked questions',
     faq: [
-        ['What size is a Russia passport or Schengen visa photo?', '35 × 45 mm, with the head 32–36 mm from chin to crown. Russia requires a plain white background; Schengen asks for a plain light background.'],
-        ['What size is a US passport or visa photo?', '51 × 51 mm (2 × 2 inches), head 25–35 mm, eyes 28–35 mm from the bottom edge, on a white or off-white background.'],
+        ['What size is a Russia passport or Schengen visa photo?', '35 × 45 mm. Check the relevant official link for framing and background; Russian domestic and travel passports can have different requirements.'],
+        ['What size is a US passport or visa photo?', '2 × 2 inches (approximately 51 × 51 mm) for print, with a 25–35 mm head height and a white or off-white background. Digital applications have separate requirements.'],
         ['Is my photo uploaded to a server?', 'No. Background removal and cropping run locally in your browser, and no sign-up is required.'],
         ['Can I print several photos on one sheet?', 'Yes — choose the A4 or 4 × 6 in layout for a 300 DPI sheet with multiple copies and cut lines, and print at 100% scale.'],
         ['Does this guarantee my photo will be accepted?', 'No. Requirements vary by authority and consulate, and some do not accept digitally altered photos. Always confirm the official requirements before submitting.'],
@@ -93,35 +67,93 @@ const faqLd = {
     mainEntity: copy.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 };
 ---
-<section class="tool-group passport-guide">
-    <h2>{copy.specsTitle}</h2>
-    <div class="passport-table-wrap">
-        <table>
-            <thead><tr>{copy.cols.map(c => <th>{c}</th>)}</tr></thead>
-            <tbody>{copy.specs.map(row => <tr>{row.map((cell, i) => i === 0 ? <th>{cell}</th> : <td>{cell}</td>)}</tr>)}</tbody>
-        </table>
+<section class="tool-group passport-guide" aria-labelledby="passport-specs-title">
+    <h2 id="passport-specs-title">{copy.specsTitle}</h2>
+    <p class="guide-intro">{copy.specsIntro}</p>
+    <aside class="guide-notice">{copy.note}</aside>
+    <div class="photo-spec-grid">
+        {PHOTO_GUIDE_CARDS.map(card => {
+            const fields = ru ? card.ru : card.en;
+            const preset = ID_PRESETS.find(p => p.id === card.id);
+            const unit = card.unit === 'in' ? (ru ? 'дюйма' : 'in') : card.unit === 'px' ? (ru ? 'пикс.' : 'px') : (ru ? 'мм' : 'mm');
+            const links = OFFICIAL_PHOTO_LINKS[card.id];
+            return (
+                <article class="photo-spec-card" data-document={card.id}>
+                    <header class="spec-heading">
+                        <div>
+                            <h3>{fields.title}</h3>
+                            <p>{fields.context}</p>
+                        </div>
+                        <span class="country-code" aria-hidden="true">{card.code}</span>
+                    </header>
+                    <div class="spec-dimensions">
+                        <div class="spec-size">{card.size} <span>{unit}</span></div>
+                        {fields.extra && <p class="spec-extra">{fields.extra}</p>}
+                        {preset ? <p class="spec-pixels">{copy.printPreset}: <strong>{preset.widthPx} × {preset.heightPx} {ru ? 'пикс.' : 'px'}</strong></p> : <p class="spec-pixels">{card.referenceOnly ? copy.referenceOnly : copy.originalFile}</p>}
+                    </div>
+                    <dl class="spec-details">
+                        <div><dt>{copy.imageLabel}</dt><dd>{fields.head}</dd></div>
+                        {fields.background && <div><dt>{copy.backgroundLabel}</dt><dd>{fields.background}</dd></div>}
+                    </dl>
+                    <p class:list={['spec-note', { 'spec-caution': fields.caution }]}>{fields.caution && <strong>{copy.cautionLabel}: </strong>}{fields.note}</p>
+                    <div class="spec-sources">
+                        <p>{copy.sourceLabel}</p>
+                        <ul>
+                            {links.map(link => <li><a href={link.url} target="_blank" rel="noopener noreferrer"><span>{ru ? link.ru : link.en}</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>)}
+                        </ul>
+                    </div>
+                </article>
+            );
+        })}
     </div>
-    <h2>{copy.howTitle}</h2>
-    <ol>{copy.steps.map(s => <li>{s}</li>)}</ol>
-    <p>{copy.note}</p>
-    <h2>{copy.officialTitle}</h2>
-    {copy.officialNotes.map(([id, country, note]) => (
-        <div>
-            <h3>{country}</h3>
-            <p>{note}</p>
-            <ul>
-                {OFFICIAL_PHOTO_LINKS[id].map(link => <li><a href={link.url} target="_blank" rel="noopener noreferrer">{ru ? link.ru : link.en}</a></li>)}
-            </ul>
-        </div>
-    ))}
-    <h2>{copy.faqTitle}</h2>
-    {copy.faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+    <h2 class="guide-subheading">{copy.howTitle}</h2>
+    <ol class="guide-steps">{copy.steps.map((s, i) => <li><span aria-hidden="true">{i + 1}</span><p>{s}</p></li>)}</ol>
+    <h2 class="guide-subheading">{copy.faqTitle}</h2>
+    <div class="guide-faq">
+        {copy.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
     <script type="application/ld+json" set:html={serializeJsonLd(faqLd)}></script>
 </section>
 <style>
-    .passport-guide { line-height: 1.65; }
-    .passport-table-wrap { overflow-x: auto; }
-    .passport-guide table { border-collapse: collapse; width: 100%; min-width: 560px; }
-    .passport-guide th, .passport-guide td { border: 1px solid var(--border, #e5e7eb); padding: 8px 10px; text-align: left; vertical-align: top; }
-    .passport-guide ol { padding-left: 1.4em; }
+    .passport-guide { color: #24324a; line-height: 1.55; }
+    .guide-intro { margin: -4px 0 14px; color: #53617b; }
+    .guide-notice { background: #eff5ff; border: 1px solid #d6e3fc; color: #354f78; border-radius: 12px; padding: 13px 16px; font-size: 14px; margin-bottom: 18px; }
+    .photo-spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 14px; }
+    .photo-spec-card { min-width: 0; display: flex; flex-direction: column; padding: 18px; border: 1px solid #e0e7f1; border-radius: 16px; background: #fff; box-shadow: 0 2px 6px #24365406; }
+    .spec-heading { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .spec-heading h3 { font-size: 18px; font-weight: 680; line-height: 1.25; color: #16233b; margin: 0; }
+    .spec-heading p { margin: 5px 0 0; color: #53617b; font-size: 13px; }
+    .country-code { flex: none; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 4px 8px; border-radius: 7px; color: #415575; background: #edf2fa; }
+    .spec-dimensions { margin: 15px 0; padding: 12px; background: #f1f6ff; border-radius: 11px; }
+    .spec-size { color: #2049a2; font-size: clamp(22px, 2.4vw, 29px); line-height: 1.15; font-weight: 750; letter-spacing: -.03em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .spec-size span { font-size: .56em; white-space: nowrap; letter-spacing: 0; }
+    .spec-extra { color: #31528a; font-size: 14px; font-weight: 600; margin: 5px 0 0; }
+    .spec-pixels { color: #526580; font-size: 12px; margin: 6px 0 0; }
+    .spec-pixels strong { white-space: nowrap; font-weight: 650; }
+    .spec-details { margin: 0 0 12px; display: grid; gap: 8px; }
+    .spec-details dt { font-size: 11px; color: #647189; font-weight: 650; }
+    .spec-details dd { margin: 1px 0 0; font-size: 14px; color: #24324a; }
+    .spec-note { margin: 0 0 14px; font-size: 13px; color: #53617b; overflow-wrap: anywhere; }
+    .spec-caution { color: #785115; background: #fff7e8; border-radius: 8px; padding: 9px 10px; }
+    .spec-sources { margin-top: auto; padding-top: 12px; border-top: 1px solid #e5eaf2; }
+    .spec-sources p { font-size: 11px; color: #53617b; font-weight: 700; margin: 0 0 6px; }
+    .spec-sources ul { padding: 0; margin: 0; list-style: none; display: grid; gap: 6px; }
+    .spec-sources a { color: #2454bb; font-size: 13px; font-weight: 600; display: inline-flex; align-items: flex-start; gap: 4px; line-height: 1.4; text-decoration: underline; text-underline-offset: 3px; }
+    .spec-sources a:hover { color: #153b95; }
+    .spec-sources a svg { flex: none; margin-top: 2px; }
+    .guide-subheading { margin-top: 32px; }
+    .guide-steps { padding: 0; margin: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+    .guide-steps li { display: flex; gap: 10px; align-items: flex-start; background: #fff; padding: 15px; border: 1px solid #e0e7f1; border-radius: 12px; font-size: 14px; }
+    .guide-steps li span { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #eaf1ff; color: #2049a2; font-weight: 700; }
+    .guide-steps p { margin: 2px 0 0; }
+    .guide-faq { border: 1px solid #e0e7f1; border-radius: 14px; overflow: hidden; background: #fff; }
+    .guide-faq details + details { border-top: 1px solid #e0e7f1; }
+    .guide-faq summary { cursor: pointer; padding: 14px 18px; font-weight: 650; color: #24324a; font-size: 14px; }
+    .guide-faq details p { padding: 0 18px 15px; margin: 0; font-size: 14px; color: #53617b; }
+    .spec-sources a:focus-visible, .guide-faq summary:focus-visible { outline: 2px solid #275deb; outline-offset: 3px; }
+    @media (max-width: 640px) {
+        .photo-spec-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+        .photo-spec-card { padding: 15px; }
+        .spec-size { font-size: 28px; }
+    }
 </style>
