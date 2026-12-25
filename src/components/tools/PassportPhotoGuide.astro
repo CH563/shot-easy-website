@@ -1,5 +1,6 @@
 ---
 import { serializeJsonLd } from '@lib/siteIdentity';
+import { OFFICIAL_PHOTO_LINKS } from '@lib/passportPhotoPolicy';
 
 interface Props { lang?: string }
 const ru = Astro.props.lang === 'ru';
@@ -10,9 +11,9 @@ const copy = ru ? {
         ['Паспорт РФ', '35 × 45 мм', 'Голова (подбородок–макушка) 32–36 мм, около 5 мм свободного места над головой', 'Белый, ровный, без теней'],
         ['Виза Шенген (ICAO)', '35 × 45 мм', 'Голова 32–36 мм — 70–80% высоты фото', 'Светлый однотонный (белый или светло-серый)'],
         ['Паспорт и виза США', '51 × 51 мм (2 × 2 дюйма)', 'Голова 25–35 мм — 50–69% высоты; глаза в 28–35 мм от нижнего края', 'Белый или почти белый'],
-        ['Великобритания', '35 × 45 мм', 'Голова 29–34 мм', 'Светло-серый или кремовый'],
+        ['Великобритания — печать', '35 × 45 мм', 'Голова 29–34 мм', 'Светло-серый или кремовый'],
         ['Украина', '35 × 45 мм', 'Голова 32–36 мм', 'Светлый однотонный'],
-        ['Канада', '50 × 70 мм', 'Голова 31–36 мм', 'Белый или светлый'],
+        ['Канада — печать', '50 × 70 мм', 'Голова 31–36 мм', 'Белый или светлый'],
         ['Китай', '33 × 48 мм', 'Голова 28–33 мм', 'Белый'],
         ['Индия', '35 × 45 мм', 'Голова примерно 70–80% высоты', 'Белый'],
         ['Япония', '35 × 45 мм', 'Голова 32–36 мм (34 ± 2 мм)', 'Однотонный, рекомендуется белый'],
@@ -24,10 +25,16 @@ const copy = ru ? {
     cols: ['Документ', 'Размер', 'Голова и глаза', 'Фон'],
     howTitle: 'Как сделать фото на документы онлайн',
     steps: [
-        'Загрузите чёткое фото анфас при ровном свете. Обработка идёт локально в браузере — фото никуда не отправляется.',
-        'Выберите страну и размер. Фон удаляется на вашем устройстве и заменяется на белый; при необходимости выберите синий, красный или серый.',
+        'Выберите документ и прочитайте официальные требования, затем загрузите чёткое фото анфас. Обработка идёт локально в браузере.',
+        'Если обработка разрешена, замените фон. Для паспорта США, Канады и Великобритании автоматическая замена выключена; ручная обработка предназначена для других целей.',
         'Перетащите фото и настройте масштаб так, чтобы макушка, линия глаз и подбородок совпали с направляющими (ICAO). Автоматического определения лица нет — выравнивание ручное.',
-        'Скачайте одно фото 300 DPI для загрузки на портал или лист A4 с несколькими копиями и линиями обрезки для печати.',
+        'Скачайте макет фото 300 DPI или лист для печати. Для онлайн-подачи на паспорт Великобритании используйте отдельную проверку исходного файла без обработки.',
+    ],
+    officialTitle: 'Официальные требования к паспорту и визе',
+    officialNotes: [
+        ['us-passport', 'США', 'Для паспорта нужен необработанный снимок на реальном белом или почти белом фоне. Для визы действуют отдельные требования.'],
+        ['uk', 'Великобритания', '35 × 45 мм — размер для печати (413 × 531 пикс. при 300 DPI). Для онлайн-подачи нужен исходный необработанный файл не менее 600 × 750 пикс. и 50 КБ–10 МБ; самостоятельно сделанный снимок не обрезайте.'],
+        ['canada', 'Канада', 'Снимок должен сделать профессиональный фотограф, без обработки. Для бумажной подачи нужна профессиональная печать. Для онлайн-продления нужен исходный JPEG не менее 1200 × 1800 пикс. и данные фотографа.'],
     ],
     note: 'Честная граница: инструмент помогает с размером, фоном и кадрированием, но не гарантирует приём фото. Некоторые ведомства требуют необработанные снимки или принимают фото только в своих пунктах — перед подачей проверьте требования именно вашего ведомства и консульства.',
     faqTitle: 'Частые вопросы',
@@ -44,9 +51,9 @@ const copy = ru ? {
         ['Russia passport', '35 × 45 mm', 'Head (chin to crown) 32–36 mm, about 5 mm clear above the head', 'Plain white, no shadows'],
         ['Schengen visa (ICAO)', '35 × 45 mm', 'Head 32–36 mm — 70–80% of the photo height', 'Plain light (white or light grey)'],
         ['US passport & visa', '51 × 51 mm (2 × 2 in)', 'Head 25–35 mm — 50–69% of the height; eyes 28–35 mm from the bottom', 'White or off-white'],
-        ['United Kingdom', '35 × 45 mm', 'Head 29–34 mm', 'Light grey or cream'],
+        ['United Kingdom – print', '35 × 45 mm', 'Head 29–34 mm', 'Light grey or cream'],
         ['Ukraine', '35 × 45 mm', 'Head 32–36 mm', 'Plain light'],
-        ['Canada', '50 × 70 mm', 'Head 31–36 mm', 'White or light-coloured'],
+        ['Canada – print', '50 × 70 mm', 'Head 31–36 mm', 'White or light-coloured'],
         ['China', '33 × 48 mm', 'Head 28–33 mm', 'White'],
         ['India', '35 × 45 mm', 'Head about 70–80% of the height', 'White'],
         ['Japan', '35 × 45 mm', 'Head 32–36 mm (34 ± 2 mm)', 'Plain, white recommended'],
@@ -58,10 +65,16 @@ const copy = ru ? {
     cols: ['Document', 'Size', 'Head & eyes', 'Background'],
     howTitle: 'How to make a passport photo online',
     steps: [
-        'Upload a sharp, front-facing photo in even light. Everything runs locally in your browser — the photo is never uploaded.',
-        'Pick the country and size. The background is removed on your device and replaced with white; blue, red and grey are also available.',
+        'Choose the document and check the official requirements, then select a sharp, front-facing photo. Processing stays in your browser.',
+        'Replace the background only if editing is permitted. Automatic replacement is off for US, Canadian and UK passport presets; manual changes are for other uses only.',
         'Drag and zoom so the crown, eye line and chin match the ICAO guides. There is no automatic face detection — alignment is manual, by design.',
-        'Download a single 300 DPI photo for an online portal, or an A4 sheet with multiple copies and cut lines for printing at 100% scale.',
+        'Download a 300 DPI size/layout preview or a print sheet. For UK online passport applications use the separate original-file check, which does not modify the photo.',
+    ],
+    officialTitle: 'Official passport and visa photo requirements',
+    officialNotes: [
+        ['us-passport', 'United States', 'US passports require an unaltered photo taken against a real white or off-white background. Visa applications have separate requirements.'],
+        ['uk', 'United Kingdom', '35 × 45 mm is a print size (413 × 531 px at 300 DPI). Online applications need an unaltered file of at least 600 × 750 px and 50 KB–10 MB; do not pre-crop a self-taken photo.'],
+        ['canada', 'Canada', 'A commercial photographer must take the photo; editing is not allowed. Paper applications require professional printing. Online renewals require an original JPEG at least 1200 × 1800 px and photographer details.'],
     ],
     note: 'Honest limit: this tool helps with size, background and framing, but it cannot guarantee acceptance. Some authorities require unaltered photos or only accept photos taken at their own booths — check the exact requirements of your issuing authority or consulate before you submit.',
     faqTitle: 'Frequently asked questions',
@@ -91,6 +104,16 @@ const faqLd = {
     <h2>{copy.howTitle}</h2>
     <ol>{copy.steps.map(s => <li>{s}</li>)}</ol>
     <p>{copy.note}</p>
+    <h2>{copy.officialTitle}</h2>
+    {copy.officialNotes.map(([id, country, note]) => (
+        <div>
+            <h3>{country}</h3>
+            <p>{note}</p>
+            <ul>
+                {OFFICIAL_PHOTO_LINKS[id].map(link => <li><a href={link.url} target="_blank" rel="noopener noreferrer">{ru ? link.ru : link.en}</a></li>)}
+            </ul>
+        </div>
+    ))}
     <h2>{copy.faqTitle}</h2>
     {copy.faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
     <script type="application/ld+json" set:html={serializeJsonLd(faqLd)}></script>

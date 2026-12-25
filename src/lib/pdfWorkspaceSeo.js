@@ -3,7 +3,7 @@
 export const pdfWorkspaces = {
     'passport-photo-maker': {
         name: 'Passport Photo Maker – 35×45 mm & 2×2 in, Free Online',
-        summary: 'Make a passport or visa photo free in your browser with 13 country presets — Russia and Schengen 35×45 mm, US 2×2 in, UK, Canada, China and more — white/blue/red background removed on your device, ICAO head guide, 300 DPI single photo or A4 print sheet. No upload, no sign-up.',
+        summary: 'Make a passport or visa photo free in your browser with 13 country presets — Russia and Schengen 35×45 mm, US 2×2 in, UK, Canada, China and more — optional on-device background replacement, ICAO head guide, 300 DPI single photo or A4 print sheet. No upload, no sign-up.',
         keywords: 'passport photo maker, passport photo online, visa photo maker, 35x45 photo, 2x2 photo, id photo maker, passport size photo',
         related: ['remove-background', 'make-background-white', 'compress-image']
     },
