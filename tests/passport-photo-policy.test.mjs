@@ -32,3 +32,23 @@ test('official passport and visa URLs are present with labels for both languages
   }
   assert.equal(OFFICIAL_PHOTO_LINKS['us-passport'].length, 3);
 });
+
+test('every guide card has an issuing-authority source, localized content and a matching preset if printable', async () => {
+  const { PHOTO_GUIDE_CARDS } = await import('../src/lib/passportPhotoGuide.js');
+  const ids = PHOTO_GUIDE_CARDS.map(card => card.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual(new Set(ids), new Set([...ID_PRESETS.map(p => p.id), UK_ONLINE_ID, 'canada-online']));
+  for (const card of PHOTO_GUIDE_CARDS) {
+    assert.ok(card.size && card.en.title && card.ru.title && card.en.context && card.ru.context && card.en.note && card.ru.note, card.id);
+    assert.ok(OFFICIAL_PHOTO_LINKS[card.id]?.length, card.id);
+    for (const link of OFFICIAL_PHOTO_LINKS[card.id]) {
+      assert.equal(new URL(link.url).protocol, 'https:');
+      assert.ok(link.en && link.ru, card.id);
+    }
+    const preset = ID_PRESETS.find(p => p.id === card.id);
+    if (preset && !['us-passport', 'australia'].includes(card.id)) {
+      assert.equal(card.size, `${preset.widthMm} × ${preset.heightMm}`, card.id);
+    }
+  }
+  assert.equal(PHOTO_GUIDE_CARDS.find(card => card.id === 'canada-online').referenceOnly, true);
+});

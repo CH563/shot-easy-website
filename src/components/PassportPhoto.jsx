@@ -28,8 +28,8 @@ const STR = {
     officialIntro: 'For official applications, check the issuing authority before editing or submitting a photo.',
     warnings: {
       'us-passport': 'US passports require an unaltered photo taken against a real plain white or off-white background. Automatic replacement is off; manual background edits are for other uses only. Check the separate visa requirements if applying for a visa.',
-      uk: '35 × 45 mm is the printed-photo size only. UK passport photos must be unaltered and professionally printed; this editor export is a size / layout preview, not proof of acceptance. Choose the online option for an unchanged digital file.',
-      canada: 'Canadian passport photos must be taken by a commercial photographer and must not be edited, including background changes. Paper applications require professional printing; online renewal has separate original-file specifications. Manual edits are for other uses only.',
+      uk: '35 × 45 mm is the printed-photo size only. UK passport photos must be unaltered and printed to a professional standard; this editor export is a size / layout preview, not proof of acceptance. Choose the online option for an unchanged digital file.',
+      canada: 'Canadian passport photos must be taken by a commercial photographer and must not be edited, including background changes. Paper applications require professional printing; online renewal requires the photographer’s unchanged JPEG (1,200 × 1,800 to 3,000 × 4,500 px, 200 KB–5 MB). Manual edits are for other uses only.',
       'uk-online': 'For a UK online passport application, use an unchanged photo at least 600 × 750 px and 50 KB–10 MB. Do not crop a self-taken photo; the application crops it. This option checks size and previews the unchanged file without editing it.',
     },
     originalDownload: 'Download unchanged file',
@@ -64,8 +64,8 @@ const STR = {
     officialIntro: 'Перед обработкой и подачей фото на документы проверьте требования ведомства.',
     warnings: {
       'us-passport': 'Для паспорта США нужен необработанный снимок на реальном однотонном белом или почти белом фоне. Автозамена выключена; ручная замена предназначена для других целей. Для визы проверьте отдельные требования.',
-      uk: '35 × 45 мм — размер только для печати. Фото на паспорт Великобритании должно быть необработанным и профессионально напечатанным; экспорт из редактора служит для проверки размеров и макета, а не подтверждает соответствие требованиям. Для онлайн-подачи выберите вариант с исходным файлом.',
-      canada: 'Фото на паспорт Канады должен сделать профессиональный фотограф. Обработка, включая замену фона, запрещена. Для бумажной подачи нужна профессиональная печать; для онлайн-продления действуют отдельные требования к исходному файлу. Ручная обработка предназначена для других целей.',
+      uk: '35 × 45 мм — размер только для печати. Фото на паспорт Великобритании должно быть необработанным и напечатанным с профессиональным качеством; экспорт из редактора служит для проверки размеров и макета, а не подтверждает соответствие требованиям. Для онлайн-подачи выберите вариант с исходным файлом.',
+      canada: 'Фото на паспорт Канады должен сделать профессиональный фотограф. Обработка, включая замену фона, запрещена. Для бумажной подачи нужна профессиональная печать; для онлайн-продления нужен исходный JPEG от фотографа (от 1 200 × 1 800 до 3 000 × 4 500 пикс., 200 КБ–5 МБ). Ручная обработка предназначена для других целей.',
       'uk-online': 'Для онлайн-подачи на паспорт Великобритании нужен необработанный снимок не менее 600 × 750 пикс. и размером от 50 КБ до 10 МБ. Самостоятельно сделанное фото не обрезайте: это сделает система подачи. Здесь проверяются размеры и показывается исходный файл без обработки.',
     },
     originalDownload: 'Скачать исходный файл без изменений',
@@ -186,8 +186,8 @@ export default function PassportPhoto({ lang = 'en' }) {
     </label>
   );
   const officialNotice = officialLinks ? (
-    <Alert type="warning" showIcon message={t.official}
-      description={<><p className="mb-2">{t.warnings[presetId]}</p>
+    <Alert type={t.warnings[presetId] ? "warning" : "info"} showIcon message={t.official}
+      description={<><p className="mb-2">{t.warnings[presetId] || t.officialIntro}</p>
         <ul className="list-disc pl-5">
           {officialLinks.map((link) => <li key={link.url}><a className="underline" href={link.url}
             target="_blank" rel="noopener noreferrer">{lang === 'ru' ? link.ru : link.en}</a></li>)}
