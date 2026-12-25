@@ -263,9 +263,10 @@ export default function PassportPhoto({ lang = 'en' }) {
 
   const runRemoveBg = useCallback(async (color = '#ffffff') => {
     const file = fileRef.current;
-    if (!file) return;
+    const source = sourceRef.current;
+    if (!file || !source) return;
     const request = ++bgRequestRef.current;
-    const active = () => bgRequestRef.current === request && fileRef.current === file;
+    const active = () => bgRequestRef.current === request && fileRef.current === file && sourceRef.current === source;
     setBgState('working');
     setBgProgress(null);
     setBackdrop(color);
@@ -273,7 +274,7 @@ export default function PassportPhoto({ lang = 'en' }) {
     try {
       const { removeBackground } = await import('../vendor/fizzdoc/engine/background');
       if (!active()) return;
-      bmp = await createImageBitmap(file);
+      bmp = await createImageBitmap(source);
       if (!active()) return;
       const { cutout } = await removeBackground(bmp, {
         onSetup: (loaded, total) => { if (active()) setBgProgress(total ? Math.round((loaded / total) * 100) : null); },
@@ -547,7 +548,7 @@ export default function PassportPhoto({ lang = 'en' }) {
               <span className="text-sm font-semibold text-slate-700">{t.guide}</span>
               <Switch checked={showGuide} onChange={setShowGuide} />
             </div>
-            <Button onClick={rotate}>{t.rotate} 90°</Button>
+            <Button disabled={bgState === 'working'} onClick={rotate}>{t.rotate} 90°</Button>
             <div>
               <span className="mb-1 block text-sm font-semibold text-slate-700">{t.layout}</span>
               <Segmented block value={sheet} onChange={setSheet}
