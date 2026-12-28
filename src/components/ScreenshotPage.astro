@@ -7,6 +7,7 @@ import { getLocale, getLang } from '@i18n/index';
 import { getRelativeLocaleUrl } from '@lib/localePaths';
 import { getToolSeoContent } from '@lib/toolSeoContent';
 import Screenshot from '@components/screenshot/Screenshot';
+import RuScreenshotHowTo from '@components/RuScreenshotHowTo.astro';
 import { getScreenshotToolCopy } from '@lib/screenshotToolCopy';
 const { locale } = Astro.params;
 const lang = getLocale(locale);
@@ -78,6 +79,7 @@ const seoContent = getToolSeoContent(lang, 'screenshot', t);
             <li>{t.howCont7}</li>
         </ol>
     </section>
+    {lang === 'ru' && <RuScreenshotHowTo />}
     <section class="capture-guide">
         <h2 class="text-lg font-bold mb-2">{t.why}</h2>
         <p>{t.whyCont1}</p>
