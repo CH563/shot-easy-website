@@ -1,0 +1,34 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import ToolStructuredData from '@components/ToolStructuredData.astro';
+import SpeechToText from '@components/SpeechToText';
+import SpeechToTextGuide from '@components/tools/SpeechToTextGuide.astro';
+import '@components/tools/library.css';
+
+const { locale } = Astro.params;
+if (locale !== 'ru') {
+    return Astro.redirect('/speech-to-text/', 301);
+}
+
+const title = 'Перевод речи в текст онлайн бесплатно — без регистрации | ShotEasy';
+const description = 'Расшифруйте аудио и видео в текст бесплатно в браузере: загрузка файла или запись с микрофона, русский, украинский, английский и китайский языки, пунктуация, таймкоды и экспорт SRT. Без регистрации и загрузки на сервер.';
+const keywords = 'перевод речи в текст онлайн, расшифровка аудио онлайн, речь в текст бесплатно, распознавание речи онлайн, аудио в текст без регистрации';
+const name = 'Перевод речи в текст онлайн';
+---
+<Layout title={title} description={description} keywords={keywords} languageAlternates={false}>
+    <main class="library-page">
+        <Header />
+        <article class="library-body">
+            <div class="library-heading">
+                <h1>{name}</h1>
+                <p>{description}</p>
+            </div>
+            <SpeechToText client:only="react" lang="ru" />
+            <SpeechToTextGuide lang="ru" />
+            <ToolStructuredData name={name} description={description} keywords={keywords} locale="ru" />
+        </article>
+        <Footer showLanguageSwitcher={false} />
+    </main>
+</Layout>

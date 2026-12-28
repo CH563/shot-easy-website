@@ -129,6 +129,12 @@ const ruPassportPhotoPages = [
   'foto-na-dokumenty'
 ];
 
+const speechToTextPages = [
+  '/speech-to-text/',
+  '/zh-CN/speech-to-text/',
+  '/ru/perevod-rechi-v-tekst/'
+];
+
 const ukDocxClusterPages = [
   'yak-vidkryty-docx'
 ];
@@ -187,6 +193,7 @@ const sitemapCustomPages = [
   ...ruConvertClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruViewerClusterPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
   ...ruPassportPhotoPages.map((page) => toAbsoluteUrl(`/ru/${page}/`)),
+  ...speechToTextPages.map((page) => toAbsoluteUrl(page)),
   ...ukDocxClusterPages.map((page) => toAbsoluteUrl(`/uk/${page}/`)),
   ...ukPptxClusterPages.map((page) => toAbsoluteUrl(`/uk/${page}/`)),
   ...convertModePages.map((page) => toAbsoluteUrl(`/convert/${page}/`)),

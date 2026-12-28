@@ -18,7 +18,7 @@ const en: NavigationCopy = {
         blurBackground: 'Blur background', rounded: 'Round corners',
         screenshot: 'Take a screenshot', beautifier: 'Screenshot beautifier', longImage: 'Long image composer', cameraEffects: 'Camera effects',
         convert: 'File converter', viewer: 'File viewer', pdfTools: 'Merge & compress PDF', pdfSplit: 'Split PDF', ocr: 'Extract text (OCR)',
-        videoEditor: 'Video editor', videoConvert: 'Video converter', svgToMp4: 'SVG to MP4', audioTools: 'Audio tools',
+        videoEditor: 'Video editor', videoConvert: 'Video converter', svgToMp4: 'SVG to MP4', audioTools: 'Audio tools', speechToText: 'Speech to text',
         photoDump: 'Photo dump', birthdayCard: 'Birthday card', invitationCard: 'Invitation card', christmasCard: 'Christmas card',
         qrCode: 'Generate QR code', qrScanner: 'Scan QR code'
     },
@@ -30,7 +30,7 @@ const en: NavigationCopy = {
         pdfTools: 'Combine files or reduce their size', pdfSplit: 'Save selected pages as a new PDF',
         ocr: 'Read text from scanned PDFs', convert: 'Convert images to or from PDF', viewer: 'Open a PDF in your browser',
         videoEditor: 'Trim and edit videos', videoConvert: 'Change a video’s file format', svgToMp4: 'Export an SVG as a video',
-        audioTools: 'Convert or extract audio', photoDump: 'Arrange photos in a collage', birthdayCard: 'Create a birthday greeting',
+        audioTools: 'Convert or extract audio', speechToText: 'Transcribe speech and recordings', photoDump: 'Arrange photos in a collage', birthdayCard: 'Create a birthday greeting',
         invitationCard: 'Design an event invitation', christmasCard: 'Create a holiday greeting',
         qrCode: 'Turn a link or text into a QR code', qrScanner: 'Read a QR code from an image or camera'
     }
@@ -47,7 +47,7 @@ export const navigationCopy: Record<string, NavigationCopy> = {
             editor: '图片编辑', compressor: '图片压缩', remover: '移除背景', blurBackground: '背景虚化', rounded: '图片圆角',
             screenshot: '屏幕截图', beautifier: '截图美化', longImage: '拼接长图', cameraEffects: '相机特效',
             convert: '文件格式转换', viewer: '文件预览', pdfTools: '合并与压缩 PDF', pdfSplit: '拆分 PDF', ocr: '文字识别 (OCR)',
-            videoEditor: '视频编辑', videoConvert: '视频格式转换', svgToMp4: 'SVG 转 MP4', audioTools: '音频工具',
+            videoEditor: '视频编辑', videoConvert: '视频格式转换', svgToMp4: 'SVG 转 MP4', audioTools: '音频工具', speechToText: '语音转文字',
             photoDump: '照片拼贴', birthdayCard: '生日贺卡', invitationCard: '邀请函', christmasCard: '圣诞贺卡',
             qrCode: '生成二维码', qrScanner: '扫描二维码'
         },
@@ -57,7 +57,7 @@ export const navigationCopy: Record<string, NavigationCopy> = {
             beautifier: '为截图添加背景、边框和阴影', longImage: '将多张图片拼成长图', cameraEffects: '为摄像头添加实时特效',
             pdfTools: '合并多个文件或减小文件大小', pdfSplit: '将选中页面另存为 PDF', ocr: '从图片或扫描件中提取文字',
             convert: '转换图片、PDF 和表格等文件', viewer: '在浏览器中打开 PDF 和办公文档',
-            videoEditor: '剪辑和编辑视频', videoConvert: '更改视频格式', svgToMp4: '将 SVG 导出为视频', audioTools: '转换或提取音频',
+            videoEditor: '剪辑和编辑视频', videoConvert: '更改视频格式', svgToMp4: '将 SVG 导出为视频', audioTools: '转换或提取音频', speechToText: '录音和语音转成文字',
             photoDump: '拼贴多张照片', birthdayCard: '制作生日祝福卡', invitationCard: '设计活动邀请函', christmasCard: '制作节日贺卡',
             qrCode: '将链接或文字转成二维码', qrScanner: '通过摄像头或图片识别二维码'
         }

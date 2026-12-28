@@ -1,0 +1,113 @@
+---
+interface Props { lang: 'zh' | 'en' | 'ru' }
+const { lang } = Astro.props;
+
+const COPY = {
+  zh: {
+    how: '如何在线把语音转成文字',
+    steps: [
+      '选择语音语言：中文（简体/繁體）、俄语、乌克兰语或英语。',
+      '上传音频或视频文件，或点「开始录音」直接说话。首次使用会下载约 35 MB 语言模型，之后缓存在本机，不再重复下载。',
+      '识别在本机浏览器完成，带标点和分段。复制文字，或下载 TXT / 带时间戳的 SRT 字幕。',
+    ],
+    why: '为什么用 ShotEasy 做语音转文字',
+    points: [
+      '免费、无需注册、不限时长：识别在本机运行，不按分钟收费。',
+      '隐私：音频不上传服务器，会议录音、访谈、课堂录音都留在你的设备上。',
+      '中文和俄语识别质量好：引擎为 tinyasr，公开基准中俄语词错误率约 5%、中文约 10%（清晰录音）。',
+      '带词级时间戳，可导出 SRT 字幕；长录音自动分段。',
+    ],
+    limits: '使用边界',
+    limitText: '识别准确率取决于录音清晰度、口音、语速和背景噪声；多人抢话、音乐背景、专业术语可能出错，请校对后再使用。首次下载模型需要网络，之后可离线使用已缓存的语言。浏览器需能解码该文件格式（MP3/WAV/M4A/OGG/MP4/WebM 等）。',
+    faq: '常见问题',
+    faqs: [
+      ['在线语音转文字免费吗？需要注册吗？', '免费，不需要注册，也没有时长上限。识别在你的浏览器里运行，不按分钟收费。'],
+      ['我的录音会上传到服务器吗？', '不会。音频只在本机解码和识别；首次使用下载的是语言模型，不是上传你的文件。'],
+      ['支持哪些语言？', '中文简体、中文繁體、俄语、乌克兰语和英语。每种语言首次使用下载约 33–37 MB 模型并缓存在本机。'],
+      ['可以把视频转成文字吗？', '可以，上传 MP4/WebM 等视频会自动提取音轨识别。只需要字幕文件时也可以导出 SRT。'],
+      ['识别不准怎么办？', '尽量用安静环境、靠近麦克风的清晰录音，并选对语言。方言、口音和背景音乐会降低准确率，结果请人工校对。'],
+    ],
+    related: '相关工具',
+    links: [['视频转文字', '/tools/video-to-text/'], ['MP3 转文字', '/tools/mp3-to-text/'], ['字幕生成器', '/tools/subtitle-generator/'], ['音频工具', '/audio-tools/']],
+  },
+  en: {
+    how: 'How to convert speech to text online',
+    steps: [
+      'Pick the speech language: English, Russian, Ukrainian, or Chinese (Simplified/Traditional).',
+      'Upload an audio or video file, or press “Start recording” and speak. First use downloads a ~35 MB language model, cached on this device afterwards.',
+      'Transcription runs in your browser with punctuation and paragraphs. Copy the text, or download TXT / timestamped SRT subtitles.',
+    ],
+    why: 'Why use ShotEasy for speech to text',
+    points: [
+      'Free, no sign-up, no minute limits: recognition runs on your device, not billed per minute.',
+      'Private: audio is never uploaded — meetings, interviews and lectures stay on your device.',
+      'Strong Russian and Chinese: powered by tinyasr (public benchmarks: ~5% word error rate for Russian, ~10% for Chinese on clear recordings).',
+      'Word-level timestamps with SRT export; long recordings split into paragraphs automatically.',
+    ],
+    limits: 'Limits to know',
+    limitText: 'Accuracy depends on recording clarity, accent, speaking speed and background noise; overlapping speakers, music and jargon can cause errors — proofread before use. The first model download needs a network connection; cached languages then work offline. Your browser must be able to decode the file (MP3/WAV/M4A/OGG/MP4/WebM…).',
+    faq: 'Frequently asked questions',
+    faqs: [
+      ['Is this speech to text free? Do I need an account?', 'Yes, free with no account and no duration cap. Recognition runs in your browser instead of being billed per minute.'],
+      ['Is my recording uploaded to a server?', 'No. Audio is decoded and recognized locally; the first-use download is the language model, not an upload of your file.'],
+      ['Which languages are supported?', 'English, Russian, Ukrainian, and Chinese (Simplified and Traditional). Each language downloads a 33–37 MB model on first use and caches it on your device.'],
+      ['Can I transcribe a video?', 'Yes — upload MP4/WebM and the audio track is extracted automatically. Export SRT if you need a subtitle file.'],
+      ['What if the transcript has errors?', 'Use a clear recording close to the microphone in a quiet room and pick the right language. Accents and background music lower accuracy; always proofread.'],
+    ],
+    related: 'Related tools',
+    links: [['Video to Text', '/tools/video-to-text/'], ['MP3 to Text', '/tools/mp3-to-text/'], ['Subtitle Generator', '/tools/subtitle-generator/'], ['Audio Tools', '/audio-tools/']],
+  },
+  ru: {
+    how: 'Как перевести речь в текст онлайн',
+    steps: [
+      'Выберите язык речи: русский, украинский, английский или китайский (упрощённый/традиционный).',
+      'Загрузите аудио- или видеофайл либо нажмите «Начать запись» и говорите. При первом запуске скачается языковая модель (~35 МБ) и сохранится на устройстве.',
+      'Распознавание идёт в браузере, с пунктуацией и абзацами. Скопируйте текст или скачайте TXT / субтитры SRT с таймкодами.',
+    ],
+    why: 'Почему ShotEasy для перевода речи в текст',
+    points: [
+      'Бесплатно, без регистрации и лимита минут: распознавание работает на вашем устройстве.',
+      'Приватно: аудио не загружается на сервер — совещания, интервью и лекции остаются у вас.',
+      'Сильный русский язык: движок tinyasr, в открытых тестах ошибка около 5% слов на чистой русской записи.',
+      'Таймкоды по словам и экспорт SRT; длинные записи автоматически делятся на абзацы.',
+    ],
+    limits: 'Ограничения',
+    limitText: 'Точность зависит от качества записи, акцента, темпа речи и шума; перебивающие друг друга голоса, музыка и термины могут давать ошибки — проверяйте текст. Первая загрузка модели требует сети, дальше язык работает офлайн из кэша. Браузер должен уметь декодировать файл (MP3/WAV/M4A/OGG/MP4/WebM…).',
+    faq: 'Частые вопросы',
+    faqs: [
+      ['Перевод речи в текст бесплатный? Нужна регистрация?', 'Да, бесплатно, без регистрации и ограничения по длительности. Распознавание идёт в браузере, а не поминутно на сервере.'],
+      ['Моя запись загружается на сервер?', 'Нет. Аудио декодируется и распознаётся локально; при первом запуске скачивается только языковая модель.'],
+      ['Какие языки поддерживаются?', 'Русский, украинский, английский и китайский (упрощённый и традиционный). Для каждого языка при первом использовании скачивается модель 33–37 МБ.'],
+      ['Можно ли расшифровать видео?', 'Да, загрузите MP4/WebM — звуковая дорожка извлечётся автоматически. Для субтитров экспортируйте SRT.'],
+      ['Что делать, если в тексте ошибки?', 'Используйте чистую запись рядом с микрофоном в тихой комнате и проверьте выбранный язык. Акцент и фоновая музыка снижают точность.'],
+    ],
+    related: 'Похожие инструменты',
+    links: [['Видео в текст', '/tools/video-to-text/'], ['MP3 в текст', '/tools/mp3-to-text/'], ['Генератор субтитров', '/tools/subtitle-generator/'], ['Аудиоинструменты', '/audio-tools/']],
+  },
+} as const;
+const c = COPY[lang];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: c.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<section class="speech-guide">
+  <h2>{c.how}</h2>
+  <ol>{c.steps.map((s) => <li>{s}</li>)}</ol>
+  <h2>{c.why}</h2>
+  <ul>{c.points.map((s) => <li>{s}</li>)}</ul>
+  <h2>{c.limits}</h2>
+  <p>{c.limitText}</p>
+  <h2>{c.faq}</h2>
+  {c.faqs.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}
+  <h2>{c.related}</h2>
+  <p>{c.links.map(([name, href], i) => (<>{i > 0 && ' · '}<a href={href}>{name}</a></>))}</p>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</section>
+<style>
+  .speech-guide { max-width: 820px; margin: 34px auto 0; color: #33415c; line-height: 1.75; }
+  .speech-guide h2 { color: #16233b; font-size: 22px; margin: 28px 0 10px; }
+  .speech-guide h3 { color: #16233b; font-size: 16px; margin: 18px 0 4px; }
+  .speech-guide a { color: #275deb; }
+</style>
