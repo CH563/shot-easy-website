@@ -13,5 +13,6 @@ export const directoryListings: Listing[] = [
     { name: 'ShowMySites', href: 'https://showmysites.com', icon: '/listings/showmysites.png' },
     { name: 'Yo.directory', href: 'https://yo.directory', icon: '/listings/yo.png' },
     { name: 'ToolDirs', href: 'https://tooldirs.com', icon: '/listings/tooldirs.png' },
-    { name: 'ShotEasy on AppRater', href: 'https://apprater.net/a/shoteasy', badge: '/listings/apprater.svg' }
+    { name: 'ShotEasy on AppRater', href: 'https://apprater.net/a/shoteasy', badge: '/listings/apprater.svg' },
+    { name: 'BetterLaunch', href: 'https://betterlaunch.app/p/shoteasy', icon: '/listings/betterlaunch.svg' }
 ];
