@@ -1,0 +1,29 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import ToolStructuredData from '@components/ToolStructuredData.astro';
+import SpeechToText from '@components/SpeechToText';
+import SpeechToTextGuide from '@components/tools/SpeechToTextGuide.astro';
+import '@components/tools/library.css';
+
+const title = 'Speech to Text Online Free – No Sign-Up, Audio Stays on Your Device | ShotEasy';
+const description = 'Convert speech to text free in your browser: upload audio or video, or record with your microphone. English, Russian, Ukrainian and Chinese, with punctuation, timestamps and SRT export. No sign-up, no uploads.';
+const keywords = 'speech to text online, voice to text, transcribe audio free, speech recognition online, audio to text no sign up';
+const name = 'Speech to Text Online';
+---
+<Layout title={title} description={description} keywords={keywords} languageAlternates={false}>
+    <main class="library-page">
+        <Header />
+        <article class="library-body">
+            <div class="library-heading">
+                <h1>{name}</h1>
+                <p>{description}</p>
+            </div>
+            <SpeechToText client:only="react" lang="en" />
+            <SpeechToTextGuide lang="en" />
+            <ToolStructuredData name={name} description={description} keywords={keywords} locale="en" />
+        </article>
+        <Footer showLanguageSwitcher={false} />
+    </main>
+</Layout>

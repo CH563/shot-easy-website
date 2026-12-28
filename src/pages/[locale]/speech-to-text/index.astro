@@ -1,0 +1,37 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import ToolStructuredData from '@components/ToolStructuredData.astro';
+import SpeechToText from '@components/SpeechToText';
+import SpeechToTextGuide from '@components/tools/SpeechToTextGuide.astro';
+import '@components/tools/library.css';
+
+const { locale } = Astro.params;
+if (locale === 'ru') {
+    return Astro.redirect('/ru/perevod-rechi-v-tekst/', 301);
+}
+if (locale !== 'zh-CN') {
+    return Astro.redirect('/speech-to-text/', 301);
+}
+
+const title = '在线语音转文字免费 – 无需注册，录音不上传 | ShotEasy';
+const description = '免费在线语音转文字：上传音频/视频或直接录音，中文、俄语、乌克兰语、英语识别，带标点分段和时间戳，可导出 TXT/SRT。无需注册，音频在本机浏览器处理，不上传服务器。';
+const keywords = '在线语音转文字,语音转文字免费,录音转文字,音频转文字,视频转文字,语音识别在线,无需注册';
+const name = '在线语音转文字';
+---
+<Layout title={title} description={description} keywords={keywords} languageAlternates={false}>
+    <main class="library-page">
+        <Header />
+        <article class="library-body">
+            <div class="library-heading">
+                <h1>{name}</h1>
+                <p>{description}</p>
+            </div>
+            <SpeechToText client:only="react" lang="zh" />
+            <SpeechToTextGuide lang="zh" />
+            <ToolStructuredData name={name} description={description} keywords={keywords} locale="zh-CN" />
+        </article>
+        <Footer showLanguageSwitcher={false} />
+    </main>
+</Layout>

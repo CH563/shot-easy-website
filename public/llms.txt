@@ -35,6 +35,9 @@
 - [Convert or compress video, make GIFs and extract audio](https://shoteasy.fun/video-convert/)
 - [SVG to MP4](https://shoteasy.fun/svg-to-mp4/)
 - [Audio converter, speed, pitch and volume controls](https://shoteasy.fun/audio-tools/)
+- [Speech to text online, free, on-device (English, Russian, Ukrainian, Chinese)](https://shoteasy.fun/speech-to-text/)
+- [在线语音转文字免费，无需注册](https://shoteasy.fun/zh-CN/speech-to-text/)
+- [Перевод речи в текст онлайн бесплатно](https://shoteasy.fun/ru/perevod-rechi-v-tekst/)
 - [Generate a QR code for a link, Wi-Fi network or contact](https://shoteasy.fun/qr-code-generator/)
 - [Scan a QR code or barcode with a camera or photo](https://shoteasy.fun/qr-scanner/)
 
