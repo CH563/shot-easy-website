@@ -94,8 +94,6 @@ Run `node --test tests/ratings.test.mjs tests/tool-success.test.mjs` for isolate
 ## Environment variables
 
 ```
-// request secret key
-PUBLIC_SECRET_KEY=
 // server-side only, used by POST /api/screenshot; set it in the Vercel dashboard for production
 ADSCRAWL_API_KEY=
 ```
