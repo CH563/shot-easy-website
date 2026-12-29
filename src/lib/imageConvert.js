@@ -114,14 +114,37 @@ export const loadTiffFile = async (file) => {
     return { file, src, image, width, height };
 };
 
-// Browsers cannot decode HEIC with <img> (except Safari), so convert it to PNG
-// with heic2any (libheif WASM, bundled, runs in a worker) and reload it as an
-// image. Dynamically imported so the ~1.3 MB decoder only loads for HEIC files.
+// Browsers cannot decode HEIC with <img> (except Safari), so decode it with
+// heifer-js (Rust WASM, MIT OR Apache-2.0) in a Web Worker and reload the
+// pixels as an image. The previous decoder, heic2any 0.0.4, bundles libheif
+// 1.10 and rejects iOS 18+ HDR photos (gain-map/tmap items) with
+// ERR_LIBHEIF "format not supported" (issue #168). The worker keeps the
+// ~450 KB gzip decoder off the main thread and out of other pages' bundles.
 // Returns the same shape as loadImageFile.
+let heicWorker = null;
+let heicRequestId = 0;
+const decodeHeicInWorker = (buffer) => new Promise((resolve, reject) => {
+    if (!heicWorker) {
+        heicWorker = new Worker(new URL('./heic-worker.js', import.meta.url), { type: 'module' });
+    }
+    const id = ++heicRequestId;
+    const onMessage = (event) => {
+        if (event.data.id !== id) return;
+        heicWorker.removeEventListener('message', onMessage);
+        if (event.data.error) reject(new Error(event.data.error));
+        else resolve(event.data);
+    };
+    heicWorker.addEventListener('message', onMessage);
+    heicWorker.postMessage({ id, buffer }, [buffer]);
+});
+
 export const loadHeicFile = async (file) => {
-    const { default: heic2any } = await import('heic2any');
-    const converted = await heic2any({ blob: file, toType: 'image/png' });
-    const blob = Array.isArray(converted) ? converted[0] : converted;
+    const { width, height, data } = await decodeHeicInWorker(await file.arrayBuffer());
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    canvas.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(data), width, height), 0, 0);
+    const blob = await canvasToBlob(canvas, 'image/png');
     if (!blob) throw new Error(`Unable to load ${file.name}`);
     const src = URL.createObjectURL(blob);
     const image = new Image();

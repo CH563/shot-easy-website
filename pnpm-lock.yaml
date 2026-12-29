@@ -125,18 +125,15 @@ importers:
       gifuct-js:
         specifier: 2.1.2
         version: 2.1.2
-      heic2any:
-        specifier: ^0.0.4
-        version: 0.0.4
+      heifer-js:
+        specifier: 1.12.0
+        version: 1.12.0
       highlight.js:
         specifier: ^11.9.0
         version: 11.9.0
       html-to-image:
         specifier: ^1.11.11
         version: 1.11.11
-      js-sha256:
-        specifier: ^0.10.1
-        version: 0.10.1
       jsqr:
         specifier: ^1.4.0
         version: 1.4.0
@@ -3397,8 +3394,8 @@ packages:
   hastscript@8.0.0:
     resolution: {integrity: sha512-dMOtzCEd3ABUeSIISmrETiKuyydk1w0pa+gE/uormcTpSYuaNJPbX1NU3JLyscSLjwAQM8bWMhhIlnCqnRvDTw==}
 
-  heic2any@0.0.4:
-    resolution: {integrity: sha512-3lLnZiDELfabVH87htnRolZ2iehX9zwpRyGNz22GKXIu0fznlblf0/ftppXKNqS26dqFSeqfIBhAmAj/uSp0cA==}
+  heifer-js@1.12.0:
+    resolution: {integrity: sha512-M6ekY/rX88D0SEcFX2NHfcqhN/dyc5JLrKVIl00dM+p4iOEZ15h2MyGZ6CBzq0ftKFDVa4CxRRLJToBrX72lNA==}
 
   highlight.js@11.9.0:
     resolution: {integrity: sha512-fJ7cW7fQGCYAkgv4CPfwFHrfd/cLS4Hau96JuJ+ZTOWhjnhoeN1ub1tFmALm/+lW5z4WCAuAV9bm05AP0mS6Gw==}
@@ -3598,8 +3595,6 @@ packages:
   js-binary-schema-parser@2.0.3:
     resolution: {integrity: sha512-xezGJmOb4lk/M1ZZLTR/jaBHQ4gG/lqQnJqdIv4721DMggsa1bDVlHXNeHYogaIEHD9vCRv0fcL4hMA+Coarkg==}
 
-  js-sha256@0.10.1:
-    resolution: {integrity: sha512-5obBtsz9301ULlsgggLg542s/jqtddfOpV5KJc4hajc9JV8GeY2gZHSVpYBn4nWqAUTJ9v+xwtbJ1mIBgIH5Vw==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -9057,7 +9052,7 @@ snapshots:
       property-information: 6.4.0
       space-separated-tokens: 2.0.2
 
-  heic2any@0.0.4: {}
+  heifer-js@1.12.0: {}
 
   highlight.js@11.9.0: {}
 
@@ -9247,7 +9242,6 @@ snapshots:
 
   js-binary-schema-parser@2.0.3: {}
 
-  js-sha256@0.10.1: {}
 
   js-tokens@4.0.0: {}
 
