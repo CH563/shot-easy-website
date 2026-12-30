@@ -15,5 +15,6 @@ export const directoryListings: Listing[] = [
     { name: 'ToolDirs', href: 'https://tooldirs.com', icon: '/listings/tooldirs.png' },
     { name: 'ShotEasy on AppRater', href: 'https://apprater.net/a/shoteasy', badge: '/listings/apprater.svg' },
     { name: 'BetterLaunch', href: 'https://betterlaunch.app/p/shoteasy', icon: '/listings/betterlaunch.svg' },
-    { name: 'Fazier badge', href: 'https://fazier.com', badge: 'https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light' }
+    { name: 'Fazier badge', href: 'https://fazier.com', badge: 'https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light' },
+    { name: 'Featured on DanielLaunches', href: 'https://daniellaunches.com', badge: 'https://daniellaunches.com/badge-light.svg' }
 ];
